@@ -9,11 +9,29 @@ import { tap } from "./ui";
 import { API_URL, authHeaders } from "@/lib/api";
 import { colors } from "@/theme/tokens";
 import { Icon } from "./icons";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { K_ANSWERS } from "@/lib/session";
 
 const STARTERS = ["I’m feeling anxious", "I’m a bit low today", "I just want to talk", "Help me wind down"];
+// Onboarding goal -> first conversation opener, so Sol's first screen reflects what the user said they came for.
+const GOAL_STARTERS: Record<string, string> = {
+  "Less stress": "I’ve been feeling stressed",
+  "Calm anxiety": "I’m feeling anxious",
+  "Better sleep": "I’m having trouble sleeping",
+  Focus: "I’m struggling to focus",
+  "Feeling low": "I’m a bit low today",
+  "Self-love": "I want to be kinder to myself",
+};
 
 export function ChatView({ id, initial, seed }: { id: string; initial: UIMessage[]; seed?: string | null }) {
   const [input, setInput] = useState("");
+  const [goal, setGoal] = useState<string | null>(null);
+  useEffect(() => {
+    AsyncStorage.getItem(K_ANSWERS)
+      .then((r) => setGoal((JSON.parse(r ?? "{}").goals as string[] | undefined)?.find((g) => GOAL_STARTERS[g]) ?? null))
+      .catch(() => {});
+  }, []);
+  const starters = goal ? [GOAL_STARTERS[goal], ...STARTERS.filter((s) => s !== GOAL_STARTERS[goal])].slice(0, 4) : STARTERS;
   const scroller = useRef<ScrollView>(null);
 
   const transport = useMemo(
@@ -46,9 +64,11 @@ export function ChatView({ id, initial, seed }: { id: string; initial: UIMessage
           <View className="items-center pt-8">
             <Sol size={120} level={3} />
             <Text className="mt-4 text-center font-heading text-2xl text-ink">Hi, I’m Sol.</Text>
-            <Text className="mt-1 text-center font-body text-base text-muted">What’s on your mind today?</Text>
+            <Text className="mt-1 text-center font-body text-base text-muted">
+              {goal ? `You came here for “${goal.toLowerCase()}”. Want to start there?` : "What’s on your mind today?"}
+            </Text>
             <View className="mt-6 w-full gap-2">
-              {STARTERS.map((s) => (
+              {starters.map((s) => (
                 <Pressable key={s} accessibilityRole="button" onPress={() => { tap(); send(s); }} className="min-h-[48px] justify-center rounded-full border border-line bg-card px-5 active:opacity-70">
                   <Text className="font-medium text-base text-ink">{s}</Text>
                 </Pressable>

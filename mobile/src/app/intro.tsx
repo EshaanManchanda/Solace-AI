@@ -3,7 +3,8 @@ import { useRef, useState } from "react";
 import { FlatList, Pressable, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
-import { Button, Dots } from "@/components/ui";
+import Animated from "react-native-reanimated";
+import { Button, Dots, rise } from "@/components/ui";
 
 const SLIDES = [
   { title: "A calm place, just for you", body: "Solace helps you notice how you feel and look after yourself, a little each day.", level: 1 },
@@ -18,7 +19,11 @@ export default function Intro() {
   const list = useRef<FlatList>(null);
   const last = index === SLIDES.length - 1;
 
-  const next = () => (last ? router.replace("/questions") : list.current?.scrollToIndex({ index: index + 1 }));
+  const next = () => {
+    if (last) return router.replace("/questions");
+    setIndex(index + 1); // programmatic scrolls don't always fire onMomentumScrollEnd
+    list.current?.scrollToIndex({ index: index + 1 });
+  };
 
   return (
     <SafeAreaView className="flex-1 bg-cream">
@@ -35,13 +40,20 @@ export default function Intro() {
         showsHorizontalScrollIndicator={false}
         keyExtractor={(s) => s.title}
         onMomentumScrollEnd={(e) => setIndex(Math.round(e.nativeEvent.contentOffset.x / width))}
-        renderItem={({ item }) => (
-          <View style={{ width }} className="flex-1 items-center justify-center px-8">
-            <Sol size={200} level={item.level} />
-            <Text className="mt-10 text-center font-heading text-3xl text-ink">{item.title}</Text>
-            <Text className="mt-4 text-center font-body text-lg leading-7 text-muted">{item.body}</Text>
-          </View>
-        )}
+        renderItem={({ item, index: i }) => {
+          const active = i === index;
+          return (
+            <View style={{ width }} className="flex-1 items-center justify-center px-8">
+              <Sol size={200} level={item.level} />
+              {/* keyed on active so the text rises in each time its slide settles */}
+              <Animated.View key={active ? "on" : "off"} entering={active ? rise(1) : undefined} style={{ opacity: active ? 1 : 0 }} className="items-center">
+                <Text className="mt-10 text-center font-heading text-3xl text-ink">{item.title}</Text>
+                <Text className="mt-4 text-center font-body text-lg leading-7 text-muted">{item.body}</Text>
+              </Animated.View>
+            </View>
+          );
+        }}
+        extraData={index}
       />
       <View className="items-center gap-6 px-6 pb-6">
         <Dots count={SLIDES.length} index={index} />
