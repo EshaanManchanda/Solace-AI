@@ -17,7 +17,7 @@ export default function Splash() {
   useEffect(() => {
     if (!ready) return;
     const t = setTimeout(() => {
-      router.replace(!onboarded ? "/intro" : session || preview ? "/(tabs)" : "/sign-in");
+      router.replace(!onboarded ? "/intro" : session || preview ? "/(tabs)/home" : "/sign-in");
     }, 2200);
     return () => clearTimeout(t);
   }, [ready, onboarded, session, preview, router]);

@@ -33,7 +33,7 @@ export default function SignIn() {
   const enter = async (demo = false) => {
     await saveProfile();
     if (demo) await api("/seed-demo", { method: "POST", body: { today: localDate() } }).catch(() => {});
-    router.replace("/(tabs)");
+    router.replace("/(tabs)/home");
   };
 
   const run = async (kind: "email" | "guest" | "demo", fn: () => Promise<{ error: { message: string } | null; data?: { session?: unknown } | null }>) => {
@@ -90,7 +90,7 @@ export default function SignIn() {
           <View className="gap-3">
             <Button variant="soft" label="Continue as guest" loading={busy === "guest"} disabled={!configured} onPress={() => run("guest", () => supabase!.auth.signInAnonymously())} />
             <Button variant="soft" label="Try the demo (5-day streak)" loading={busy === "demo"} disabled={!configured} onPress={() => run("demo", () => supabase!.auth.signInAnonymously())} />
-            {!configured && <Button variant="ghost" label="Preview the app without an account" onPress={() => { startPreview(); router.replace("/(tabs)"); }} />}
+            {!configured && <Button variant="ghost" label="Preview the app without an account" onPress={() => { startPreview(); router.replace("/(tabs)/home"); }} />}
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

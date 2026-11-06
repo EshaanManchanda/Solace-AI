@@ -21,7 +21,7 @@ export const supabaseStore = {
     const patch = { updated_at: new Date().toISOString() };
     if (conv.data.title === "New chat" && text) patch.title = text.length > 40 ? `${text.slice(0, 40)}…` : text;
     await sb.from("conversations").update(patch).eq("id", conversationId);
-    await sb.from("messages").delete().eq("conversation_id", conversationId);
+    // Insert the new copy first, then drop the old one, so a failed insert never loses the chat.
     const base = Date.now();
     const { error } = await sb.from("messages").insert(
       messages.map((m, i) => ({
@@ -33,5 +33,6 @@ export const supabaseStore = {
       })),
     );
     if (error) throw new Error(error.message);
+    await sb.from("messages").delete().eq("conversation_id", conversationId).lt("created_at", new Date(base).toISOString());
   },
 };

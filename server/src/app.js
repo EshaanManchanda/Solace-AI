@@ -144,6 +144,7 @@ export function createApp({ verify, getModel = defaultModel, store = supabaseSto
 
   // Judge-friendly sandbox: only seeds a user that has no history yet.
   app.post("/seed-demo", auth, async (req, res) => {
+    if (!req.user.isAnonymous) return res.status(403).json({ error: "demo_only_for_guests" });
     const today = date.safeParse(req.body?.today ?? req.query.today);
     if (!today.success) return bad(res, today.error);
     const sb = db(req);
