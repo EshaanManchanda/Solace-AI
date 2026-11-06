@@ -1,0 +1,44 @@
+[
+  {
+    "id": "w0",
+    "text": "SOLES.",
+    "start": 0.16,
+    "end": 1.36
+  },
+  {
+    "id": "w1",
+    "text": "A",
+    "start": 1.36,
+    "end": 1.52
+  },
+  {
+    "id": "w2",
+    "text": "friend",
+    "start": 1.52,
+    "end": 1.76
+  },
+  {
+    "id": "w3",
+    "text": "who",
+    "start": 1.84,
+    "end": 2
+  },
+  {
+    "id": "w4",
+    "text": "keeps",
+    "start": 2.08,
+    "end": 2.4
+  },
+  {
+    "id": "w5",
+    "text": "your",
+    "start": 2.4,
+    "end": 2.48
+  },
+  {
+    "id": "w6",
+    "text": "secrets,",
+    "start": 2.64,
+    "end": 3.36
+  }
+]

@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .cap { position: absolute; left: 70px; top: 1240px; width: 940px; text-align: center; opacity: 0; }
+    .pill { display: inline-block; max-width: 940px; padding: 14px 30px 16px; border-radius: 22px; background: #ffffff; box-shadow: 0 10px 28px rgba(31, 41, 36, 0.16); font-family: Inter, sans-serif; font-weight: 900; font-size: 58px; line-height: 1.12; letter-spacing: -0.01em; color: #1F2924; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div class="cap" id="cap-0"><span class="pill">Some days are heavy.</span></div>
+    <div class="cap" id="cap-1"><span class="pill">This is Sol,</span></div>
+    <div class="cap" id="cap-2"><span class="pill">a little orb that feels what you feel.</span></div>
+    <div class="cap" id="cap-3"><span class="pill">Check in every day,</span></div>
+    <div class="cap" id="cap-4"><span class="pill">and your streak keeps growing.</span></div>
+    <div class="cap" id="cap-5"><span class="pill">And the things you can’t tell anyone?</span></div>
+    <div class="cap" id="cap-6"><span class="pill">Write them here.</span></div>
+    <div class="cap" id="cap-7"><span class="pill">They’re encrypted,</span></div>
+    <div class="cap" id="cap-8"><span class="pill">and they never leave your phone.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap-0", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 0.43);
+    tl.fromTo("#cap-0", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 1.85);
+    tl.fromTo("#cap-1", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 2.78);
+    tl.fromTo("#cap-1", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 3.80);
+    tl.fromTo("#cap-2", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 3.90);
+    tl.fromTo("#cap-2", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 6.10);
+    tl.fromTo("#cap-3", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 6.78);
+    tl.fromTo("#cap-3", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 7.90);
+    tl.fromTo("#cap-4", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 8.00);
+    tl.fromTo("#cap-4", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 9.90);
+    tl.fromTo("#cap-5", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 10.58);
+    tl.fromTo("#cap-5", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 12.70);
+    tl.fromTo("#cap-6", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 12.80);
+    tl.fromTo("#cap-6", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 13.85);
+    tl.fromTo("#cap-7", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 14.48);
+    tl.fromTo("#cap-7", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 15.70);
+    tl.fromTo("#cap-8", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 15.80);
+    tl.fromTo("#cap-8", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in", immediateRender: false }, 17.40);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

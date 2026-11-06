@@ -1,0 +1,28 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-600.ttf"); font-weight: 600; }
+    #root { position: absolute; inset: 0; }
+    #e-mark { position: absolute; left: 0; top: 870px; width: 1080px; height: 190px; text-align: center; font: 600 176px/190px Fraunces, serif; color: #1F2924; letter-spacing: -0.02em; }
+    #e-mark span { display: inline-block; opacity: 0; }
+    #e-tag { position: absolute; left: 70px; top: 1075px; width: 940px; text-align: center; font: 700 52px/64px Inter, sans-serif; color: #2F5641; }
+    #e-tag span { display: inline-block; opacity: 0; margin: 0 7px; }
+    #e-note { position: absolute; left: 160px; top: 1170px; width: 760px; text-wrap: balance; text-align: center; font: 600 34px/46px Inter, sans-serif; color: #526059; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s04-end" data-width="1080" data-height="1920">
+    <div id="e-mark"><span>S</span><span>o</span><span>l</span><span>a</span><span>c</span><span>e</span></div>
+    <div id="e-tag"><span>A</span><span>friend</span><span>who</span><span>keeps</span><span>your</span><span>secrets.</span></div>
+    <div id="e-note">A calm companion, not a substitute for professional care.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // fromTo that applies its starting values only on an element's first tween; later ones must not override the resting state.
+    const seen = new Set();
+    const ft = (sel, from, to, at) => { const first = !seen.has(sel); seen.add(sel); return tl.fromTo(sel, from, first ? to : { ...to, immediateRender: false }, at); };
+    // the wordmark is carried in letter by letter as the orb fills with colour
+    ft("#e-mark span", { opacity: 0, y: 40, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out", stagger: 0.06 }, 0.45);
+    // the claim lands word by word on the spoken words
+    ft("#e-tag span", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power3.out", stagger: 0.12 }, 1.7);
+    ft("#e-note", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 2.8);
+    window.__timelines["s04-end"] = tl;
+  </script>
+</template>

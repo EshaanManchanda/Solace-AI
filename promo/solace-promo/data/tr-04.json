@@ -1,0 +1,62 @@
+[
+  {
+    "id": "w0",
+    "text": "And",
+    "start": 0,
+    "end": 0.32
+  },
+  {
+    "id": "w1",
+    "text": "the",
+    "start": 0.32,
+    "end": 0.48
+  },
+  {
+    "id": "w2",
+    "text": "things",
+    "start": 0.48,
+    "end": 0.8
+  },
+  {
+    "id": "w3",
+    "text": "you",
+    "start": 0.8,
+    "end": 0.96
+  },
+  {
+    "id": "w4",
+    "text": "can't",
+    "start": 0.96,
+    "end": 1.28
+  },
+  {
+    "id": "w5",
+    "text": "tell",
+    "start": 1.28,
+    "end": 1.52
+  },
+  {
+    "id": "w6",
+    "text": "anyone.",
+    "start": 1.52,
+    "end": 2.24
+  },
+  {
+    "id": "w7",
+    "text": "Write",
+    "start": 2.24,
+    "end": 2.64
+  },
+  {
+    "id": "w8",
+    "text": "them",
+    "start": 2.64,
+    "end": 2.88
+  },
+  {
+    "id": "w9",
+    "text": "here.",
+    "start": 2.88,
+    "end": 3.2
+  }
+]

@@ -1,0 +1,123 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #orb-el { position: absolute; left: 0; top: 0; width: 760px; height: 760px; transform-origin: 50% 50%; }
+    #orb-el svg { position: absolute; display: block; }
+    #orb-glow-svg { left: 0; top: 0; width: 760px; height: 760px; }
+    #orb-body-svg { left: 137px; top: 137px; width: 486px; height: 486px; }
+  </style>
+  <div id="root" data-composition-id="orb" data-width="1080" data-height="1920">
+    <div id="orb-el">
+      <svg id="orb-glow-svg" viewBox="0 0 100 100">
+        <defs>
+          <radialGradient id="orb-g" cx="50%" cy="50%" r="50%">
+            <stop id="g-mid" offset="0" stop-color="#F2B8A0" stop-opacity="0.9" />
+            <stop offset="1" stop-color="#F2B8A0" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="50" cy="50" r="50" fill="url(#orb-g)" />
+      </svg>
+      <svg id="orb-body-svg" viewBox="0 0 100 100">
+        <defs>
+          <radialGradient id="orb-b" cx="40%" cy="35%" r="70%">
+            <stop id="b-light" offset="0" stop-color="#FBE6DC" />
+            <stop id="b-mid" offset="0.6" stop-color="#F2B8A0" />
+            <stop id="b-dark" offset="1" stop-color="#E9A58B" />
+          </radialGradient>
+          <linearGradient id="orb-r" x1="0.1" y1="0.1" x2="0.9" y2="0.9">
+            <stop offset="0" stop-color="#B9ADDC" /><stop offset="0.28" stop-color="#A7C1E0" /><stop offset="0.5" stop-color="#A8C9B3" />
+            <stop offset="0.74" stop-color="#F7D27A" /><stop offset="1" stop-color="#F2B8A0" />
+          </linearGradient>
+          <radialGradient id="orb-s" cx="38%" cy="30%" r="55%">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0.7" /><stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="50" cy="50" r="46" fill="url(#orb-b)" />
+        <circle id="orb-rainbow" cx="50" cy="50" r="46" fill="url(#orb-r)" opacity="0" />
+        <circle id="orb-shine" cx="50" cy="50" r="46" fill="url(#orb-s)" opacity="0" />
+        <ellipse id="eye-l" cx="36" cy="46" rx="4" ry="5.5" fill="#1F2924" />
+        <ellipse id="eye-r" cx="64" cy="46" rx="4" ry="5.5" fill="#1F2924" />
+        <path id="mouth" d="M40 60 Q50 68 60 60" stroke="#1F2924" stroke-width="3" stroke-linecap="round" fill="none" />
+        <ellipse id="cheek-l" cx="28" cy="58" rx="5" ry="3" fill="#E58E78" opacity="0.5" />
+        <ellipse id="cheek-r" cx="72" cy="58" rx="5" ry="3" fill="#E58E78" opacity="0.5" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    // The app's own mood palettes and faces (mobile/src/theme/tokens.ts `orb`, mobile/src/components/sol.tsx FACE).
+    const P = {
+      1: { light: "#E6E0F5", mid: "#B9ADDC", dark: "#9A8CC8", cheek: "#A090CC" },
+      2: { light: "#DCE8F5", mid: "#A7C1E0", dark: "#86A6CF", cheek: "#7F9CC8" },
+      3: { light: "#FBE6DC", mid: "#F2B8A0", dark: "#E9A58B", cheek: "#E58E78" },
+      4: { light: "#E4EFE8", mid: "#A8C9B3", dark: "#86B096", cheek: "#7CA58B" },
+      5: { light: "#FFF1CC", mid: "#F7D27A", dark: "#EDB951", cheek: "#E8A24A" },
+    };
+    const F = {
+      1: { m: [40, 66, 50, 57, 60, 66], ry: 3.8, ey: 49 },
+      2: { m: [41, 64, 50, 60, 59, 64], ry: 4.6, ey: 48 },
+      3: { m: [42, 62, 50, 65, 58, 62], ry: 5.5, ey: 46 },
+      4: { m: [40, 60, 50, 68, 60, 60], ry: 5.5, ey: 46 },
+      5: { m: [37, 57, 50, 75, 63, 57], ry: 6.5, ey: 45 },
+    };
+    const mouth = (m) => `M${m[0]} ${m[1]} Q${m[2]} ${m[3]} ${m[4]} ${m[5]}`;
+    const tl = gsap.timeline({ paused: true });
+    // fromTo that applies its starting values only on an element's first tween; later ones must not override the resting state.
+    const seen = new Set();
+    const ft = (sel, from, to, at) => { const first = !seen.has(sel); seen.add(sel); return tl.fromTo(sel, from, first ? to : { ...to, immediateRender: false }, at); };
+
+    // One mood change: colours, mouth curve and eye shape move together.
+    function morph(at, from, to, dur = 0.45) {
+      const a = P[from], b = P[to], fa = F[from], fb = F[to], e = "power2.inOut";
+      ft("#b-light", { attr: { "stop-color": a.light } }, { attr: { "stop-color": b.light }, duration: dur, ease: e }, at);
+      ft("#b-mid", { attr: { "stop-color": a.mid } }, { attr: { "stop-color": b.mid }, duration: dur, ease: e }, at);
+      ft("#b-dark", { attr: { "stop-color": a.dark } }, { attr: { "stop-color": b.dark }, duration: dur, ease: e }, at);
+      ft("#g-mid", { attr: { "stop-color": a.mid } }, { attr: { "stop-color": b.mid }, duration: dur, ease: e }, at);
+      ft("#cheek-l,#cheek-r", { attr: { fill: a.cheek } }, { attr: { fill: b.cheek }, duration: dur, ease: e }, at);
+      ft("#mouth", { attr: { d: mouth(fa.m) } }, { attr: { d: mouth(fb.m) }, duration: dur, ease: e }, at);
+      ft("#eye-l,#eye-r", { attr: { ry: fa.ry, cy: fa.ey } }, { attr: { ry: fb.ry, cy: fb.ey }, duration: dur, ease: e }, at);
+    }
+    // A tap lands: the orb squashes a little and springs back. (base = its resting scale and position.)
+    function squash(at, base) {
+      ft("#orb-el", { scale: base.s, x: base.x, y: base.y }, { scale: base.s * 1.07, x: base.x, y: base.y, duration: 0.12, ease: "power2.out" }, at);
+      ft("#orb-el", { scale: base.s * 1.07 }, { scale: base.s, duration: 0.3, ease: "back.out(2.5)" }, at + 0.12);
+    }
+    function blink(at, mood) {
+      const f = F[mood];
+      ft("#eye-l,#eye-r", { attr: { ry: f.ry } }, { attr: { ry: 0.6 }, duration: 0.08, ease: "power1.in" }, at);
+      ft("#eye-l,#eye-r", { attr: { ry: 0.6 } }, { attr: { ry: f.ry }, duration: 0.12, ease: "power1.out" }, at + 0.08);
+    }
+    // Resting places (the orb is 760 px wide at scale 1; x,y are its top-left).
+    const hook = { s: 1.15, x: 160, y: 220 };   // centre (540, 600)
+    const mid = { s: 1.15, x: 160, y: 210 };    // centre (540, 590)
+    const up = { s: 0.72, x: 160, y: 90 };     // centre (540, 470)
+    const small = { s: 0.56, x: 160, y: 40 };   // centre (540, 420)
+    const end = { s: 1.1, x: 160, y: 200 };     // centre (540, 580)
+
+    gsap.set("#orb-el", { scale: hook.s, x: hook.x, y: hook.y });
+    gsap.set(["#orb-rainbow", "#orb-shine"], { opacity: 0 });
+
+    // 01 hook: peach, then "Low" is tapped at 0.75
+    morph(0.78, 3, 2, 0.45);
+    blink(1.75, 2);
+    // 02 the orb comes to the middle, then the mood sweep
+    ft("#orb-el", { scale: hook.s, x: hook.x, y: hook.y }, { scale: mid.s, x: mid.x, y: mid.y, duration: 0.5, ease: "power3.inOut" }, 2.4);
+    morph(3.9, 2, 1, 0.4);  squash(3.9, mid);
+    morph(4.55, 1, 3, 0.4); squash(4.55, mid);
+    morph(5.2, 3, 4, 0.4);  squash(5.2, mid);
+    morph(5.85, 4, 5, 0.4); squash(5.85, mid);
+    // 03 streak: the orb settles into sage and moves up to make room
+    morph(6.45, 5, 4, 0.5);
+    ft("#orb-el", { scale: mid.s, x: mid.x, y: mid.y }, { scale: up.s, x: up.x, y: up.y, duration: 0.6, ease: "power3.inOut" }, 6.4);
+    blink(8.6, 4);
+    // 04 secret: smaller still, calm
+    ft("#orb-el", { scale: up.s, x: up.x, y: up.y }, { scale: small.s, x: small.x, y: small.y, duration: 0.6, ease: "power3.inOut" }, 10.3);
+    blink(13.4, 4);
+    // 05 end: back to the middle, filled with all five mood colours
+    ft("#orb-el", { scale: small.s, x: small.x, y: small.y }, { scale: end.s, x: end.x, y: end.y, duration: 0.6, ease: "power3.inOut" }, 17.9);
+    ft("#orb-rainbow", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.inOut" }, 18.1);
+    ft("#orb-shine", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.inOut" }, 18.1);
+    morph(18.4, 4, 5, 0.4);
+
+    window.__timelines["orb"] = tl;
+  </script>
+</template>

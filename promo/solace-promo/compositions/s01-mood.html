@@ -1,0 +1,47 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-600.ttf"); font-weight: 600; }
+    #root { position: absolute; inset: 0; }
+    #m-word { position: absolute; left: 0; top: 905px; width: 1080px; height: 96px; }
+    #m-word span { position: absolute; left: 0; width: 1080px; text-align: center; font: 600 80px/96px Fraunces, serif; color: #1F2924; opacity: 0; letter-spacing: -0.01em; }
+    #m-chips { position: absolute; left: 41px; top: 1030px; width: 998px; height: 190px; }
+    .m-chip { position: absolute; top: 0; width: 190px; height: 190px; border-radius: 44px; background: #fff; border: 4px solid #E2DCD3; box-sizing: border-box; text-align: center; }
+    .m-chip .f { display: block; margin-top: 30px; font-size: 76px; line-height: 84px; }
+    .m-chip .l { display: block; margin-top: 8px; font: 700 34px/40px Inter, sans-serif; color: #1F2924; }
+    .m-ring { position: absolute; top: 25px; width: 140px; height: 140px; border-radius: 50%; border: 6px solid #2F5641; box-sizing: border-box; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s01-mood" data-width="1080" data-height="1920">
+    <div id="m-word"><span id="w1">Rough</span><span id="w2">Low</span><span id="w3">Okay</span><span id="w4">Good</span><span id="w5">Great</span></div>
+    <div id="m-chips">
+      <div class="m-chip" id="c1" style="left:0"><span class="f">😞</span><span class="l">Rough</span></div>
+      <div class="m-chip" id="c2" style="left:202px"><span class="f">🙁</span><span class="l">Low</span></div>
+      <div class="m-chip" id="c3" style="left:404px"><span class="f">😐</span><span class="l">Okay</span></div>
+      <div class="m-chip" id="c4" style="left:606px"><span class="f">🙂</span><span class="l">Good</span></div>
+      <div class="m-chip" id="c5" style="left:808px"><span class="f">😊</span><span class="l">Great</span></div>
+      <div class="m-ring" id="r1" style="left:25px"></div><div class="m-ring" id="r2" style="left:227px"></div><div class="m-ring" id="r3" style="left:429px"></div>
+      <div class="m-ring" id="r4" style="left:631px"></div><div class="m-ring" id="r5" style="left:833px"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // fromTo that applies its starting values only on an element's first tween; later ones must not override the resting state.
+    const seen = new Set();
+    const ft = (sel, from, to, at) => { const first = !seen.has(sel); seen.add(sel); return tl.fromTo(sel, from, first ? to : { ...to, immediateRender: false }, at); };
+    // [time, mood number]: every tap selects a chip, ripples, and changes the word. The orb (its own composition) answers at the same times.
+    const taps = [[0.75, 2], [3.9, 1], [4.55, 3], [5.2, 4], [5.85, 5]];
+    let prev = null;
+    taps.forEach(([t, m], k) => {
+      ft("#r" + m, { opacity: 0.8, scale: 0.35 }, { opacity: 0, scale: 1.5, duration: 0.5, ease: "power2.out" }, t);
+      ft("#c" + m, { backgroundColor: "#ffffff", borderColor: "#E2DCD3" }, { backgroundColor: "#E4EFE8", borderColor: "#2F5641", duration: 0.18, ease: "power2.out" }, t);
+      if (prev) ft("#c" + prev, { backgroundColor: "#E4EFE8", borderColor: "#2F5641" }, { backgroundColor: "#ffffff", borderColor: "#E2DCD3", duration: 0.18, ease: "power2.out" }, t);
+      // the mood word swaps with the orb: the old one leaves, the new one lands
+      if (prev) ft("#w" + prev, { opacity: 1, y: 0 }, { opacity: 0, y: -14, duration: 0.15, ease: "power2.in" }, t);
+      ft("#w" + m, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.28, ease: "expo.out" }, t + 0.1);
+      prev = m;
+    });
+    // leave: the controls drop away as the orb moves up for the streak
+    ft("#m-chips", { opacity: 1, y: 0 }, { opacity: 0, y: 36, duration: 0.4, ease: "power2.in" }, 6.4);
+    ft("#m-word", { opacity: 1, y: 0 }, { opacity: 0, y: -24, duration: 0.35, ease: "power2.in" }, 6.4);
+    window.__timelines["s01-mood"] = tl;
+  </script>
+</template>

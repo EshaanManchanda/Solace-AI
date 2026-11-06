@@ -1,0 +1,48 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-600.ttf"); font-weight: 600; }
+    #root { position: absolute; inset: 0; }
+    #s-card { position: absolute; left: 90px; top: 700px; width: 900px; height: 440px; border-radius: 56px; background: #fff; border: 3px solid #E2DCD3; box-sizing: border-box; box-shadow: 0 24px 48px rgba(31,41,36,0.10); }
+    #s-flame { position: absolute; left: 70px; top: 70px; width: 170px; height: 170px; transform-origin: 50% 80%; }
+    .s-n { position: absolute; left: 290px; top: 34px; width: 300px; font: 600 190px/220px Fraunces, serif; color: #1F2924; opacity: 0; letter-spacing: -0.02em; }
+    #s-label { position: absolute; left: 520px; top: 108px; font: 700 54px/62px Inter, sans-serif; color: #526059; }
+    #s-label b { display: block; font-weight: 700; }
+    #s-dots { position: absolute; left: 142px; top: 320px; width: 616px; height: 64px; }
+    .s-dot { position: absolute; top: 0; width: 64px; height: 64px; border-radius: 50%; border: 4px solid #E2DCD3; box-sizing: border-box; background: #fff; }
+    .s-dot i { position: absolute; inset: 0; border-radius: 50%; background: #3D6B52; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s02-streak" data-width="1080" data-height="1920">
+    <div id="s-card">
+      <svg id="s-flame" viewBox="0 0 24 24" fill="none">
+        <path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-8-1 2-2 3-4 3 0-3-1-5-3-7 0 4-4 6-4 12 0 4 3 7 7 7z" fill="#FBE6DC" stroke="#E58E78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="s-n" id="n1">1</span><span class="s-n" id="n2">2</span><span class="s-n" id="n3">3</span><span class="s-n" id="n4">4</span><span class="s-n" id="n5">5</span><span class="s-n" id="n6">6</span><span class="s-n" id="n7">7</span>
+      <div id="s-label"><b>day</b><b>streak</b></div>
+      <div id="s-dots">
+        <div class="s-dot" style="left:0"><i id="d1"></i></div><div class="s-dot" style="left:92px"><i id="d2"></i></div><div class="s-dot" style="left:184px"><i id="d3"></i></div>
+        <div class="s-dot" style="left:276px"><i id="d4"></i></div><div class="s-dot" style="left:368px"><i id="d5"></i></div><div class="s-dot" style="left:460px"><i id="d6"></i></div>
+        <div class="s-dot" style="left:552px"><i id="d7"></i></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // fromTo that applies its starting values only on an element's first tween; later ones must not override the resting state.
+    const seen = new Set();
+    const ft = (sel, from, to, at) => { const first = !seen.has(sel); seen.add(sel); return tl.fromTo(sel, from, first ? to : { ...to, immediateRender: false }, at); };
+    // the card lands
+    ft("#s-card", { opacity: 0, y: 90, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 0.3);
+    // one day at a time: the number steps up, a dot fills, the flame bumps
+    for (let k = 1; k <= 7; k++) {
+      const t = 0.8 + 0.4 * (k - 1);
+      if (k > 1) ft("#n" + (k - 1), { opacity: 1 }, { opacity: 0, duration: 0.06 }, t);
+      ft("#n" + k, { opacity: 0, y: 26, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "back.out(2.2)" }, t);
+      ft("#d" + k, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, t);
+      ft("#s-flame", { scale: 1, rotation: 0 }, { scale: 1.16 + k * 0.02, rotation: k % 2 ? -5 : 5, duration: 0.12, ease: "power2.out" }, t);
+      ft("#s-flame", { scale: 1.16 + k * 0.02, rotation: k % 2 ? -5 : 5 }, { scale: 1, rotation: 0, duration: 0.22, ease: "power2.inOut" }, t + 0.12);
+    }
+    // leave before the secret
+    ft("#s-card", { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: 0.35, ease: "power2.in" }, 3.7);
+    window.__timelines["s02-streak"] = tl;
+  </script>
+</template>

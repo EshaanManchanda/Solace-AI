@@ -1,0 +1,68 @@
+[
+  {
+    "id": "w0",
+    "text": "This",
+    "start": 0,
+    "end": 0.32
+  },
+  {
+    "id": "w1",
+    "text": "is",
+    "start": 0.32,
+    "end": 0.48
+  },
+  {
+    "id": "w2",
+    "text": "soul.",
+    "start": 0.64,
+    "end": 1.2
+  },
+  {
+    "id": "w3",
+    "text": "A",
+    "start": 1.2,
+    "end": 1.36
+  },
+  {
+    "id": "w4",
+    "text": "little",
+    "start": 1.36,
+    "end": 1.44
+  },
+  {
+    "id": "w5",
+    "text": "ob",
+    "start": 1.6,
+    "end": 1.84
+  },
+  {
+    "id": "w6",
+    "text": "that",
+    "start": 2.08,
+    "end": 2.24
+  },
+  {
+    "id": "w7",
+    "text": "feels",
+    "start": 2.24,
+    "end": 2.64
+  },
+  {
+    "id": "w8",
+    "text": "what",
+    "start": 2.64,
+    "end": 2.8
+  },
+  {
+    "id": "w9",
+    "text": "you",
+    "start": 2.8,
+    "end": 2.96
+  },
+  {
+    "id": "w10",
+    "text": "feel.",
+    "start": 2.96,
+    "end": 3.36
+  }
+]
