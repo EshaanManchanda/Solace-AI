@@ -1,7 +1,7 @@
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
-import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
 import { Confetti, Button, success, tap } from "@/components/ui";
@@ -42,6 +42,12 @@ export default function Breathe() {
     const t = setTimeout(() => setStep((s) => s + 1), p.ms);
     return () => clearTimeout(t);
   }, [started, step, total, scale, reduce]);
+
+  // Idle: a slow, gentle swell while "Ready?" shows. Setting scale in the phase effect cancels this on Begin.
+  useEffect(() => {
+    if (started || reduce) return;
+    scale.value = withRepeat(withTiming(1.12, { duration: 2800, easing: Easing.inOut(Easing.sin) }), -1, true);
+  }, [started, reduce, scale]);
 
   const orb = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
   const ring = useAnimatedStyle(() => ({ opacity: 0.15 + (scale.value - 1) * 0.5, transform: [{ scale: 1 + (scale.value - 1) * 0.9 }] }));
