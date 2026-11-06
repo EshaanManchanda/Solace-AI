@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect, useRouter } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withSpring, withTiming } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -85,6 +85,7 @@ export default function Home() {
   const [offline, setOffline] = useState(false);
   const [mood, setMood] = useState<number | null>(null);
   const [cheer, setCheer] = useState<Cheer | null>(null);
+  const cheerMood = useRef<number | null>(null); // the mood the current line was picked for
 
   const load = useCallback(() => {
     setOffline(false);
@@ -102,7 +103,9 @@ export default function Home() {
           const last = rows[0];
           const m = last && daysBetween(last.local_date, localDate()) <= 2 ? last.mood : null;
           setMood(m);
-          if (!m) return setCheer(null);
+          // a line picked for another mood must not sit next to the new orb while the new lines load
+          if (cheerMood.current !== m) { setCheer(null); cheerMood.current = m; }
+          if (!m) return;
           const lines = await loadCheers(m, last.emotions ?? []);
           setCheer((prev) => pick(lines, prev?.text));
         })
@@ -123,7 +126,7 @@ export default function Home() {
   const xpN = useCountUp(stats?.xp ?? 0);
   const loading = !stats && !offline;
   const low = mood !== null && isLow(mood);
-  const tip = low && stats?.checkedInToday ? { text: "", cta: "Breathe together", to: "/breathe" as const } : suggestion(new Date().getHours(), !!stats?.checkedInToday);
+  const tip = low && stats?.checkedInToday ? { text: "Be gentle with yourself today. A few slow breaths can help.", cta: "Breathe together", to: "/breathe" as const } : suggestion(new Date().getHours(), !!stats?.checkedInToday);
   // The suggestion card is the one primary action; tiles cover everything else.
   const actions = [
     { label: "Check in", glyph: "edit" as IconName, to: "/checkin" as const },
