@@ -24,8 +24,9 @@ export function playSound(name: SoundName) {
   try {
     const p = (players[name] ??= createAudioPlayer(FILES[name]));
     p.volume = VOLUME;
-    p.seekTo(0);
-    p.play();
+    // On web these return promises and play() rejects without a user gesture; swallow both.
+    Promise.resolve(p.seekTo(0)).catch(() => {});
+    Promise.resolve(p.play()).catch(() => {});
   } catch {
     // sound is decoration; never break a screen for it
   }

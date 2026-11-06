@@ -71,21 +71,22 @@ export default function SolTab() {
           ListHeaderComponent={convs.length ? <Text className="px-2 pb-1 font-bold text-sm text-muted">RECENT</Text> : null}
           ListEmptyComponent={!error ? <Text className="px-6 pt-6 text-center font-body text-base text-muted">No conversations yet. Say hello to Sol.</Text> : null}
           renderItem={({ item, index }) => (
-            <Animated.View entering={rise(Math.min(index, 6))}>
+            // The delete button is a sibling of the row button, not a child: nested <button>s are invalid HTML on web.
+            <Animated.View entering={rise(Math.min(index, 6))} className="min-h-[64px] flex-row items-center rounded-card border border-line bg-card pr-1">
               <PressScale
                 accessibilityLabel={`${item.title}, ${when(item.updated_at)}`}
                 onPress={() => { tap(); router.push(`/chat/${item.id}`); }}
-                className="min-h-[64px] rounded-card border border-line bg-card"
-                inner="min-h-[64px] flex-row items-center px-4"
+                className="flex-1"
+                inner="min-h-[64px] justify-center px-4"
               >
-                <View className="flex-1 py-3">
+                <View className="items-start self-stretch py-3">
                   <Text numberOfLines={1} className="font-medium text-base text-ink">{item.title}</Text>
                   <Text className="mt-0.5 font-body text-sm text-muted">{when(item.updated_at)}</Text>
                 </View>
-                <Pressable accessibilityRole="button" accessibilityLabel={`Delete ${item.title}`} onPress={() => remove(item)} className="h-11 w-11 items-center justify-center">
-                  <Icon name="trash" color={colors.muted} size={20} />
-                </Pressable>
               </PressScale>
+              <Pressable accessibilityRole="button" accessibilityLabel={`Delete ${item.title}`} hitSlop={8} onPress={() => remove(item)} className="h-11 w-11 items-center justify-center">
+                <Icon name="trash" color={colors.muted} size={20} />
+              </Pressable>
             </Animated.View>
           )}
         />
