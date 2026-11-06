@@ -66,7 +66,7 @@ async function tapAt([x, y]) {
   await ev(`(()=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:${x - 20}px;top:${y - 20}px;width:40px;height:40px;border-radius:50%;background:rgba(31,41,36,.28);pointer-events:none;z-index:99999;transition:all .45s ease-out';document.body.appendChild(d);requestAnimationFrame(()=>{d.style.transform='scale(1.6)';d.style.opacity='0'});setTimeout(()=>d.remove(),500)})()`);
   for (const type of ["mouseMoved", "mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 });
 }
-const find = (text) => `[...document.querySelectorAll('[aria-label],[role=button],[role=tab],a,button')].filter(e=>e.offsetParent!==null).filter(e=>(e.getAttribute('aria-label')||e.innerText||'').trim().startsWith(${JSON.stringify(text)}))`;
+const find = (text) => `[...document.querySelectorAll('[aria-label],[role=button],[role=tab],a,button')].filter(e=>e.offsetParent!==null).filter(e=>{const t=(e.getAttribute('aria-label')||e.innerText||'').trim();return ${JSON.stringify(text)}.startsWith('=')?t===${JSON.stringify(text)}.slice(1):t.startsWith(${JSON.stringify(text)})})`;
 async function tap(text, wait = 1400, expect = null) {
   for (let attempt = 0; attempt < 2; attempt++) {
     await rect(find(text));
@@ -83,6 +83,14 @@ async function type(label, text) {
   await ev(`document.querySelector('[aria-label="${label}"]')?.focus()`);
   for (const ch of text) { await send("Input.insertText", { text: ch }); await sleep(45); }
   await sleep(500);
+}
+async function waitText(text, ms = 25000) {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    if (await ev(`document.body.innerText.toLowerCase().includes(${JSON.stringify(text.toLowerCase())})`)) return true; // innerText follows CSS text-transform, so compare in lower case
+    await sleep(500);
+  }
+  return false;
 }
 const go = async (p, wait = 4500) => { await send("Page.navigate", { url: BASE + p }); await sleep(wait); };
 const scroll = (y) => ev(`(()=>{const s=[...document.querySelectorAll('*')].find(e=>e.scrollHeight>e.clientHeight+40&&/auto|scroll/.test(getComputedStyle(e).overflowY));(s||document.scrollingElement).scrollBy({top:${y},behavior:'smooth'})})()`);
@@ -128,6 +136,76 @@ const SCENES = {
     await go("/home", 5000);
     await tap("Me", 2500); await scroll(250); await sleep(1800); await scroll(-250); await sleep(1800);
     await tap("Resources", 3500, "Tele-MANAS"); await scroll(500); await sleep(2500);
+  },
+  // Evening chat. It saves to the encrypted vault but never opens the Private space screen (the browser build shows a dev-only warning there).
+  async "09-friend"() {
+    await go("/home", 5000);
+    await tap("Evening chat", 3000, "How was your day?");
+    await tap("Good day", 1800);
+    await type("Best part of your day", "Lunch with a friend");
+    await tap("Next", 1800);
+    await tap("Skip this one", 2500);
+    await tap("Keep this private", 3500, "Saved in your private space");
+    await tap("Done", 1800);
+  },
+  async "10-reminders"() {
+    await go("/home", 5000);
+    await tap("Me", 2500);
+    await tap("Reminders", 3000, "Gentle nudges");
+    await scroll(450); await sleep(2500); await scroll(-450); await sleep(1800);
+  },
+  async "11-affirmation"() {
+    await go("/home", 5000);
+    await scroll(700); await sleep(2200);
+    await tap("Another one", 2200);
+    await tap("Another one", 2200);
+    await tap("Keep this", 2600, "Kept privately");
+  },
+  // Onboarding: a fresh profile (every run starts one) goes intro, four questions, then sign-in.
+  async "00-onboarding"() {
+    await go("/", 500);
+    await sleep(6500);
+    await tap("Next", 2200); await tap("Next", 2200); await tap("Skip intro", 2200, "What should Sol call you?"); // on the web build the Next button never becomes "Let’s begin" (that scroll event only fires on phones)
+    await type("Your name", "Asha");
+    await tap("Next", 1800, "What brings you to Solace?");
+    await tap("Less stress", 900); await tap("Better sleep", 1000);
+    await tap("Next", 1800, "How have you been feeling lately?");
+    await tap("Okay", 1100);
+    await tap("Next", 1800, "When would you like a gentle daily check-in?");
+    await tap("Evening", 1300);
+    await tap("Continue", 3000, "Create your space");
+  },
+  // Chat history: empty list, a new conversation, the list with it, then continue it.
+  async "12-history"() {
+    await go("/home", 5000);
+    await tap("=Sol", 2500, "A gentle space");
+    await tap("New conversation", 3000);
+    await type("Message Sol", "I had a stressful day at work");
+    await tap("Send message", 9000);
+    await tap("Go back", 2500, "RECENT");
+    await tap("I had a stressful", 3500, "AI companion");
+    await tap("Go back", 2500, "RECENT");
+    await tap("New conversation", 2500);
+    await tap("Go back", 2000, "RECENT");
+  },
+  // AI wellness activities: ask for a reflection prompt and an affirmation; the model picks the tools, so retry once with a clearer ask.
+  async "13-activities"() {
+    await go("/home", 5000);
+    await tap("=Sol", 2500, "A gentle space");
+    await tap("New conversation", 3000);
+    for (const [ask, retry, card] of [
+      ["Can you give me a short journaling prompt?", "Please offer me a gentle journaling prompt to reflect on.", "A gentle prompt"],
+      ["Can I have a personal affirmation for today?", "Please offer me a short personal affirmation.", "For you"],
+    ]) {
+      await type("Message Sol", ask);
+      await tap("Send message", 500);
+      if (!(await waitText(card, 25000))) {
+        await type("Message Sol", retry);
+        await tap("Send message", 500);
+        if (!(await waitText(card, 25000))) throw new Error(`Sol never showed the "${card}" card`);
+      }
+      await sleep(2500);
+    }
   },
 };
 

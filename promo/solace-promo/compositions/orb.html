@@ -60,6 +60,7 @@
       5: { m: [37, 57, 50, 75, 63, 57], ry: 6.5, ey: 45 },
     };
     const mouth = (m) => `M${m[0]} ${m[1]} Q${m[2]} ${m[3]} ${m[4]} ${m[5]}`;
+    const SH = 20.68; // seconds the inserted beats push the secret and end scenes later (written by build-index.mjs)
     const tl = gsap.timeline({ paused: true });
     // fromTo that applies its starting values only on an element's first tween; later ones must not override the resting state.
     const seen = new Set();
@@ -91,6 +92,7 @@
     const mid = { s: 1.15, x: 160, y: 210 };    // centre (540, 590)
     const up = { s: 0.72, x: 160, y: 90 };     // centre (540, 470)
     const small = { s: 0.56, x: 160, y: 40 };   // centre (540, 420)
+    const beat = { s: 0.5, x: 160, y: -130 };   // centre (540, 250): small, above the phone
     const end = { s: 1.1, x: 160, y: 200 };     // centre (540, 580)
 
     gsap.set("#orb-el", { scale: hook.s, x: hook.x, y: hook.y });
@@ -110,13 +112,14 @@
     ft("#orb-el", { scale: mid.s, x: mid.x, y: mid.y }, { scale: up.s, x: up.x, y: up.y, duration: 0.6, ease: "power3.inOut" }, 6.4);
     blink(8.6, 4);
     // 04 secret: smaller still, calm
-    ft("#orb-el", { scale: up.s, x: up.x, y: up.y }, { scale: small.s, x: small.x, y: small.y, duration: 0.6, ease: "power3.inOut" }, 10.3);
-    blink(13.4, 4);
+    ft("#orb-el", { scale: up.s, x: up.x, y: up.y }, { scale: beat.s, x: beat.x, y: beat.y, duration: 0.55, ease: "power3.inOut" }, 10.4);
+    ft("#orb-el", { scale: beat.s, x: beat.x, y: beat.y }, { scale: small.s, x: small.x, y: small.y, duration: 0.6, ease: "power3.inOut" }, 10.3 + SH);
+    blink(13.4 + SH, 4);
     // 05 end: back to the middle, filled with all five mood colours
-    ft("#orb-el", { scale: small.s, x: small.x, y: small.y }, { scale: end.s, x: end.x, y: end.y, duration: 0.6, ease: "power3.inOut" }, 17.9);
-    ft("#orb-rainbow", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.inOut" }, 18.1);
-    ft("#orb-shine", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.inOut" }, 18.1);
-    morph(18.4, 4, 5, 0.4);
+    ft("#orb-el", { scale: small.s, x: small.x, y: small.y }, { scale: end.s, x: end.x, y: end.y, duration: 0.6, ease: "power3.inOut" }, 17.9 + SH);
+    ft("#orb-rainbow", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.inOut" }, 18.1 + SH);
+    ft("#orb-shine", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.inOut" }, 18.1 + SH);
+    morph(18.4 + SH, 4, 5, 0.4);
 
     window.__timelines["orb"] = tl;
   </script>

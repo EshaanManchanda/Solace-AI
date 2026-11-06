@@ -1,0 +1,16 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #phone-body { position: absolute; left: 1211px; top: 64px; width: 457px; height: 952px; border: 16px solid #1F2924; border-radius: 64px; box-sizing: border-box; box-shadow: 0 30px 60px rgba(31,41,36,0.22); }
+  </style>
+  <div id="root" data-composition-id="phone" data-width="1920" data-height="1080"><div id="phone-body"></div></div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // fromTo that applies its starting values only on an element's first tween (later ones must not override the resting state)
+    const seen = new Set();
+    const ft = (sel, from, to, at) => { const first = !seen.has(sel); seen.add(sel); return tl.fromTo(sel, from, first ? to : { ...to, immediateRender: false }, at); };
+    ft("#phone-body", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.1 }, 0); // the phone is already there at frame 0 (the thumbnail)
+    ft("#phone-body", { opacity: 1, x: 0 }, { opacity: 0, x: 80, duration: 0.4, ease: "power2.in" }, 149.48);
+    window.__timelines["phone"] = tl;
+  </script>
+</template>

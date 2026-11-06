@@ -1,8 +1,8 @@
-# SCRIPT: Solace promo (storyline A, "The orb that feels with you")
+# SCRIPT: Solace promo v2 (storyline A, "The orb that feels with you", now covering every built feature)
 
 **Voice:** Eshaan clone (Chatterbox, ref E:/freelancing/youtube/techlovev/_raw/voice-ref-eshaan.wav)
 
-Claims stay inside what the app does: the Private space and evening chat are encrypted on the phone and never uploaded; normal chat with Sol uses Google Gemini and is not part of this promise.
+Claims stay inside what the app does: the Private space and evening chat are encrypted on the phone and never uploaded; normal chat with Sol uses Google Gemini and is not part of that promise. Wellness plans and daily challenges are not built and are not mentioned.
 
 ---
 
@@ -18,14 +18,26 @@ Claims stay inside what the app does: the Private space and evening chat are enc
 
     Check in every day, and your streak keeps growing.
 
-## Line 4: the secret
+## Line 4: talk
+
+    Talk to Sol about how you feel. It replies with care, and it remembers how you have been, if you allow it.
+
+## Line 5: suggestions
+
+    When it helps, Sol suggests a breath, a gentle prompt, or an affirmation.
+
+## Line 6: history and reminders
+
+    Every conversation is saved, and gentle reminders arrive at the times you choose.
+
+## Line 7: the secret
 
     And the things you can't tell anyone? Write them here.
 
-## Line 5: the lock
+## Line 8: the lock
 
     They're encrypted, and they never leave your phone.
 
-## Line 6: the claim
+## Line 9: the claim
 
     Solace. A friend who keeps your secrets.

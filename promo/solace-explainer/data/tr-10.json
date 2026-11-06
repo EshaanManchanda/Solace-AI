@@ -1,0 +1,164 @@
+[
+  {
+    "id": "w0",
+    "text": "If",
+    "start": 0,
+    "end": 0.4
+  },
+  {
+    "id": "w1",
+    "text": "someone",
+    "start": 0.4,
+    "end": 0.72
+  },
+  {
+    "id": "w2",
+    "text": "says",
+    "start": 0.72,
+    "end": 1.04
+  },
+  {
+    "id": "w3",
+    "text": "they",
+    "start": 1.04,
+    "end": 1.2
+  },
+  {
+    "id": "w4",
+    "text": "might",
+    "start": 1.2,
+    "end": 1.44
+  },
+  {
+    "id": "w5",
+    "text": "hurt",
+    "start": 1.44,
+    "end": 1.84
+  },
+  {
+    "id": "w6",
+    "text": "themselves,",
+    "start": 1.84,
+    "end": 2.4
+  },
+  {
+    "id": "w7",
+    "text": "Sol",
+    "start": 2.4,
+    "end": 2.8
+  },
+  {
+    "id": "w8",
+    "text": "stops",
+    "start": 2.96,
+    "end": 3.28
+  },
+  {
+    "id": "w9",
+    "text": "chatting",
+    "start": 3.28,
+    "end": 3.76
+  },
+  {
+    "id": "w10",
+    "text": "and",
+    "start": 3.76,
+    "end": 3.92
+  },
+  {
+    "id": "w11",
+    "text": "shows",
+    "start": 3.92,
+    "end": 4.24
+  },
+  {
+    "id": "w12",
+    "text": "real",
+    "start": 4.24,
+    "end": 4.4
+  },
+  {
+    "id": "w13",
+    "text": "help.",
+    "start": 4.56,
+    "end": 5.04
+  },
+  {
+    "id": "w14",
+    "text": "Telemannas",
+    "start": 5.28,
+    "end": 6.24
+  },
+  {
+    "id": "w15",
+    "text": "free",
+    "start": 6.4,
+    "end": 6.72
+  },
+  {
+    "id": "w16",
+    "text": "twenty",
+    "start": 6.88,
+    "end": 7.2
+  },
+  {
+    "id": "w17",
+    "text": "four",
+    "start": 7.2,
+    "end": 7.44
+  },
+  {
+    "id": "w18",
+    "text": "seven.",
+    "start": 7.52,
+    "end": 8.96
+  },
+  {
+    "id": "w19",
+    "text": "That",
+    "start": 8.96,
+    "end": 9.2
+  },
+  {
+    "id": "w20",
+    "text": "check",
+    "start": 9.36,
+    "end": 9.76
+  },
+  {
+    "id": "w21",
+    "text": "runs",
+    "start": 9.76,
+    "end": 10.08
+  },
+  {
+    "id": "w22",
+    "text": "before",
+    "start": 10.08,
+    "end": 10.32
+  },
+  {
+    "id": "w23",
+    "text": "any",
+    "start": 10.32,
+    "end": 10.56
+  },
+  {
+    "id": "w24",
+    "text": "AI",
+    "start": 10.56,
+    "end": 11.04
+  },
+  {
+    "id": "w25",
+    "text": "is",
+    "start": 11.04,
+    "end": 11.2
+  },
+  {
+    "id": "w26",
+    "text": "called.",
+    "start": 11.2,
+    "end": 11.68
+  }
+]

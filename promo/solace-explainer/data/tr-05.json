@@ -1,0 +1,92 @@
+[
+  {
+    "id": "w0",
+    "text": "Each",
+    "start": 0,
+    "end": 0.4
+  },
+  {
+    "id": "w1",
+    "text": "check-in",
+    "start": 0.4,
+    "end": 0.8
+  },
+  {
+    "id": "w2",
+    "text": "adds",
+    "start": 0.96,
+    "end": 1.2
+  },
+  {
+    "id": "w3",
+    "text": "to",
+    "start": 1.2,
+    "end": 1.28
+  },
+  {
+    "id": "w4",
+    "text": "your",
+    "start": 1.28,
+    "end": 1.44
+  },
+  {
+    "id": "w5",
+    "text": "streak",
+    "start": 1.44,
+    "end": 1.92
+  },
+  {
+    "id": "w6",
+    "text": "and",
+    "start": 2.08,
+    "end": 2.24
+  },
+  {
+    "id": "w7",
+    "text": "your",
+    "start": 2.24,
+    "end": 2.4
+  },
+  {
+    "id": "w8",
+    "text": "experience",
+    "start": 2.4,
+    "end": 2.96
+  },
+  {
+    "id": "w9",
+    "text": "points.",
+    "start": 2.96,
+    "end": 3.76
+  },
+  {
+    "id": "w10",
+    "text": "Showing",
+    "start": 3.76,
+    "end": 4.24
+  },
+  {
+    "id": "w11",
+    "text": "up",
+    "start": 4.24,
+    "end": 4.48
+  },
+  {
+    "id": "w12",
+    "text": "is",
+    "start": 4.48,
+    "end": 4.64
+  },
+  {
+    "id": "w13",
+    "text": "what",
+    "start": 4.64,
+    "end": 4.88
+  },
+  {
+    "id": "w14",
+    "text": "counts.",
+    "start": 4.88,
+    "end": 5.52
+  }
+]

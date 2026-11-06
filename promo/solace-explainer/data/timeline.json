@@ -1,0 +1,294 @@
+{
+ "total": 166.07,
+ "scenes": [
+  {
+   "sid": "s01-intro",
+   "start": 0,
+   "dur": 10.46,
+   "line": 0.25,
+   "vdur": 9.76
+  },
+  {
+   "sid": "s02-onboarding",
+   "start": 10.459999999999999,
+   "dur": 8.74,
+   "line": 10.71,
+   "vdur": 8.04
+  },
+  {
+   "sid": "s03-checkin",
+   "start": 19.199999999999996,
+   "dur": 9.7,
+   "line": 19.45,
+   "vdur": 9
+  },
+  {
+   "sid": "s04-orb",
+   "start": 28.899999999999995,
+   "dur": 9.06,
+   "line": 29.15,
+   "vdur": 8.36
+  },
+  {
+   "sid": "s05-streak",
+   "start": 37.959999999999994,
+   "dur": 6.34,
+   "line": 38.21,
+   "vdur": 5.64
+  },
+  {
+   "sid": "s06-chat",
+   "start": 44.3,
+   "dur": 10.86,
+   "line": 44.55,
+   "vdur": 10.16
+  },
+  {
+   "sid": "s07-suggest",
+   "start": 55.16,
+   "dur": 9.74,
+   "line": 55.41,
+   "vdur": 9.04
+  },
+  {
+   "sid": "s08-personal",
+   "start": 64.89999999999999,
+   "dur": 10.5,
+   "line": 65.15,
+   "vdur": 9.8
+  },
+  {
+   "sid": "s09-history",
+   "start": 75.39999999999999,
+   "dur": 8.26,
+   "line": 75.65,
+   "vdur": 7.56
+  },
+  {
+   "sid": "s10-safety",
+   "start": 83.66,
+   "dur": 12.42,
+   "line": 83.91,
+   "vdur": 11.72
+  },
+  {
+   "sid": "s11-breathe",
+   "start": 96.08,
+   "dur": 8.3,
+   "line": 96.33,
+   "vdur": 7.6
+  },
+  {
+   "sid": "s12-calm",
+   "start": 104.38,
+   "dur": 11.42,
+   "line": 104.63,
+   "vdur": 10.72
+  },
+  {
+   "sid": "s13-affirm",
+   "start": 115.8,
+   "dur": 5.98,
+   "line": 116.05,
+   "vdur": 5.28
+  },
+  {
+   "sid": "s14-private",
+   "start": 121.78,
+   "dur": 13.58,
+   "line": 122.03,
+   "vdur": 12.88
+  },
+  {
+   "sid": "s15-reminders",
+   "start": 135.36,
+   "dur": 14.22,
+   "line": 135.61,
+   "vdur": 13.52
+  },
+  {
+   "sid": "s16-close",
+   "start": 149.58,
+   "dur": 16.49,
+   "line": 149.83,
+   "vdur": 13.84
+  }
+ ],
+ "captions": [
+  [
+   "This is Solace, a calm AI companion I built for the Humanity Founders hackathon.",
+   0.37,
+   6.12
+  ],
+  [
+   "Its mascot is Sol, a little orb.",
+   6.12,
+   8.42
+  ],
+  [
+   "No account is needed.",
+   8.42,
+   9.93
+  ],
+  [
+   "It starts with four quick questions: your name, what brings you here, how you feel, and when you would like a daily check-in.",
+   10.83,
+   18.67
+  ],
+  [
+   "Every day, you check in.",
+   19.57,
+   21.23
+  ],
+  [
+   "You pick how you feel, name the feelings behind it, and add a note if you want.",
+   21.23,
+   26.71
+  ],
+  [
+   "It takes under a minute.",
+   26.71,
+   28.37
+  ],
+  [
+   "Sol is the orb.",
+   29.27,
+   30.13
+  ],
+  [
+   "Its colour and face follow your mood, so a rough day looks different from a good one.",
+   30.13,
+   34.98
+  ],
+  [
+   "The message under it follows your mood too.",
+   34.98,
+   37.43
+  ],
+  [
+   "Each check-in adds to your streak and your experience points.",
+   38.33,
+   42.14
+  ],
+  [
+   "Showing up is what counts.",
+   42.14,
+   43.77
+  ],
+  [
+   "You can talk to Sol about how you feel, any time.",
+   44.67,
+   48.16
+  ],
+  [
+   "Sol is an AI, and it says so.",
+   48.16,
+   50.22
+  ],
+  [
+   "Replies come from Google Gemini, and they appear word by word.",
+   50.22,
+   54.63
+  ],
+  [
+   "When it helps, Sol suggests something small: a breathing exercise, a gentle journaling prompt, or a personal affirmation, right inside the chat.",
+   55.53,
+   64.37
+  ],
+  [
+   "Sol gets to know you through your check-ins, but only if you allow it.",
+   65.27,
+   69.13
+  ],
+  [
+   "One setting turns that memory on or off, and the lines on Home are matched to how you have been feeling.",
+   69.13,
+   74.87
+  ],
+  [
+   "Every conversation is saved.",
+   75.77,
+   77.46
+  ],
+  [
+   "Come back to an old chat and continue it, start a new one, or delete the ones you do not want.",
+   77.46,
+   83.13
+  ],
+  [
+   "If someone says they might hurt themselves, Sol stops chatting and shows real help.",
+   84.03,
+   90.04
+  ],
+  [
+   "Tele-MANAS, free, twenty-four seven.",
+   90.04,
+   92.65
+  ],
+  [
+   "That check runs before any AI is called.",
+   92.65,
+   95.55
+  ],
+  [
+   "When you need to slow down, there is guided breathing.",
+   96.45,
+   100.08
+  ],
+  [
+   "Four slow cycles, with a soft sound and a gentle haptic.",
+   100.08,
+   103.85
+  ],
+  [
+   "The Calm screen has six nature sounds, a sleep timer, and a quiet meditation timer.",
+   104.75,
+   111.36
+  ],
+  [
+   "I made the sounds myself, so nothing is licensed.",
+   111.36,
+   115.27
+  ],
+  [
+   "Affirmations match your mood.",
+   116.17,
+   118.03
+  ],
+  [
+   "Tap another one, or keep it in your private space.",
+   118.03,
+   121.25
+  ],
+  [
+   "The evening chat asks how your day was.",
+   122.15,
+   124.55
+  ],
+  [
+   "If you keep your answers, they are encrypted on your phone and never leave it.",
+   124.55,
+   129.35
+  ],
+  [
+   "Only if you choose Ask Sol about this, after a clear warning, one note is sent to Gemini.",
+   129.35,
+   134.83
+  ],
+  [
+   "Gentle reminders can nudge you to check in, hear an affirmation, take a breathing break, look after yourself, or chat in the evening.",
+   135.73,
+   143.67
+  ],
+  [
+   "You choose the times, and each one opens the right screen.",
+   143.67,
+   147.14
+  ],
+  [
+   "And help is always one tap away.",
+   147.14,
+   149.05
+  ]
+ ]
+}

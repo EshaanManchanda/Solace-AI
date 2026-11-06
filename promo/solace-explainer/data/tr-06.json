@@ -1,0 +1,182 @@
+[
+  {
+    "id": "w0",
+    "text": "You",
+    "start": 0,
+    "end": 0.32
+  },
+  {
+    "id": "w1",
+    "text": "can",
+    "start": 0.32,
+    "end": 0.48
+  },
+  {
+    "id": "w2",
+    "text": "talk",
+    "start": 0.48,
+    "end": 0.72
+  },
+  {
+    "id": "w3",
+    "text": "to",
+    "start": 0.72,
+    "end": 0.88
+  },
+  {
+    "id": "w4",
+    "text": "Saul",
+    "start": 0.88,
+    "end": 1.36
+  },
+  {
+    "id": "w5",
+    "text": "about",
+    "start": 1.36,
+    "end": 1.52
+  },
+  {
+    "id": "w6",
+    "text": "how",
+    "start": 1.52,
+    "end": 1.76
+  },
+  {
+    "id": "w7",
+    "text": "you",
+    "start": 1.76,
+    "end": 1.92
+  },
+  {
+    "id": "w8",
+    "text": "feel.",
+    "start": 1.92,
+    "end": 2.48
+  },
+  {
+    "id": "w9",
+    "text": "Any",
+    "start": 2.48,
+    "end": 2.8
+  },
+  {
+    "id": "w10",
+    "text": "time.",
+    "start": 2.8,
+    "end": 3.44
+  },
+  {
+    "id": "w11",
+    "text": "Sol",
+    "start": 3.44,
+    "end": 4
+  },
+  {
+    "id": "w12",
+    "text": "is",
+    "start": 4,
+    "end": 4.16
+  },
+  {
+    "id": "w13",
+    "text": "an",
+    "start": 4.16,
+    "end": 4.32
+  },
+  {
+    "id": "w14",
+    "text": "AI",
+    "start": 4.32,
+    "end": 4.88
+  },
+  {
+    "id": "w15",
+    "text": "and",
+    "start": 4.96,
+    "end": 5.2
+  },
+  {
+    "id": "w16",
+    "text": "it",
+    "start": 5.2,
+    "end": 5.36
+  },
+  {
+    "id": "w17",
+    "text": "says",
+    "start": 5.36,
+    "end": 5.68
+  },
+  {
+    "id": "w18",
+    "text": "so.",
+    "start": 5.68,
+    "end": 6.24
+  },
+  {
+    "id": "w19",
+    "text": "Replies",
+    "start": 6.24,
+    "end": 6.88
+  },
+  {
+    "id": "w20",
+    "text": "come",
+    "start": 6.88,
+    "end": 7.04
+  },
+  {
+    "id": "w21",
+    "text": "from",
+    "start": 7.04,
+    "end": 7.2
+  },
+  {
+    "id": "w22",
+    "text": "Google",
+    "start": 7.2,
+    "end": 7.68
+  },
+  {
+    "id": "w23",
+    "text": "Gemini",
+    "start": 7.68,
+    "end": 8.24
+  },
+  {
+    "id": "w24",
+    "text": "and",
+    "start": 8.48,
+    "end": 8.64
+  },
+  {
+    "id": "w25",
+    "text": "they",
+    "start": 8.64,
+    "end": 8.88
+  },
+  {
+    "id": "w26",
+    "text": "appear",
+    "start": 8.88,
+    "end": 9.28
+  },
+  {
+    "id": "w27",
+    "text": "word",
+    "start": 9.28,
+    "end": 9.52
+  },
+  {
+    "id": "w28",
+    "text": "by",
+    "start": 9.52,
+    "end": 9.68
+  },
+  {
+    "id": "w29",
+    "text": "word.",
+    "start": 9.68,
+    "end": 10
+  }
+]

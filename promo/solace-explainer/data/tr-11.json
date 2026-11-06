@@ -1,0 +1,128 @@
+[
+  {
+    "id": "w0",
+    "text": "When",
+    "start": 0,
+    "end": 0.32
+  },
+  {
+    "id": "w1",
+    "text": "you",
+    "start": 0.32,
+    "end": 0.48
+  },
+  {
+    "id": "w2",
+    "text": "need",
+    "start": 0.48,
+    "end": 0.64
+  },
+  {
+    "id": "w3",
+    "text": "to",
+    "start": 0.64,
+    "end": 0.8
+  },
+  {
+    "id": "w4",
+    "text": "slow",
+    "start": 0.8,
+    "end": 1.12
+  },
+  {
+    "id": "w5",
+    "text": "down,",
+    "start": 1.12,
+    "end": 1.52
+  },
+  {
+    "id": "w6",
+    "text": "there",
+    "start": 1.52,
+    "end": 1.76
+  },
+  {
+    "id": "w7",
+    "text": "is",
+    "start": 1.76,
+    "end": 1.92
+  },
+  {
+    "id": "w8",
+    "text": "guided",
+    "start": 1.92,
+    "end": 2.4
+  },
+  {
+    "id": "w9",
+    "text": "breathing.",
+    "start": 2.4,
+    "end": 3.12
+  },
+  {
+    "id": "w10",
+    "text": "Four",
+    "start": 3.12,
+    "end": 3.52
+  },
+  {
+    "id": "w11",
+    "text": "slow",
+    "start": 3.52,
+    "end": 3.92
+  },
+  {
+    "id": "w12",
+    "text": "cycles",
+    "start": 3.92,
+    "end": 4.56
+  },
+  {
+    "id": "w13",
+    "text": "with",
+    "start": 4.72,
+    "end": 5.04
+  },
+  {
+    "id": "w14",
+    "text": "a",
+    "start": 5.04,
+    "end": 5.2
+  },
+  {
+    "id": "w15",
+    "text": "soft",
+    "start": 5.2,
+    "end": 5.6
+  },
+  {
+    "id": "w16",
+    "text": "sound",
+    "start": 5.6,
+    "end": 6
+  },
+  {
+    "id": "w17",
+    "text": "and",
+    "start": 6,
+    "end": 6.16
+  },
+  {
+    "id": "w18",
+    "text": "a",
+    "start": 6.16,
+    "end": 6.24
+  },
+  {
+    "id": "w19",
+    "text": "gentle",
+    "start": 6.24,
+    "end": 6.64
+  },
+  {
+    "id": "w20",
+    "text": "haptic.",
+    "start": 6.64,
+    "end": 7.52
+  }
+]

@@ -1,0 +1,7 @@
+renders/
+.hyperframes/
+node_modules/
+assets/voice/
+assets/bgm/
+assets/clips/
+snapshots/

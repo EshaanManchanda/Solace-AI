@@ -1,0 +1,25 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-600.ttf"); font-weight: 600; }
+    #root { position: absolute; inset: 0; }
+    .blbl { position: absolute; left: 90px; top: 100px; font: 800 34px/40px Inter, sans-serif; letter-spacing: 0.18em; color: #2F5641; }
+    .ph { position: absolute; left: 150px; top: 380px; width: 780px; height: 840px; border: 14px solid #1F2924; border-radius: 56px; box-sizing: border-box; overflow: hidden; background: #FBF7F2; box-shadow: 0 30px 60px rgba(31,41,36,0.22); }
+    .scr { position: absolute; left: 0; width: 752px; height: 1627px; }
+  </style>
+  <div id="root" data-composition-id="s02a-talk" data-width="1080" data-height="1920">
+    <div class="blbl" id="s02a-talk-lbl">TALK TO SOL</div>
+    <div class="ph" id="s02a-talk-ph" data-layout-allow-overflow>
+      <video id="s02a-talk-v0" class="clip scr" src="assets/clips/05-chat.mp4" data-start="0" data-duration="8.5" data-media-start="4.5" data-track-index="1" style="top: -90px" muted playsinline></video>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const seen = new Set();
+    const ft = (sel, from, to, at) => { const first = !seen.has(sel); seen.add(sel); return tl.fromTo(sel, from, first ? to : { ...to, immediateRender: false }, at); };
+    ft("#s02a-talk-lbl", { opacity: 0, y: 14, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 0.2);
+    ft("#s02a-talk-ph", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "expo.out" }, 0.15);
+    ft("#s02a-talk-v0", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 0);
+    ft("#s02a-talk-lbl,#s02a-talk-ph", { opacity: 1 }, { opacity: 0, duration: 0.22, ease: "power1.in" }, 8.24);
+    window.__timelines["s02a-talk"] = tl;
+  </script>
+</template>

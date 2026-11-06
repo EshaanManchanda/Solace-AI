@@ -1,0 +1,37 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-600.ttf"); font-weight: 600; }
+    #root { position: absolute; inset: 0; }
+    .orb { position: absolute; left: 70px; top: 120px; }
+    #s16-close-mark { position: absolute; left: 760px; top: 250px; font: 600 190px/200px Fraunces, serif; color: #1F2924; letter-spacing: -0.02em; }
+    #s16-close-mark span { display: inline-block; opacity: 0; }
+    #s16-close-nxt { position: absolute; left: 764px; top: 500px; font: 700 50px/64px Inter, sans-serif; color: #2F5641; opacity: 0; }
+    #s16-close-lst { position: absolute; left: 764px; top: 570px; font: 600 44px/58px Inter, sans-serif; color: #526059; }
+    #s16-close-lst span { display: block; opacity: 0; }
+    #s16-close-note { position: absolute; left: 764px; top: 900px; width: 960px; font: 600 34px/46px Inter, sans-serif; color: #526059; opacity: 0; text-wrap: balance; }
+  </style>
+  <div id="root" data-composition-id="s16-close" data-width="1920" data-height="1080">
+    <svg id="s16-close-orb" class="orb" width="660" height="660" viewBox="0 0 100 100"><defs>
+      <radialGradient id="s16-close-g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F7D27A" stop-opacity="0.9" /><stop offset="1" stop-color="#F7D27A" stop-opacity="0" /></radialGradient>
+      <linearGradient id="s16-close-r" x1="0.1" y1="0.1" x2="0.9" y2="0.9"><stop offset="0" stop-color="#B9ADDC" /><stop offset="0.28" stop-color="#A7C1E0" /><stop offset="0.5" stop-color="#A8C9B3" /><stop offset="0.74" stop-color="#F7D27A" /><stop offset="1" stop-color="#F2B8A0" /></linearGradient>
+      <radialGradient id="s16-close-s" cx="38%" cy="30%" r="55%"><stop offset="0" stop-color="#fff" stop-opacity="0.7" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient></defs>
+      <circle cx="50" cy="50" r="50" fill="url(#s16-close-g)" /><g transform="translate(50 50) scale(0.64) translate(-50 -50)"><circle cx="50" cy="50" r="46" fill="url(#s16-close-r)" /><circle cx="50" cy="50" r="46" fill="url(#s16-close-s)" />
+      <ellipse cx="36" cy="46" rx="4" ry="5.5" fill="#1F2924" /><ellipse cx="64" cy="46" rx="4" ry="5.5" fill="#1F2924" /><path d="M40 60 Q50 68 60 60" stroke="#1F2924" stroke-width="3" stroke-linecap="round" fill="none" /><ellipse cx="28" cy="58" rx="5" ry="3" fill="#E8A24A" opacity="0.5" /><ellipse cx="72" cy="58" rx="5" ry="3" fill="#E8A24A" opacity="0.5" /></g></svg>
+    <div id="s16-close-mark"><span>S</span><span>o</span><span>l</span><span>a</span><span>c</span><span>e</span></div>
+    <div id="s16-close-nxt">Next, on the roadmap:</div>
+    <div id="s16-close-lst"><span>Hindi</span><span>Mood insights</span><span>A lock for your private space</span><span>Wellness plans</span><span>Small daily challenges</span></div>
+    <div id="s16-close-note">A calm companion, not a substitute for professional care.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // fromTo that applies its starting values only on an element's first tween (later ones must not override the resting state)
+    const seen = new Set();
+    const ft = (sel, from, to, at) => { const first = !seen.has(sel); seen.add(sel); return tl.fromTo(sel, from, first ? to : { ...to, immediateRender: false }, at); };
+    ft("#s16-close-orb", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.8)" }, 0.2);
+    ft("#s16-close-mark span", { opacity: 0, y: 40, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out", stagger: 0.06 }, 0.5);
+    ft("#s16-close-nxt", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 4.15);
+    ft("#s16-close-lst span", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out", stagger: 0.18 }, 5.26);
+    ft("#s16-close-note", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 10.38);
+    window.__timelines["s16-close"] = tl;
+  </script>
+</template>

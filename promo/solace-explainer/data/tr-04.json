@@ -1,0 +1,176 @@
+[
+  {
+    "id": "w0",
+    "text": "Sol",
+    "start": 0.16,
+    "end": 0.56
+  },
+  {
+    "id": "w1",
+    "text": "is",
+    "start": 0.56,
+    "end": 0.72
+  },
+  {
+    "id": "w2",
+    "text": "the",
+    "start": 0.72,
+    "end": 0.88
+  },
+  {
+    "id": "w3",
+    "text": "orb.",
+    "start": 0.88,
+    "end": 1.36
+  },
+  {
+    "id": "w4",
+    "text": "Its",
+    "start": 1.36,
+    "end": 1.6
+  },
+  {
+    "id": "w5",
+    "text": "colour",
+    "start": 1.6,
+    "end": 2
+  },
+  {
+    "id": "w6",
+    "text": "and",
+    "start": 2,
+    "end": 2.16
+  },
+  {
+    "id": "w7",
+    "text": "face",
+    "start": 2.16,
+    "end": 2.32
+  },
+  {
+    "id": "w8",
+    "text": "follow",
+    "start": 2.48,
+    "end": 2.8
+  },
+  {
+    "id": "w9",
+    "text": "your",
+    "start": 2.8,
+    "end": 2.96
+  },
+  {
+    "id": "w10",
+    "text": "mood.",
+    "start": 2.96,
+    "end": 3.44
+  },
+  {
+    "id": "w11",
+    "text": "So",
+    "start": 3.44,
+    "end": 3.52
+  },
+  {
+    "id": "w12",
+    "text": "a",
+    "start": 3.68,
+    "end": 3.76
+  },
+  {
+    "id": "w13",
+    "text": "rough",
+    "start": 3.76,
+    "end": 4.08
+  },
+  {
+    "id": "w14",
+    "text": "day",
+    "start": 4.08,
+    "end": 4.32
+  },
+  {
+    "id": "w15",
+    "text": "looks",
+    "start": 4.32,
+    "end": 4.56
+  },
+  {
+    "id": "w16",
+    "text": "different",
+    "start": 4.56,
+    "end": 4.88
+  },
+  {
+    "id": "w17",
+    "text": "from",
+    "start": 4.88,
+    "end": 5.12
+  },
+  {
+    "id": "w18",
+    "text": "a",
+    "start": 5.12,
+    "end": 5.2
+  },
+  {
+    "id": "w19",
+    "text": "good",
+    "start": 5.2,
+    "end": 5.44
+  },
+  {
+    "id": "w20",
+    "text": "one.",
+    "start": 5.44,
+    "end": 6
+  },
+  {
+    "id": "w21",
+    "text": "The",
+    "start": 6,
+    "end": 6.16
+  },
+  {
+    "id": "w22",
+    "text": "message",
+    "start": 6.16,
+    "end": 6.56
+  },
+  {
+    "id": "w23",
+    "text": "under",
+    "start": 6.56,
+    "end": 6.8
+  },
+  {
+    "id": "w24",
+    "text": "it",
+    "start": 6.8,
+    "end": 7.04
+  },
+  {
+    "id": "w25",
+    "text": "follows",
+    "start": 7.04,
+    "end": 7.36
+  },
+  {
+    "id": "w26",
+    "text": "your",
+    "start": 7.36,
+    "end": 7.52
+  },
+  {
+    "id": "w27",
+    "text": "mood",
+    "start": 7.52,
+    "end": 7.76
+  },
+  {
+    "id": "w28",
+    "text": "too.",
+    "start": 7.84,
+    "end": 8.16
+  }
+]

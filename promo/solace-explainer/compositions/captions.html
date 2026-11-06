@@ -1,0 +1,121 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .cap { position: absolute; left: 120px; top: 868px; width: 1000px; opacity: 0; }
+    .pill { display: inline-block; max-width: 1000px; padding: 14px 28px 16px; border-radius: 22px; background: #ffffff; box-shadow: 0 10px 28px rgba(31, 41, 36, 0.14); font-family: Inter, sans-serif; font-weight: 800; font-size: 40px; line-height: 1.2; color: #1F2924; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div class="cap" id="cap-0"><span class="pill">This is Solace, a calm AI companion I built for the Humanity Founders hackathon.</span></div>
+    <div class="cap" id="cap-1"><span class="pill">Its mascot is Sol, a little orb.</span></div>
+    <div class="cap" id="cap-2"><span class="pill">No account is needed.</span></div>
+    <div class="cap" id="cap-3"><span class="pill">It starts with four quick questions: your name, what brings you here, how you feel, and when you would like a daily check-in.</span></div>
+    <div class="cap" id="cap-4"><span class="pill">Every day, you check in.</span></div>
+    <div class="cap" id="cap-5"><span class="pill">You pick how you feel, name the feelings behind it, and add a note if you want.</span></div>
+    <div class="cap" id="cap-6"><span class="pill">It takes under a minute.</span></div>
+    <div class="cap" id="cap-7"><span class="pill">Sol is the orb.</span></div>
+    <div class="cap" id="cap-8"><span class="pill">Its colour and face follow your mood, so a rough day looks different from a good one.</span></div>
+    <div class="cap" id="cap-9"><span class="pill">The message under it follows your mood too.</span></div>
+    <div class="cap" id="cap-10"><span class="pill">Each check-in adds to your streak and your experience points.</span></div>
+    <div class="cap" id="cap-11"><span class="pill">Showing up is what counts.</span></div>
+    <div class="cap" id="cap-12"><span class="pill">You can talk to Sol about how you feel, any time.</span></div>
+    <div class="cap" id="cap-13"><span class="pill">Sol is an AI, and it says so.</span></div>
+    <div class="cap" id="cap-14"><span class="pill">Replies come from Google Gemini, and they appear word by word.</span></div>
+    <div class="cap" id="cap-15"><span class="pill">When it helps, Sol suggests something small: a breathing exercise, a gentle journaling prompt, or a personal affirmation, right inside the chat.</span></div>
+    <div class="cap" id="cap-16"><span class="pill">Sol gets to know you through your check-ins, but only if you allow it.</span></div>
+    <div class="cap" id="cap-17"><span class="pill">One setting turns that memory on or off, and the lines on Home are matched to how you have been feeling.</span></div>
+    <div class="cap" id="cap-18"><span class="pill">Every conversation is saved.</span></div>
+    <div class="cap" id="cap-19"><span class="pill">Come back to an old chat and continue it, start a new one, or delete the ones you do not want.</span></div>
+    <div class="cap" id="cap-20"><span class="pill">If someone says they might hurt themselves, Sol stops chatting and shows real help.</span></div>
+    <div class="cap" id="cap-21"><span class="pill">Tele-MANAS, free, twenty-four seven.</span></div>
+    <div class="cap" id="cap-22"><span class="pill">That check runs before any AI is called.</span></div>
+    <div class="cap" id="cap-23"><span class="pill">When you need to slow down, there is guided breathing.</span></div>
+    <div class="cap" id="cap-24"><span class="pill">Four slow cycles, with a soft sound and a gentle haptic.</span></div>
+    <div class="cap" id="cap-25"><span class="pill">The Calm screen has six nature sounds, a sleep timer, and a quiet meditation timer.</span></div>
+    <div class="cap" id="cap-26"><span class="pill">I made the sounds myself, so nothing is licensed.</span></div>
+    <div class="cap" id="cap-27"><span class="pill">Affirmations match your mood.</span></div>
+    <div class="cap" id="cap-28"><span class="pill">Tap another one, or keep it in your private space.</span></div>
+    <div class="cap" id="cap-29"><span class="pill">The evening chat asks how your day was.</span></div>
+    <div class="cap" id="cap-30"><span class="pill">If you keep your answers, they are encrypted on your phone and never leave it.</span></div>
+    <div class="cap" id="cap-31"><span class="pill">Only if you choose Ask Sol about this, after a clear warning, one note is sent to Gemini.</span></div>
+    <div class="cap" id="cap-32"><span class="pill">Gentle reminders can nudge you to check in, hear an affirmation, take a breathing break, look after yourself, or chat in the evening.</span></div>
+    <div class="cap" id="cap-33"><span class="pill">You choose the times, and each one opens the right screen.</span></div>
+    <div class="cap" id="cap-34"><span class="pill">And help is always one tap away.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // fromTo that applies its starting values only on an element's first tween (later ones must not override the resting state)
+    const seen = new Set();
+    const ft = (sel, from, to, at) => { const first = !seen.has(sel); seen.add(sel); return tl.fromTo(sel, from, first ? to : { ...to, immediateRender: false }, at); };
+    ft("#cap-0", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 0.37);
+    ft("#cap-0", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 6.02);
+    ft("#cap-1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 6.12);
+    ft("#cap-1", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 8.32);
+    ft("#cap-2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 8.42);
+    ft("#cap-2", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 9.83);
+    ft("#cap-3", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 10.83);
+    ft("#cap-3", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 18.57);
+    ft("#cap-4", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 19.57);
+    ft("#cap-4", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 21.13);
+    ft("#cap-5", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 21.23);
+    ft("#cap-5", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 26.61);
+    ft("#cap-6", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 26.71);
+    ft("#cap-6", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 28.27);
+    ft("#cap-7", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 29.27);
+    ft("#cap-7", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 30.03);
+    ft("#cap-8", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 30.13);
+    ft("#cap-8", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 34.88);
+    ft("#cap-9", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 34.98);
+    ft("#cap-9", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 37.33);
+    ft("#cap-10", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 38.33);
+    ft("#cap-10", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 42.04);
+    ft("#cap-11", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 42.14);
+    ft("#cap-11", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 43.67);
+    ft("#cap-12", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 44.67);
+    ft("#cap-12", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 48.06);
+    ft("#cap-13", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 48.16);
+    ft("#cap-13", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 50.12);
+    ft("#cap-14", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 50.22);
+    ft("#cap-14", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 54.53);
+    ft("#cap-15", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 55.53);
+    ft("#cap-15", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 64.27);
+    ft("#cap-16", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 65.27);
+    ft("#cap-16", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 69.03);
+    ft("#cap-17", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 69.13);
+    ft("#cap-17", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 74.77);
+    ft("#cap-18", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 75.77);
+    ft("#cap-18", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 77.36);
+    ft("#cap-19", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 77.46);
+    ft("#cap-19", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 83.03);
+    ft("#cap-20", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 84.03);
+    ft("#cap-20", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 89.94);
+    ft("#cap-21", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 90.04);
+    ft("#cap-21", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 92.55);
+    ft("#cap-22", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 92.65);
+    ft("#cap-22", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 95.45);
+    ft("#cap-23", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 96.45);
+    ft("#cap-23", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 99.98);
+    ft("#cap-24", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 100.08);
+    ft("#cap-24", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 103.75);
+    ft("#cap-25", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 104.75);
+    ft("#cap-25", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 111.26);
+    ft("#cap-26", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 111.36);
+    ft("#cap-26", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 115.17);
+    ft("#cap-27", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 116.17);
+    ft("#cap-27", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 117.93);
+    ft("#cap-28", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 118.03);
+    ft("#cap-28", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 121.15);
+    ft("#cap-29", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 122.15);
+    ft("#cap-29", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 124.45);
+    ft("#cap-30", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 124.55);
+    ft("#cap-30", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 129.25);
+    ft("#cap-31", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 129.35);
+    ft("#cap-31", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 134.73);
+    ft("#cap-32", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 135.73);
+    ft("#cap-32", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 143.57);
+    ft("#cap-33", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 143.67);
+    ft("#cap-33", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 147.04);
+    ft("#cap-34", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 147.14);
+    ft("#cap-34", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.in" }, 148.95);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
