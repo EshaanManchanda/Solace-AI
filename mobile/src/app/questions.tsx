@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
 import { Button, Chip, Dots, tap } from "@/components/ui";
@@ -36,7 +36,7 @@ export default function Questions() {
 
   return (
     <SafeAreaView className="flex-1 bg-cream">
-      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} className="flex-1">
+      <KeyboardAvoidingView behavior="padding" className="flex-1">
         <View className="flex-row items-center justify-between px-6 pt-2">
           <Pressable accessibilityRole="button" accessibilityLabel="Back" disabled={step === 0} onPress={() => setStep(step - 1)} className="min-h-[44px] min-w-[44px] justify-center">
             <Text className={`text-2xl ${step === 0 ? "text-cream" : "text-muted"}`}>←</Text>

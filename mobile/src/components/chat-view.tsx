@@ -2,7 +2,7 @@ import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import { fetch as expoFetch } from "expo/fetch";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { Sol } from "./sol";
 import { AffirmationCard, BreathingCard, CrisisCard, ReflectionCard } from "./tool-cards";
 import { tap } from "./ui";
@@ -34,7 +34,7 @@ export function ChatView({ id, initial }: { id: string; initial: UIMessage[] }) 
   };
 
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} keyboardVerticalOffset={Platform.OS === "ios" ? 8 : 0} className="flex-1">
+    <KeyboardAvoidingView behavior="padding" className="flex-1">
       <ScrollView ref={scroller} keyboardShouldPersistTaps="handled" contentContainerClassName="gap-4 px-4 pb-4 pt-2">
         {messages.length === 0 && (
           <View className="items-center pt-8">

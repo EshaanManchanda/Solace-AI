@@ -7,6 +7,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
 import { Button, tap } from "@/components/ui";
 import { api } from "@/lib/api";
+import { startChat } from "@/lib/chat";
 import { localDate } from "@/lib/date";
 import { K_ANSWERS } from "@/lib/session";
 
@@ -31,7 +32,7 @@ function greeting() {
 function suggestion(h: number, checkedIn: boolean) {
   if (!checkedIn) return { text: "Start with a quick check-in. It takes under a minute.", cta: "Check in", to: "/checkin" as const };
   if (h >= 20) return { text: "Winding down? A few slow breaths can help you sleep.", cta: "Breathe", to: "/breathe" as const };
-  return { text: "Want to talk through your day with Sol?", cta: "Talk to Sol", to: "/(tabs)/sol" as const };
+  return { text: "Want to talk through your day with Sol?", cta: "Talk to Sol", to: "chat" as const };
 }
 
 export default function Home() {
@@ -50,12 +51,13 @@ export default function Home() {
     }, []),
   );
 
+  const loading = !stats && !offline;
   const s = stats ?? { xp: 0, level: 1, levelProgress: 0, streak: 0, checkedInToday: false };
   const tip = suggestion(new Date().getHours(), s.checkedInToday);
   const actions = [
     { label: "Check in", glyph: "📝", to: "/checkin" as const },
     { label: "Breathe", glyph: "🌬️", to: "/breathe" as const },
-    { label: "Talk to Sol", glyph: "💬", to: "/(tabs)/sol" as const },
+    { label: "Talk to Sol", glyph: "💬", to: "chat" as const },
     { label: "Resources", glyph: "📚", to: "/(tabs)/me" as const },
   ];
 
@@ -70,7 +72,7 @@ export default function Home() {
           {s.checkedInToday ? "You’ve checked in today. Lovely." : "How is your heart today?"}
         </Text>
 
-        <Animated.View entering={FadeInDown.duration(400)} className="mt-5 flex-row items-center gap-4 rounded-sheet bg-card p-5">
+        <Animated.View entering={FadeInDown.duration(400)} className={`mt-5 flex-row items-center gap-4 rounded-sheet bg-card p-5 ${loading ? "opacity-60" : ""}`}>
           <Sol size={104} level={s.level} />
           <View className="flex-1">
             <Text className="font-bold text-sm text-sage-dark">SELF-LOVE LEVEL {s.level}</Text>
@@ -93,7 +95,7 @@ export default function Home() {
         <View className="mt-5 rounded-sheet bg-peach-soft p-5">
           <Text className="font-bold text-xs tracking-widest text-muted">SOL SUGGESTS</Text>
           <Text className="mt-2 font-body text-lg leading-7 text-ink">{tip.text}</Text>
-          <View className="mt-3 self-start"><Button label={tip.cta} onPress={() => router.push(tip.to)} /></View>
+          <View className="mt-3 self-start"><Button label={tip.cta} onPress={() => (tip.to === "chat" ? startChat(router) : router.push(tip.to))} /></View>
         </View>
 
         <View className="mt-5 flex-row flex-wrap justify-between gap-y-3">
@@ -102,7 +104,7 @@ export default function Home() {
               key={a.label}
               accessibilityRole="button"
               accessibilityLabel={a.label}
-              onPress={() => { tap(); router.push(a.to); }}
+              onPress={() => { tap(); if (a.to === "chat") startChat(router); else router.push(a.to); }}
               className="min-h-[88px] w-[48.5%] items-center justify-center rounded-card border border-line bg-card active:opacity-70"
             >
               <Text className="text-2xl">{a.glyph}</Text>

@@ -24,7 +24,7 @@ Deadline: Tue 10 Nov 11:59 AM. Feature freeze: Mon 2 PM.
 ## Phase 3: Retention + ship (Mon)
 - [x] T11 Reminders + "Send test nudge (5 s)"
 - [x] T12 Journey (7-day mood pills) + Resources
-- [ ] T13 Polish pass (light only)
+- [~] T13 Polish pass (code-level done: tab icons, app icon+splash, 1-tap chat, Android keyboard, sign-up edge case; device pass pending)
 - [ ] T14 Final APK + cron ping
 - [ ] FREEZE Mon 2 PM
 - [ ] T15 Demo video (Mon 2-8 PM)

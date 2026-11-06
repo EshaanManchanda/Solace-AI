@@ -1,14 +1,19 @@
 import { Tabs } from "expo-router";
-import { Text } from "react-native";
+import type { ColorValue } from "react-native";
+import { Icon, type IconName } from "@/components/icons";
+import { tap } from "@/components/ui";
 import { colors } from "@/theme/tokens";
 
-const icon = (glyph: string) => ({ focused }: { focused: boolean }) => (
-  <Text style={{ fontSize: 20, opacity: focused ? 1 : 0.55 }}>{glyph}</Text>
-);
+const tab = (title: string, name: IconName) => ({
+  title,
+  tabBarAccessibilityLabel: title,
+  tabBarIcon: ({ color, focused }: { color: ColorValue; focused: boolean }) => <Icon name={name} color={String(color)} filled={focused} />,
+});
 
 export default function TabsLayout() {
   return (
     <Tabs
+      screenListeners={{ tabPress: () => tap() }}
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.sageDark,
@@ -17,10 +22,10 @@ export default function TabsLayout() {
         tabBarLabelStyle: { fontFamily: "Inter_500Medium", fontSize: 12, paddingBottom: 6 },
       }}
     >
-      <Tabs.Screen name="home" options={{ title: "Home", tabBarIcon: icon("🏡"), tabBarAccessibilityLabel: "Home" }} />
-      <Tabs.Screen name="sol" options={{ title: "Sol", tabBarIcon: icon("💬"), tabBarAccessibilityLabel: "Talk to Sol" }} />
-      <Tabs.Screen name="journey" options={{ title: "Journey", tabBarIcon: icon("🌱"), tabBarAccessibilityLabel: "Journey" }} />
-      <Tabs.Screen name="me" options={{ title: "Me", tabBarIcon: icon("🤍"), tabBarAccessibilityLabel: "Me" }} />
+      <Tabs.Screen name="home" options={tab("Home", "home")} />
+      <Tabs.Screen name="sol" options={tab("Sol", "chat")} />
+      <Tabs.Screen name="journey" options={tab("Journey", "sprout")} />
+      <Tabs.Screen name="me" options={tab("Me", "heart")} />
     </Tabs>
   );
 }

@@ -1,10 +1,11 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
 import { Button, Chip, success, tap } from "@/components/ui";
 import { api } from "@/lib/api";
+import { startChat } from "@/lib/chat";
 import { localDate } from "@/lib/date";
 import { MOODS } from "@/lib/moods";
 
@@ -40,7 +41,7 @@ export default function CheckIn() {
           <Text className="mt-2 text-center font-body text-lg text-muted">That matters. +10 XP</Text>
         </View>
         <View className="gap-2 px-6 pb-6">
-          <Button label="Talk to Sol about it" onPress={() => router.replace("/(tabs)/sol")} />
+          <Button label="Talk to Sol about it" onPress={async () => { router.dismiss(); await startChat(router); }} />
           <Button variant="ghost" label="Done" onPress={() => router.back()} />
         </View>
       </SafeAreaView>
@@ -49,7 +50,7 @@ export default function CheckIn() {
 
   return (
     <SafeAreaView className="flex-1 bg-cream">
-      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} className="flex-1">
+      <KeyboardAvoidingView behavior="padding" className="flex-1">
         <View className="flex-row justify-end px-4 pt-1">
           <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={() => router.back()} className="h-11 w-11 items-center justify-center">
             <Text className="text-2xl text-muted">✕</Text>

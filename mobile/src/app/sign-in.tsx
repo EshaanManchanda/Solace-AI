@@ -1,7 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
 import { Button } from "@/components/ui";
@@ -36,12 +36,13 @@ export default function SignIn() {
     router.replace("/(tabs)");
   };
 
-  const run = async (kind: "email" | "guest" | "demo", fn: () => Promise<{ error: { message: string } | null }>) => {
+  const run = async (kind: "email" | "guest" | "demo", fn: () => Promise<{ error: { message: string } | null; data?: { session?: unknown } | null }>) => {
     setBusy(kind);
     setError("");
-    const { error: e } = await fn();
-    if (e) {
-      setError(e.message);
+    const { error: e, data } = await fn();
+    if (e || (data && !data.session)) {
+      setError(e ? e.message : "Check your email to confirm your account, then sign in.");
+      if (!e) setMode("in");
       setBusy(null);
       return;
     }
@@ -58,7 +59,7 @@ export default function SignIn() {
 
   return (
     <SafeAreaView className="flex-1 bg-cream">
-      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} className="flex-1">
+      <KeyboardAvoidingView behavior="padding" className="flex-1">
         <ScrollView contentContainerClassName="px-6 pt-8 pb-6" keyboardShouldPersistTaps="handled">
           <View className="items-center"><Sol size={110} level={3} /></View>
           <Text className="mt-6 text-center font-heading text-3xl text-ink">{mode === "up" ? "Create your space" : "Welcome back"}</Text>

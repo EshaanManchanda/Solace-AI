@@ -80,7 +80,14 @@ export default function Reminders() {
         {prefs.custom.map((c) => (
           <View key={c.id} className="min-h-[56px] flex-row items-center rounded-card border border-line bg-card pl-4">
             <Text className="flex-1 font-body text-base text-ink">{c.label}</Text>
-            <Text className="mr-1 font-bold text-sm text-sage-dark">{c.time}</Text>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`${c.label} time ${c.time}, tap to change`}
+              onPress={() => { tap(); update({ ...prefs, custom: prefs.custom.map((x) => (x.id === c.id ? { ...x, time: next(x.time) } : x)) }); }}
+              className="mr-1 min-h-[44px] justify-center rounded-full bg-sage-soft px-3"
+            >
+              <Text className="font-bold text-sm text-sage-dark">{c.time}</Text>
+            </Pressable>
             <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${c.label}`} onPress={() => update({ ...prefs, custom: prefs.custom.filter((x) => x.id !== c.id) })} className="h-11 w-11 items-center justify-center">
               <Text className="text-lg text-muted">✕</Text>
             </Pressable>
@@ -106,7 +113,7 @@ export default function Reminders() {
             <Text className="font-bold text-white">Add</Text>
           </Pressable>
         </View>
-        <Text className="font-body text-xs text-muted">New reminders start at 18:00 each day.</Text>
+        <Text className="font-body text-xs text-muted">New reminders start at 18:00 each day. Tap a time to change it.</Text>
 
         <View className="mt-4 rounded-sheet bg-peach-soft p-5">
           <Text className="font-heading text-xl text-ink">Try it now</Text>
