@@ -146,6 +146,16 @@ export function createApp({ verify, getModel = defaultModel, store = supabaseSto
     fail(res, error) ?? res.json({ ok: true });
   });
 
+  // "Clear what Sol remembers": chats (messages cascade), wellbeing score, memory summary. Check-ins and XP stay.
+  app.delete("/memory", auth, async (req, res) => {
+    const sb = db(req);
+    const [c, p] = await Promise.all([
+      sb.from("conversations").delete().eq("user_id", req.user.id),
+      sb.from("profiles").update({ wellbeing: null, memory_summary: null }).eq("user_id", req.user.id),
+    ]);
+    fail(res, c.error || p.error) ?? res.json({ ok: true });
+  });
+
   // Judge-friendly sandbox: only seeds a user that has no history yet.
   app.post("/seed-demo", auth, async (req, res) => {
     if (!req.user.isAnonymous) return res.status(403).json({ error: "demo_only_for_guests" });

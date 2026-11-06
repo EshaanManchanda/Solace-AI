@@ -2,7 +2,7 @@ import { Icon, type IconName } from "@/components/icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { Alert, Pressable, ScrollView, Text, View } from "react-native";
+import { Alert, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
 import { api } from "@/lib/api";
@@ -62,6 +62,22 @@ export default function Me() {
     api("/profile", { method: "PUT", body: { memory_consent: v } }).catch(() => { setMemory(!v); Alert.alert("Couldn’t save that", "Please try again."); });
   };
 
+  const clearMemory = () => {
+    const tell = (t: string, m: string) => (Platform.OS === "web" ? window.alert(`${t}
+
+${m}`) : Alert.alert(t, m));
+    const run = () =>
+      api("/memory", { method: "DELETE" })
+        .then(() => tell("Done", "Sol no longer remembers your chats or wellbeing check."))
+        .catch(() => tell("Couldn’t clear that", "Please try again."));
+    const msg = "This deletes all your chats with Sol and your wellbeing check. Your check-ins, streak and XP stay.";
+    // Alert buttons don't work on react-native-web
+    if (Platform.OS === "web") { if (window.confirm(`Clear what Sol remembers?
+
+${msg}`)) run(); return; }
+    Alert.alert("Clear what Sol remembers?", msg, [{ text: "Cancel", style: "cancel" }, { text: "Clear", style: "destructive", onPress: run }]);
+  };
+
   const signOut = () =>
     Alert.alert("Sign out?", session?.user.is_anonymous ? "You’re a guest. Signing out will lose this space." : "You can sign back in anytime.", [
       { text: "Cancel", style: "cancel" },
@@ -96,6 +112,8 @@ export default function Me() {
           </View>
           <Toggle label="Let Sol remember me" value={memory ?? false} onChange={toggleMemory} disabled={memory === null} />
         </View>
+
+        <Row glyph="trash" title="Clear what Sol remembers" sub="Deletes your chats and wellbeing check" onPress={clearMemory} />
 
         <View className="rounded-card border border-line bg-card p-4">
           <Text className="font-medium text-base text-ink">How Sol talks</Text>
