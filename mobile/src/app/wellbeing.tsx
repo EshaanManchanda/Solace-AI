@@ -67,8 +67,9 @@ export default function Wellbeing() {
   return (
     <SafeAreaView className="flex-1 bg-cream">
       <View className="items-center px-6 pt-4"><Dots count={QUESTIONS.length} index={step} /></View>
-      <View className="flex-1 px-6 pt-8">
-        <Text className="text-center font-body text-sm text-muted">Over the last two weeks…</Text>
+      <View className="flex-1 px-6 pt-4">
+        <View className="items-center"><Sol size={104} /></View>
+        <Text className="mt-2 text-center font-body text-sm text-muted">Over the last two weeks…</Text>
         <Text accessibilityRole="header" className="mt-3 text-center font-heading text-2xl leading-9 text-ink">{QUESTIONS[step]}</Text>
         <View className="mt-8 flex-row flex-wrap justify-center gap-3">
           {OPTIONS.map((o, v) => (
