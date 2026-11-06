@@ -47,10 +47,10 @@ export default function Reminders() {
   return (
     <SafeAreaView className="flex-1 bg-cream">
       <View className="flex-row items-center px-2 py-1">
-        <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={() => router.back()} className="h-11 w-11 items-center justify-center">
-          <Text className="text-2xl text-muted">←</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel="Go back" hitSlop={8} onPress={() => router.back()} className="h-11 w-11 items-center justify-center">
+          <Icon name="back" color={colors.ink} size={22} />
         </Pressable>
-        <Text className="font-heading text-2xl text-ink">Reminders</Text>
+        <Text accessibilityRole="header" className="font-heading text-2xl text-ink">Reminders</Text>
       </View>
       <ScrollView contentContainerClassName="gap-3 px-5 pb-8 pt-2" keyboardShouldPersistTaps="handled">
         <Text className="font-body text-base text-muted">Gentle nudges that work even when the app is closed. Tap a time to change it.</Text>

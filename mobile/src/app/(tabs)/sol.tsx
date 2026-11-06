@@ -51,7 +51,7 @@ export default function SolTab() {
     <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
       <View className="items-center px-6 pb-4 pt-4">
         <Sol size={96} level={3} />
-        <Text className="mt-3 font-heading text-3xl text-ink">Talk to Sol</Text>
+        <Text accessibilityRole="header" className="mt-3 font-heading text-3xl text-ink">Talk to Sol</Text>
         <Text className="mt-1 text-center font-body text-base text-muted">A gentle space to say what’s on your mind. Sol is an AI companion.</Text>
         <View className="mt-4 w-full"><Button label="New conversation" onPress={start} loading={creating} /></View>
       </View>

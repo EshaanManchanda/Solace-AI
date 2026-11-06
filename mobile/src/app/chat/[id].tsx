@@ -7,6 +7,7 @@ import { ChatView } from "@/components/chat-view";
 import { Button } from "@/components/ui";
 import { api } from "@/lib/api";
 import { colors } from "@/theme/tokens";
+import { Icon } from "@/components/icons";
 
 type Row = { id: string; role: UIMessage["role"]; parts: UIMessage["parts"] };
 
@@ -27,10 +28,10 @@ export default function ChatScreen() {
   return (
     <SafeAreaView className="flex-1 bg-cream" edges={["top", "bottom"]}>
       <View className="flex-row items-center gap-1 px-2 py-1">
-        <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={() => router.back()} className="h-11 w-11 items-center justify-center">
-          <Text className="text-2xl text-muted">←</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel="Go back" hitSlop={8} onPress={() => router.back()} className="h-11 w-11 items-center justify-center">
+          <Icon name="back" color={colors.ink} size={22} />
         </Pressable>
-        <Text className="font-heading text-xl text-ink">Sol · AI companion</Text>
+        <Text accessibilityRole="header" className="font-heading text-xl text-ink">Sol · AI companion</Text>
       </View>
       {failed ? (
         <View className="flex-1 items-center justify-center gap-4 px-8">

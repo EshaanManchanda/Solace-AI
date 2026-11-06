@@ -60,7 +60,7 @@ export default function CheckIn() {
           </Pressable>
         </View>
         <ScrollView contentContainerClassName="px-6 pb-4" keyboardShouldPersistTaps="handled">
-          <Text className="font-heading text-3xl leading-10 text-ink">How are you feeling right now?</Text>
+          <Text accessibilityRole="header" className="font-heading text-3xl leading-10 text-ink">How are you feeling right now?</Text>
           <View className="mt-6 flex-row justify-between">
             {MOODS.map((m) => (
               <PressScale

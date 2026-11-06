@@ -83,7 +83,7 @@ export default function Home() {
   return (
     <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
       <ScrollView contentContainerClassName="px-5 pb-8 pt-4" showsVerticalScrollIndicator={false}>
-        <Text className="font-heading text-3xl text-ink">
+        <Text accessibilityRole="header" className="font-heading text-3xl text-ink">
           {greeting()}
           {name ? `, ${name}` : ""}
         </Text>

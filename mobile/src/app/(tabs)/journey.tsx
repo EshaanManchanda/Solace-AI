@@ -50,7 +50,7 @@ export default function Journey() {
   return (
     <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
       <ScrollView contentContainerClassName="px-5 pb-8 pt-4" showsVerticalScrollIndicator={false}>
-        <Text className="font-heading text-3xl text-ink">Your journey</Text>
+        <Text accessibilityRole="header" className="font-heading text-3xl text-ink">Your journey</Text>
         <Text className="mt-1 font-body text-base text-muted">Small moments, noticed.</Text>
         <DemoPill />
 

@@ -19,7 +19,7 @@ function Row({ glyph, title, sub, onPress }: { glyph: IconName; title: string; s
         <Text className="font-medium text-base text-ink">{title}</Text>
         <Text className="font-body text-sm text-muted">{sub}</Text>
       </View>
-      <Text className="text-lg text-muted">›</Text>
+      <Icon name="chevron" color={colors.muted} size={20} />
     </Pressable>
   );
 }
@@ -51,7 +51,7 @@ export default function Me() {
       <ScrollView contentContainerClassName="gap-3 px-5 pb-8 pt-4" showsVerticalScrollIndicator={false}>
         <View className="items-center">
           <Sol size={96} level={3} />
-          <Text className="mt-3 font-heading text-3xl text-ink">{name || "Friend"}</Text>
+          <Text accessibilityRole="header" className="mt-3 font-heading text-3xl text-ink">{name || "Friend"}</Text>
           <Text className="font-body text-sm text-muted">{session?.user.is_anonymous ? "Guest" : session?.user.email ?? ""}</Text>
         </View>
 

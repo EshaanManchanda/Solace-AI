@@ -7,6 +7,7 @@ import { Button, Chip, Dots, tap } from "@/components/ui";
 import { MOODS } from "@/lib/moods";
 import { useSession } from "@/lib/session";
 import { colors } from "@/theme/tokens";
+import { Icon } from "@/components/icons";
 
 const GOALS = ["Less stress", "Calm anxiety", "Better sleep", "Focus", "Feeling low", "Self-love", "Just curious"];
 const TIMES = [
@@ -40,14 +41,14 @@ export default function Questions() {
       <KeyboardAvoidingView behavior="padding" className="flex-1">
         <View className="flex-row items-center justify-between px-6 pt-2">
           <Pressable accessibilityRole="button" accessibilityLabel="Back" disabled={step === 0} onPress={() => setStep(step - 1)} className="min-h-[44px] min-w-[44px] justify-center">
-            <Text className={`text-2xl ${step === 0 ? "text-cream" : "text-muted"}`}>←</Text>
+            <Icon name="back" color={step === 0 ? colors.cream : colors.ink} size={22} />
           </Pressable>
           <Dots count={STEPS} index={step} />
           <View className="w-11" />
         </View>
         <ScrollView contentContainerClassName="px-6 pt-6 pb-4" keyboardShouldPersistTaps="handled">
           <View className="items-center"><Sol size={96} level={step + 1} /></View>
-          <Text className="mt-6 text-center font-heading text-3xl leading-10 text-ink">{prompts[step]}</Text>
+          <Text accessibilityRole="header" className="mt-6 text-center font-heading text-3xl leading-10 text-ink">{prompts[step]}</Text>
 
           {step === 0 && (
             <TextInput

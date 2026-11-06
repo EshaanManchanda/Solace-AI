@@ -3,6 +3,8 @@ import { useState } from "react";
 import { Linking, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Button, tap } from "@/components/ui";
+import { Icon } from "@/components/icons";
+import { colors } from "@/theme/tokens";
 
 const HELP = [
   { name: "Tele-MANAS", detail: "Free, 24/7 mental health support", phone: "14416" },
@@ -25,10 +27,10 @@ export default function Resources() {
   return (
     <SafeAreaView className="flex-1 bg-cream">
       <View className="flex-row items-center px-2 py-1">
-        <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={() => router.back()} className="h-11 w-11 items-center justify-center">
-          <Text className="text-2xl text-muted">←</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel="Go back" hitSlop={8} onPress={() => router.back()} className="h-11 w-11 items-center justify-center">
+          <Icon name="back" color={colors.ink} size={22} />
         </Pressable>
-        <Text className="font-heading text-2xl text-ink">Resources</Text>
+        <Text accessibilityRole="header" className="font-heading text-2xl text-ink">Resources</Text>
       </View>
       <ScrollView contentContainerClassName="gap-3 px-5 pb-8 pt-2">
         <Text className="font-heading text-xl text-ink">Talk to someone</Text>

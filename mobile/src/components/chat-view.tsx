@@ -8,6 +8,7 @@ import { AffirmationCard, BreathingCard, CrisisCard, ReflectionCard } from "./to
 import { tap } from "./ui";
 import { API_URL, authHeaders } from "@/lib/api";
 import { colors } from "@/theme/tokens";
+import { Icon } from "./icons";
 
 const STARTERS = ["I’m feeling anxious", "I’m a bit low today", "I just want to talk", "Help me wind down"];
 
@@ -51,13 +52,13 @@ export function ChatView({ id, initial }: { id: string; initial: UIMessage[] }) 
             </View>
           </View>
         )}
-        {messages.map((m) => (
-          <Message key={m.id} message={m} />
+        {messages.map((m, i) => (
+          <Message key={m.id} message={m} live={i === messages.length - 1 && m.role === "assistant"} />
         ))}
         {status === "submitted" && <Typing />}
         {error && (
           <Text accessibilityRole="alert" className="text-center font-body text-sm text-danger">
-            {error.message?.includes("not_configured") ? "Setup needed: add the server keys." : "Sol had trouble answering. Try again in a moment."}
+            {error.message?.includes("not_configured") ? "Sol is temporarily offline. Please try again in a moment." : "Sol had trouble answering. Try again in a moment."}
           </Text>
         )}
       </ScrollView>
@@ -79,9 +80,10 @@ export function ChatView({ id, initial }: { id: string; initial: UIMessage[] }) 
           onPress={() => send(input)}
           className={`h-12 w-12 items-center justify-center rounded-full bg-sage-dark ${!input.trim() || busy ? "opacity-40" : ""}`}
         >
-          <Text className="text-xl text-white">↑</Text>
+          <Icon name="up" color={colors.card} size={22} />
         </Pressable>
       </View>
+      <Text className="bg-cream px-4 pb-2 text-center font-body text-xs text-muted">Sol is AI and can be wrong. In crisis, call Tele-MANAS 14416.</Text>
     </KeyboardAvoidingView>
   );
 }
@@ -95,7 +97,7 @@ function Typing() {
   );
 }
 
-function Message({ message }: { message: UIMessage }) {
+function Message({ message, live }: { message: UIMessage; live: boolean }) {
   const isUser = message.role === "user";
   const parts = message.parts
     .map((part, i) => {
@@ -128,7 +130,7 @@ function Message({ message }: { message: UIMessage }) {
     .filter(Boolean);
   if (!parts.length) return null;
   return (
-    <View className="gap-2">
+    <View accessibilityLiveRegion={live ? "polite" : "none"} className="gap-2">
       {parts.map((p, i) => (
         <Fragment key={i}>{p}</Fragment>
       ))}
