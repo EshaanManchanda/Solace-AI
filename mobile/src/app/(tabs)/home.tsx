@@ -17,6 +17,7 @@ import { K_ANSWERS } from "@/lib/session";
 import { vault, vaultSupported } from "@/lib/vault";
 import { colors } from "@/theme/tokens";
 
+type Entry = { mood: number; emotions: string[]; note?: string | null; local_date: string };
 type Stats = { xp: number; level: number; levelProgress: number; streak: number; checkedInToday: boolean };
 
 
@@ -85,7 +86,8 @@ export default function Home() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [offline, setOffline] = useState(false);
   const [mood, setMood] = useState<number | null>(null);
-  const [week, setWeek] = useState<Record<string, number>>({});
+  const [week, setWeek] = useState<Record<string, Entry>>({});
+  const [open, setOpen] = useState<string | null>(null);
   const [cheer, setCheer] = useState<Cheer | null>(null);
   const cheerMood = useRef<number | null>(null); // the mood the current line was picked for
 
@@ -100,9 +102,9 @@ export default function Home() {
     useCallback(() => {
       AsyncStorage.getItem(K_ANSWERS).then((r) => r && setName(JSON.parse(r).name ?? "")).catch(() => {});
       // Latest check-in (within 2 days) tints Sol and picks a matching line; presets, or Gemini lines once there is history.
-      api<{ mood: number; emotions: string[]; local_date: string }[]>("/checkins?days=7")
+      api<Entry[]>("/checkins?days=7")
         .then(async (rows) => {
-          setWeek(Object.fromEntries(rows.map((r) => [r.local_date, r.mood]).reverse()));
+          setWeek(Object.fromEntries(rows.map((r) => [r.local_date, r]).reverse()));
           const last = rows[0];
           const m = last && daysBetween(last.local_date, localDate()) <= 2 ? last.mood : null;
           setMood(m);
@@ -125,6 +127,14 @@ export default function Home() {
     vault.add(`Affirmation: ${aff}`).then(() => setKept(aff)).catch(() => {});
   };
 
+  const lastEntry = Object.values(week).sort((a, b) => b.local_date.localeCompare(a.local_date))[0];
+  const felt = lastEntry?.emotions?.slice(0, 2).join(" and ");
+  const ago = lastEntry ? daysBetween(lastEntry.local_date, localDate()) : 9;
+  const subtitle = stats?.checkedInToday
+    ? "You’ve checked in today. Lovely."
+    : felt && ago >= 1 && ago <= 2
+      ? `${ago === 1 ? "Yesterday" : "A couple of days ago"} you felt ${felt}. How is today?`
+      : "How is your heart today?";
   const streakN = useCountUp(stats?.streak ?? 0);
   const xpN = useCountUp(stats?.xp ?? 0);
   const loading = !stats && !offline;
@@ -147,7 +157,7 @@ export default function Home() {
           {name ? `, ${name}` : ""}
         </Text>
         <Text className="mt-1 font-body text-base text-muted">
-          {stats?.checkedInToday ? "You’ve checked in today. Lovely." : "How is your heart today?"}
+          {subtitle}
         </Text>
         <DemoPill />
 
@@ -180,17 +190,31 @@ export default function Home() {
             {Array.from({ length: 7 }, (_, i) => {
               const d = new Date();
               d.setDate(d.getDate() - (6 - i));
-              const m = MOODS.find((x) => x.value === week[localDate(d)]);
+              const key = localDate(d);
+              const e = week[key];
+              const m = MOODS.find((x) => x.value === e?.mood);
+              const isToday = i === 6;
+              const day = d.toLocaleDateString(undefined, { weekday: "long" });
+              const press = m ? () => { tap(); setOpen(open === key ? null : key); } : isToday ? () => { tap(); router.push("/checkin"); } : undefined;
               return (
-                <View key={i} accessible accessibilityLabel={`${d.toLocaleDateString(undefined, { weekday: "long" })}: ${m?.label ?? "no check-in"}`} className="items-center gap-1">
+                <PressScale key={i} disabled={!press} onPress={press ?? (() => {})} accessibilityLabel={`${day}: ${m?.label ?? (isToday ? "no check-in yet. Check in now" : "no check-in")}`} className="min-h-[44px] items-center gap-1 px-0.5" inner="items-center gap-1">
                   <Text className="font-body text-xs text-muted">{d.toLocaleDateString(undefined, { weekday: "narrow" })}</Text>
-                  <View className={`h-9 w-9 items-center justify-center rounded-full ${m ? "bg-peach-soft" : "border border-dashed border-line"}`}>
-                    {m && <Text className="text-lg">{m.face}</Text>}
+                  <View className={`h-9 w-9 items-center justify-center rounded-full ${m ? (open === key ? "bg-peach" : "bg-peach-soft") : isToday ? "border border-dashed border-sage" : "border border-dashed border-line"}`}>
+                    {m ? <Text className="text-lg">{m.face}</Text> : isToday ? <Text className="font-medium text-lg text-sage">+</Text> : null}
                   </View>
-                </View>
+                </PressScale>
               );
             })}
           </Animated.View>
+        )}
+        {open && week[open] && (
+          <View className="mt-2 rounded-card bg-peach-soft px-4 py-3">
+            <Text className="font-medium text-sm text-ink">
+              {new Date(`${open}T12:00:00`).toLocaleDateString(undefined, { weekday: "long" })} · {MOODS.find((x) => x.value === week[open].mood)?.label}
+              {week[open].emotions?.length ? ` · ${week[open].emotions.join(", ")}` : ""}
+            </Text>
+            {!!week[open].note && <Text className="mt-1 font-body text-sm text-muted">{week[open].note}</Text>}
+          </View>
         )}
 
         <Animated.View entering={enter(1)} className="mt-5 rounded-sheet bg-peach-soft p-5">
