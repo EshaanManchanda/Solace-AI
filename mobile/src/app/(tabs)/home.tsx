@@ -17,7 +17,7 @@ import { vaultSupported } from "@/lib/vault";
 import { colors } from "@/theme/tokens";
 
 type Entry = { mood: number; emotions: string[]; note?: string | null; local_date: string };
-type Stats = { xp: number; level: number; levelProgress: number; streak: number; checkedInToday: boolean };
+type Stats = { level: number; streak: number; checkedInToday: boolean };
 
 
 function greeting() {
@@ -58,7 +58,7 @@ function useCountUp(target: number) {
     }, 45);
     return () => clearInterval(id);
   }, [target, reduce]);
-  return v;
+  return reduce || counted ? target : v; // no one-frame "0" when the count is skipped
 }
 
 const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T12:00:00`) - Date.parse(`${a}T12:00:00`)) / 86400000);
@@ -207,7 +207,7 @@ export default function Home() {
           <View className="mt-3 self-start"><Button label={tip.cta} onPress={() => (tip.to === "chat" ? startChat(router) : router.push(tip.to))} /></View>
         </Animated.View>
 
-        <Animated.View entering={enter(3)} className="mt-5 flex-row justify-between">
+        <Animated.View entering={enter(3)} className="mt-5 flex-row flex-wrap justify-between gap-y-3">
           {actions.map((a) => (
             <PressScale
               key={a.label}
