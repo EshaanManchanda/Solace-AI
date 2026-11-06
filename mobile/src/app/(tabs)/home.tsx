@@ -206,13 +206,13 @@ export default function Home() {
           <View className="mt-3 self-start"><Button label={tip.cta} onPress={() => (tip.to === "chat" ? startChat(router) : router.push(tip.to))} /></View>
         </Animated.View>
 
-        <Animated.View entering={enter(3)} className="mt-5 flex-row flex-wrap justify-between gap-y-3">
+        <Animated.View entering={enter(3)} className="mt-5 flex-row justify-between">
           {actions.map((a) => (
             <PressScale
               key={a.label}
               accessibilityLabel={a.label}
               onPress={() => { tap(); if (a.to === "chat") startChat(router); else router.push(a.to); }}
-              className="min-h-[88px] w-[48.5%] rounded-card border border-line bg-card"
+              className="min-h-[88px] w-[31.5%] rounded-card border border-line bg-card"
             >
               <Icon name={a.glyph} color={colors.sageDark} size={26} />
               <Text className="mt-1 text-center font-medium text-sm text-ink">{a.label}</Text>
