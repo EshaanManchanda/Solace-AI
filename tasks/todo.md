@@ -22,8 +22,8 @@ Deadline: Tue 10 Nov 11:59 AM. Feature freeze: Mon 2 PM.
 - [ ] Checkpoint C
 
 ## Phase 3: Retention + ship (Mon)
-- [ ] T11 Reminders + "Send test nudge (5 s)"
-- [ ] T12 Journey (7-day mood pills) + Resources
+- [x] T11 Reminders + "Send test nudge (5 s)"
+- [x] T12 Journey (7-day mood pills) + Resources
 - [ ] T13 Polish pass (light only)
 - [ ] T14 Final APK + cron ping
 - [ ] FREEZE Mon 2 PM

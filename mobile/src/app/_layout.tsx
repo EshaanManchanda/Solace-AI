@@ -8,11 +8,31 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
-import { SessionProvider } from "@/lib/session";
+import { SessionProvider, useSession } from "@/lib/session";
+import { useNotificationLinks } from "@/lib/use-notification-links";
 
 export { ErrorBoundary } from "expo-router";
 
 SplashScreen.preventAutoHideAsync();
+
+function Routes() {
+  const { ready, onboarded } = useSession();
+  useNotificationLinks(ready && onboarded);
+  return (
+    <Stack screenOptions={{ headerShown: false, animation: "fade", contentStyle: { backgroundColor: "#FBF7F2" } }}>
+      <Stack.Screen name="index" />
+      <Stack.Screen name="intro" />
+      <Stack.Screen name="questions" />
+      <Stack.Screen name="sign-in" />
+      <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
+      <Stack.Screen name="chat/[id]" options={{ animation: "slide_from_right" }} />
+      <Stack.Screen name="reminders" options={{ animation: "slide_from_right" }} />
+      <Stack.Screen name="resources" options={{ animation: "slide_from_right" }} />
+      <Stack.Screen name="checkin" options={{ presentation: "modal", animation: "slide_from_bottom" }} />
+      <Stack.Screen name="breathe" options={{ presentation: "modal", animation: "slide_from_bottom" }} />
+    </Stack>
+  );
+}
 
 export default function Layout() {
   const [loaded] = useFonts({ Fraunces_600SemiBold, Inter_400Regular, Inter_500Medium, Inter_600SemiBold });
@@ -25,16 +45,7 @@ export default function Layout() {
     <>
       <StatusBar style="dark" />
       <SessionProvider>
-        <Stack screenOptions={{ headerShown: false, animation: "fade", contentStyle: { backgroundColor: "#FBF7F2" } }}>
-          <Stack.Screen name="index" />
-          <Stack.Screen name="intro" />
-          <Stack.Screen name="questions" />
-          <Stack.Screen name="sign-in" />
-          <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
-          <Stack.Screen name="chat/[id]" options={{ animation: "slide_from_right" }} />
-          <Stack.Screen name="checkin" options={{ presentation: "modal", animation: "slide_from_bottom" }} />
-          <Stack.Screen name="breathe" options={{ presentation: "modal", animation: "slide_from_bottom" }} />
-        </Stack>
+        <Routes />
       </SessionProvider>
     </>
   );

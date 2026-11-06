@@ -102,6 +102,20 @@ export function createApp({ verify, getModel = defaultModel, store = supabaseSto
     fail(res, c.error || a.error) ?? res.json(computeStats(c.data, a.data, today.data));
   });
 
+  app.get("/reminders", auth, async (req, res) => {
+    const { data, error } = await db(req).from("reminder_prefs").select("prefs").eq("user_id", req.user.id).maybeSingle();
+    fail(res, error) ?? res.json(data?.prefs ?? {});
+  });
+
+  app.put("/reminders", auth, async (req, res) => {
+    const p = z.record(z.any()).safeParse(req.body);
+    if (!p.success || JSON.stringify(p.data).length > 5000) return res.status(400).json({ error: "invalid_request" });
+    const { error } = await db(req)
+      .from("reminder_prefs")
+      .upsert({ user_id: req.user.id, prefs: p.data, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+    fail(res, error) ?? res.json({ ok: true });
+  });
+
   app.post("/chat", auth, chatHandler({ getModel, store }));
 
   app.post("/conversations", auth, async (req, res) => {

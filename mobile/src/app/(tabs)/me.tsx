@@ -1,15 +1,72 @@
-import { Text, View } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useRouter } from "expo-router";
+import { useEffect, useState } from "react";
+import { Alert, Pressable, ScrollView, Switch, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
+import { api } from "@/lib/api";
+import { K_ANSWERS, useSession } from "@/lib/session";
+import { supabase } from "@/lib/supabase";
+import { tap } from "@/components/ui";
+
+function Row({ glyph, title, sub, onPress }: { glyph: string; title: string; sub: string; onPress: () => void }) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={title} onPress={() => { tap(); onPress(); }} className="min-h-[68px] flex-row items-center gap-4 rounded-card border border-line bg-card px-4 active:opacity-70">
+      <Text className="text-2xl">{glyph}</Text>
+      <View className="flex-1 py-3">
+        <Text className="font-medium text-base text-ink">{title}</Text>
+        <Text className="font-body text-sm text-muted">{sub}</Text>
+      </View>
+      <Text className="text-lg text-muted">›</Text>
+    </Pressable>
+  );
+}
 
 export default function Me() {
+  const router = useRouter();
+  const { session } = useSession();
+  const [name, setName] = useState("");
+  const [memory, setMemory] = useState(true);
+
+  useEffect(() => {
+    AsyncStorage.getItem(K_ANSWERS).then((r) => r && setName(JSON.parse(r).name ?? "")).catch(() => {});
+    api<{ memory_consent?: boolean }>("/profile").then((p) => typeof p.memory_consent === "boolean" && setMemory(p.memory_consent)).catch(() => {});
+  }, []);
+
+  const toggleMemory = (v: boolean) => {
+    setMemory(v);
+    api("/profile", { method: "PUT", body: { memory_consent: v } }).catch(() => setMemory(!v));
+  };
+
+  const signOut = () =>
+    Alert.alert("Sign out?", session?.user.is_anonymous ? "You’re a guest. Signing out will lose this space." : "You can sign back in anytime.", [
+      { text: "Cancel", style: "cancel" },
+      { text: "Sign out", style: "destructive", onPress: async () => { await supabase?.auth.signOut(); router.replace("/sign-in"); } },
+    ]);
+
   return (
-    <SafeAreaView className="flex-1 bg-cream">
-      <View className="flex-1 items-center justify-center px-6">
-        <Sol size={140} level={1} />
-        <Text className="mt-6 font-heading text-3xl text-ink">Me</Text>
-        <Text className="mt-2 text-center font-body text-base text-muted">Reminders, resources and settings.</Text>
-      </View>
+    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+      <ScrollView contentContainerClassName="gap-3 px-5 pb-8 pt-4" showsVerticalScrollIndicator={false}>
+        <View className="items-center">
+          <Sol size={96} level={3} />
+          <Text className="mt-3 font-heading text-3xl text-ink">{name || "Friend"}</Text>
+          <Text className="font-body text-sm text-muted">{session?.user.is_anonymous ? "Guest" : session?.user.email ?? ""}</Text>
+        </View>
+
+        <Row glyph="🔔" title="Reminders" sub="Check-ins, affirmations, breathing" onPress={() => router.push("/reminders")} />
+        <Row glyph="📚" title="Resources" sub="Helplines, calming tools, find a therapist" onPress={() => router.push("/resources")} />
+
+        <View className="min-h-[76px] flex-row items-center rounded-card border border-line bg-card px-4">
+          <View className="flex-1 py-3 pr-3">
+            <Text className="font-medium text-base text-ink">Let Sol remember my check-ins</Text>
+            <Text className="font-body text-sm text-muted">Sol uses your recent moods to reply more personally. You’re in control.</Text>
+          </View>
+          <Switch accessibilityLabel="Let Sol remember my check-ins" value={memory} onValueChange={toggleMemory} trackColor={{ true: "#7FA38B", false: "#EAE3DA" }} />
+        </View>
+
+        {supabase && <Row glyph="🚪" title="Sign out" sub="" onPress={signOut} />}
+        <Text className="mt-2 text-center font-body text-xs text-muted">Solace · a calm companion, not a substitute for professional care.</Text>
+      </ScrollView>
     </SafeAreaView>
   );
 }
