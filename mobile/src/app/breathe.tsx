@@ -1,8 +1,9 @@
 import { useRouter } from "expo-router";
-import { useEffect, useRef, useState } from "react";
-import { AccessibilityInfo, Text, View } from "react-native";
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import { useEffect, useState } from "react";
+import { Text, View } from "react-native";
+import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { Sol } from "@/components/sol";
 import { Button, success, tap } from "@/components/ui";
 import { api } from "@/lib/api";
 import { localDate } from "@/lib/date";
@@ -20,13 +21,9 @@ export default function Breathe() {
   const [started, setStarted] = useState(false);
   const [step, setStep] = useState(0); // 0..CYCLES*3-1, then done
   const [saved, setSaved] = useState<"idle" | "ok" | "fail">("idle");
-  const reduce = useRef(false);
+  const reduce = useReducedMotion();
   const total = CYCLES * PHASES.length;
   const done = started && step >= total;
-
-  useEffect(() => {
-    AccessibilityInfo.isReduceMotionEnabled().then((r) => (reduce.current = r));
-  }, []);
 
   useEffect(() => {
     if (!started) return;
@@ -39,12 +36,13 @@ export default function Breathe() {
     }
     const p = PHASES[step % PHASES.length];
     tap();
-    scale.value = reduce.current ? p.to : withTiming(p.to, { duration: p.ms, easing: Easing.inOut(Easing.sin) });
+    scale.value = reduce ? p.to : withTiming(p.to, { duration: p.ms, easing: Easing.inOut(Easing.sin) });
     const t = setTimeout(() => setStep((s) => s + 1), p.ms);
     return () => clearTimeout(t);
-  }, [started, step, total, scale]);
+  }, [started, step, total, scale, reduce]);
 
   const orb = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+  const ring = useAnimatedStyle(() => ({ opacity: 0.15 + (scale.value - 1) * 0.5, transform: [{ scale: 1 + (scale.value - 1) * 0.9 }] }));
   const cycle = Math.min(Math.floor(step / PHASES.length) + 1, CYCLES);
 
   return (
@@ -52,7 +50,7 @@ export default function Breathe() {
       <View className="flex-1 items-center justify-center px-8">
         {done ? (
           <>
-            <Text className="text-6xl">🌿</Text>
+            <Sol size={160} level={4} celebrate />
             <Text className="mt-6 text-center font-heading text-3xl text-ink">Well done.</Text>
             <Text className="mt-2 text-center font-body text-lg text-muted">
               {saved === "fail" ? "Nice breathing. We couldn’t save it this time." : "+15 XP. Notice how your body feels now."}
@@ -61,6 +59,7 @@ export default function Breathe() {
         ) : (
           <>
             <View className="h-72 w-72 items-center justify-center">
+              <Animated.View style={ring} className="absolute h-60 w-60 rounded-full bg-peach" />
               <Animated.View style={orb} className="h-44 w-44 items-center justify-center rounded-full bg-sage/60">
                 <View className="h-32 w-32 rounded-full bg-sage-soft" />
               </Animated.View>

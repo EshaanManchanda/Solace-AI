@@ -3,7 +3,8 @@ import { useState } from "react";
 import { KeyboardAvoidingView, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
-import { Button, Chip, success, tap } from "@/components/ui";
+import Animated, { FadeInDown, ZoomIn } from "react-native-reanimated";
+import { Button, Chip, PressScale, success, tap } from "@/components/ui";
 import { api } from "@/lib/api";
 import { startChat } from "@/lib/chat";
 import { localDate } from "@/lib/date";
@@ -36,8 +37,8 @@ export default function CheckIn() {
     return (
       <SafeAreaView className="flex-1 bg-cream">
         <View className="flex-1 items-center justify-center px-8">
-          <Sol size={160} level={4} />
-          <Text className="mt-8 text-center font-heading text-3xl text-ink">You showed up today.</Text>
+          <Sol size={160} level={4} celebrate />
+          <Animated.Text entering={ZoomIn.springify().stiffness(200).damping(24)} className="mt-8 text-center font-heading text-3xl text-ink">You showed up today.</Animated.Text>
           <Text className="mt-2 text-center font-body text-lg text-muted">That matters. +10 XP</Text>
         </View>
         <View className="gap-2 px-6 pb-6">
@@ -60,22 +61,21 @@ export default function CheckIn() {
           <Text className="font-heading text-3xl leading-10 text-ink">How are you feeling right now?</Text>
           <View className="mt-6 flex-row justify-between">
             {MOODS.map((m) => (
-              <Pressable
+              <PressScale
                 key={m.value}
-                accessibilityRole="button"
                 accessibilityLabel={m.label}
                 accessibilityState={{ selected: mood === m.value }}
                 onPress={() => { tap(); setMood(m.value); }}
-                className={`h-[88px] w-[62px] items-center justify-center rounded-card border ${mood === m.value ? "border-sage-dark bg-sage-soft" : "border-line bg-card"}`}
+                className={`h-[88px] w-[62px] rounded-card border ${mood === m.value ? "border-sage-dark bg-sage-soft" : "border-line bg-card"}`}
               >
                 <Text className="text-3xl">{m.face}</Text>
                 <Text className="mt-1 font-medium text-xs text-ink">{m.label}</Text>
-              </Pressable>
+              </PressScale>
             ))}
           </View>
 
           {mood !== null && (
-            <>
+            <Animated.View entering={FadeInDown.springify().stiffness(200).damping(24)}>
               <Text className="mt-8 font-heading text-2xl text-ink">What’s behind it?</Text>
               <Text className="mt-1 font-body text-sm text-muted">Pick any that fit.</Text>
               <View className="mt-3 flex-row flex-wrap gap-2">
@@ -94,7 +94,7 @@ export default function CheckIn() {
                 className="mt-6 min-h-[96px] rounded-card border border-line bg-card px-4 py-3 font-body text-base text-ink"
                 textAlignVertical="top"
               />
-            </>
+            </Animated.View>
           )}
           {error && <Text accessibilityRole="alert" className="mt-3 font-body text-sm text-[#B4533A]">Couldn’t save. The server may be waking up, so please try again.</Text>}
         </ScrollView>

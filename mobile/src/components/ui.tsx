@@ -1,8 +1,49 @@
 import * as Haptics from "expo-haptics";
+import { type ReactNode, useEffect } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from "react-native-reanimated";
 
 export const tap = () => Haptics.selectionAsync().catch(() => {});
 export const success = () => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+
+const SNAPPY = { stiffness: 400, damping: 30 };
+
+/** Pressable that springs to 0.97 on press. `className` styles the outer (scaling) box; `inner` the hit area. */
+export function PressScale({
+  className = "",
+  inner = "flex-1 items-center justify-center",
+  onPress,
+  disabled,
+  children,
+  ...a11y
+}: {
+  className?: string;
+  inner?: string;
+  onPress: () => void;
+  disabled?: boolean;
+  children: ReactNode;
+  accessibilityLabel?: string;
+  accessibilityState?: { selected?: boolean; disabled?: boolean };
+}) {
+  const reduce = useReducedMotion();
+  const s = useSharedValue(1);
+  const style = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
+  return (
+    <Animated.View style={style} className={className}>
+      <Pressable
+        accessibilityRole="button"
+        {...a11y}
+        disabled={disabled}
+        onPressIn={() => !reduce && (s.value = withSpring(0.97, SNAPPY))}
+        onPressOut={() => (s.value = withSpring(1, SNAPPY))}
+        onPress={onPress}
+        className={inner}
+      >
+        {children}
+      </Pressable>
+    </Animated.View>
+  );
+}
 
 type BtnProps = {
   label: string;
@@ -20,8 +61,7 @@ export function Button({ label, onPress, variant = "primary", loading, disabled 
   }[variant];
   const text = variant === "primary" ? "text-white" : "text-sage-dark";
   return (
-    <Pressable
-      accessibilityRole="button"
+    <PressScale
       accessibilityLabel={label}
       accessibilityState={{ disabled: !!disabled || !!loading }}
       disabled={disabled || loading}
@@ -29,34 +69,43 @@ export function Button({ label, onPress, variant = "primary", loading, disabled 
         tap();
         onPress();
       }}
-      className={`min-h-[52px] items-center justify-center rounded-full px-6 active:opacity-80 ${styles} ${disabled ? "opacity-50" : ""}`}
+      className={`min-h-[52px] rounded-full px-6 ${styles} ${disabled ? "opacity-50" : ""}`}
     >
       {loading ? <ActivityIndicator color={variant === "primary" ? "#fff" : "#5E8470"} /> : <Text className={`font-bold text-base ${text}`}>{label}</Text>}
-    </Pressable>
+    </PressScale>
   );
 }
 
 export function Chip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
   return (
-    <Pressable
-      accessibilityRole="button"
+    <PressScale
+      accessibilityLabel={label}
       accessibilityState={{ selected }}
       onPress={() => {
         tap();
         onPress();
       }}
-      className={`min-h-[44px] justify-center rounded-full border px-4 ${selected ? "border-sage-dark bg-sage-soft" : "border-line bg-card"}`}
+      className={`min-h-[44px] rounded-full border px-4 ${selected ? "border-sage-dark bg-sage-soft" : "border-line bg-card"}`}
     >
       <Text className={`font-medium text-[15px] ${selected ? "text-sage-dark" : "text-ink"}`}>{label}</Text>
-    </Pressable>
+    </PressScale>
   );
+}
+
+function Dot({ active }: { active: boolean }) {
+  const s = useSharedValue(active ? 3 : 1);
+  useEffect(() => {
+    s.value = withSpring(active ? 3 : 1, { stiffness: 200, damping: 24 });
+  }, [active, s]);
+  const style = useAnimatedStyle(() => ({ transform: [{ scaleX: s.value }] }));
+  return <Animated.View style={style} className={`h-2 w-2 rounded-full ${active ? "bg-sage-dark" : "bg-line"}`} />;
 }
 
 export function Dots({ count, index }: { count: number; index: number }) {
   return (
-    <View className="flex-row gap-2" accessibilityLabel={`Step ${index + 1} of ${count}`}>
+    <View className="flex-row items-center gap-4" accessibilityLabel={`Step ${index + 1} of ${count}`}>
       {Array.from({ length: count }).map((_, i) => (
-        <View key={i} className={`h-2 rounded-full ${i === index ? "w-6 bg-sage-dark" : "w-2 bg-line"}`} />
+        <Dot key={i} active={i === index} />
       ))}
     </View>
   );

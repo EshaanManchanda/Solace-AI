@@ -1,11 +1,11 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect, useRouter } from "expo-router";
-import { useCallback, useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
-import Animated, { FadeInDown } from "react-native-reanimated";
+import { useCallback, useEffect, useState } from "react";
+import { ScrollView, Text, View } from "react-native";
+import Animated, { FadeInDown, useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
-import { Button, tap } from "@/components/ui";
+import { Button, PressScale, tap } from "@/components/ui";
 import { api } from "@/lib/api";
 import { startChat } from "@/lib/chat";
 import { localDate } from "@/lib/date";
@@ -34,6 +34,23 @@ function suggestion(h: number, checkedIn: boolean) {
   if (h >= 20) return { text: "Winding down? A few slow breaths can help you sleep.", cta: "Breathe", to: "/breathe" as const };
   return { text: "Want to talk through your day with Sol?", cta: "Talk to Sol", to: "chat" as const };
 }
+
+/** XP fill animated with transform only (scaleX from the left edge). */
+function XpBar({ progress, label }: { progress: number; label: string }) {
+  const [w, setW] = useState(0);
+  const p = useSharedValue(0);
+  useEffect(() => {
+    p.value = withSpring(Math.max(progress, 0.04), { stiffness: 200, damping: 24 });
+  }, [progress, p]);
+  const fill = useAnimatedStyle(() => ({ transform: [{ translateX: -w / 2 }, { scaleX: p.value }, { translateX: w / 2 }] }));
+  return (
+    <View onLayout={(e) => setW(e.nativeEvent.layout.width)} className="mt-2 h-2.5 overflow-hidden rounded-full bg-sage-soft" accessibilityLabel={label}>
+      <Animated.View style={fill} className="h-full w-full rounded-full bg-sage" />
+    </View>
+  );
+}
+
+const enter = (i: number) => FadeInDown.delay(i * 80).springify().stiffness(200).damping(24);
 
 export default function Home() {
   const router = useRouter();
@@ -72,13 +89,11 @@ export default function Home() {
           {s.checkedInToday ? "You’ve checked in today. Lovely." : "How is your heart today?"}
         </Text>
 
-        <Animated.View entering={FadeInDown.duration(400)} className={`mt-5 flex-row items-center gap-4 rounded-sheet bg-card p-5 ${loading ? "opacity-60" : ""}`}>
+        <Animated.View entering={enter(0)} className={`mt-5 flex-row items-center gap-4 rounded-sheet bg-card p-5 ${loading ? "opacity-60" : ""}`}>
           <Sol size={104} level={s.level} />
           <View className="flex-1">
             <Text className="font-bold text-sm text-sage-dark">SELF-LOVE LEVEL {s.level}</Text>
-            <View className="mt-2 h-2.5 overflow-hidden rounded-full bg-sage-soft" accessibilityLabel={`${s.xp} experience points`}>
-              <View style={{ width: `${Math.max(s.levelProgress, 0.04) * 100}%` }} className="h-full rounded-full bg-sage" />
-            </View>
+            <XpBar progress={s.levelProgress} label={`${s.xp} experience points`} />
             <Text className="mt-2 font-body text-sm text-muted">{s.xp} XP</Text>
             <Text className="mt-1 font-medium text-base text-ink">
               🔥 {s.streak} day{s.streak === 1 ? "" : "s"} streak
@@ -92,31 +107,30 @@ export default function Home() {
           </Text>
         )}
 
-        <View className="mt-5 rounded-sheet bg-peach-soft p-5">
+        <Animated.View entering={enter(1)} className="mt-5 rounded-sheet bg-peach-soft p-5">
           <Text className="font-bold text-xs tracking-widest text-muted">SOL SUGGESTS</Text>
           <Text className="mt-2 font-body text-lg leading-7 text-ink">{tip.text}</Text>
           <View className="mt-3 self-start"><Button label={tip.cta} onPress={() => (tip.to === "chat" ? startChat(router) : router.push(tip.to))} /></View>
-        </View>
+        </Animated.View>
 
-        <View className="mt-5 flex-row flex-wrap justify-between gap-y-3">
+        <Animated.View entering={enter(2)} className="mt-5 flex-row flex-wrap justify-between gap-y-3">
           {actions.map((a) => (
-            <Pressable
+            <PressScale
               key={a.label}
-              accessibilityRole="button"
               accessibilityLabel={a.label}
               onPress={() => { tap(); if (a.to === "chat") startChat(router); else router.push(a.to); }}
-              className="min-h-[88px] w-[48.5%] items-center justify-center rounded-card border border-line bg-card active:opacity-70"
+              className="min-h-[88px] w-[48.5%] rounded-card border border-line bg-card"
             >
               <Text className="text-2xl">{a.glyph}</Text>
               <Text className="mt-1 font-medium text-base text-ink">{a.label}</Text>
-            </Pressable>
+            </PressScale>
           ))}
-        </View>
+        </Animated.View>
 
-        <View className="mt-5 rounded-sheet border border-line bg-card p-5">
+        <Animated.View entering={enter(3)} className="mt-5 rounded-sheet border border-line bg-card p-5">
           <Text className="font-bold text-xs tracking-widest text-muted">TODAY’S AFFIRMATION</Text>
           <Text className="mt-2 font-heading text-2xl leading-8 text-ink">“{affirmationOfDay()}”</Text>
-        </View>
+        </Animated.View>
       </ScrollView>
     </SafeAreaView>
   );
