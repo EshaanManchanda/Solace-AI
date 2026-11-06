@@ -2,13 +2,13 @@ import { useRouter } from "expo-router";
 import { ScrollView, Text, View } from "react-native";
 import Animated from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Header } from "@/components/header";
 import { Icon, type IconName } from "@/components/icons";
 import { Sol } from "@/components/sol";
 import { PressScale, rise, tap } from "@/components/ui";
 import { colors } from "@/theme/tokens";
 
 const ITEMS = [
+  { label: "Breathe", sub: "A guided minute to slow down", glyph: "wind", to: "/breathe" },
   { label: "Nature sounds", sub: "Rain, ocean, forest and more", glyph: "music", to: "/sounds" },
   { label: "Meditation timer", sub: "1 to 10 quiet minutes, with a soft chime", glyph: "wind", to: "/meditate" },
   { label: "Stopwatch", sub: "Time a pause, a walk or a stretch", glyph: "timer", to: "/stopwatch" },
@@ -19,7 +19,7 @@ export default function Calm() {
   const router = useRouter();
   return (
     <SafeAreaView className="flex-1 bg-cream">
-      <Header title="Calm" />
+      <Text accessibilityRole="header" className="px-5 pt-3 font-heading text-3xl text-ink">Calm</Text>
       <ScrollView contentContainerClassName="gap-3 px-5 pb-8 pt-2">
         <View className="items-center py-2">
           <Sol size={96} level={2} />

@@ -31,7 +31,6 @@ function Routes() {
       <Stack.Screen name="reminders" options={{ animation: "slide_from_right" }} />
       <Stack.Screen name="private" options={{ animation: "slide_from_right" }} />
       <Stack.Screen name="friend" options={{ animation: "slide_from_right" }} />
-      <Stack.Screen name="calm" options={{ animation: "slide_from_right" }} />
       <Stack.Screen name="meditate" options={{ animation: "slide_from_right" }} />
       <Stack.Screen name="sounds" options={{ animation: "slide_from_right" }} />
       <Stack.Screen name="stopwatch" options={{ animation: "slide_from_right" }} />

@@ -24,6 +24,7 @@ export default function TabsLayout() {
     >
       <Tabs.Screen name="home" options={tab("Home", "home")} />
       <Tabs.Screen name="sol" options={tab("Sol", "chat")} />
+      <Tabs.Screen name="calm" options={tab("Calm", "wind")} />
       <Tabs.Screen name="journey" options={tab("Journey", "sprout")} />
       <Tabs.Screen name="me" options={tab("Me", "heart")} />
     </Tabs>

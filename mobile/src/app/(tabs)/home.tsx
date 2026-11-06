@@ -145,7 +145,6 @@ export default function Home() {
     { label: "Check in", glyph: "edit" as IconName, to: "/checkin" as const },
     { label: "Breathe", glyph: "wind" as IconName, to: "/breathe" as const },
     { label: "Talk to Sol", glyph: "chat" as IconName, to: "chat" as const },
-    { label: "Calm", glyph: "music" as IconName, to: "/calm" as const },
     { label: "Resources", glyph: "book" as IconName, to: "/resources" as const },
   ].filter((a) => a.to !== tip.to);
 
