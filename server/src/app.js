@@ -154,7 +154,8 @@ export function createApp({ verify, getModel = defaultModel, store = supabaseSto
 
     const seed = buildDemoSeed(req.user.id, today.data);
     const steps = [
-      sb.from("profiles").upsert({ user_id: req.user.id, name: "Friend", is_demo: true }, { onConflict: "user_id", ignoreDuplicates: true }),
+      // sign-in saves the profile first, so merge only is_demo (ignoreDuplicates would leave it false)
+      sb.from("profiles").upsert({ user_id: req.user.id, is_demo: true }, { onConflict: "user_id" }),
       sb.from("mood_checkins").insert(seed.checkins),
       sb.from("activities").insert(seed.activities),
     ];

@@ -6,7 +6,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-na
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Icon, type IconName } from "@/components/icons";
 import { Sol } from "@/components/sol";
-import { Button, DemoPill, PressScale, rise, tap } from "@/components/ui";
+import { Button, DemoPill, PressScale, Skeleton, rise, tap } from "@/components/ui";
 import { api } from "@/lib/api";
 import { startChat } from "@/lib/chat";
 import { localDate } from "@/lib/date";
@@ -60,25 +60,29 @@ export default function Home() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [offline, setOffline] = useState(false);
 
+  const load = useCallback(() => {
+    setOffline(false);
+    api<Stats>(`/stats?today=${localDate()}`)
+      .then(setStats)
+      .catch(() => setOffline(true));
+  }, []);
+
   useFocusEffect(
     useCallback(() => {
       AsyncStorage.getItem(K_ANSWERS).then((r) => r && setName(JSON.parse(r).name ?? "")).catch(() => {});
-      setOffline(false);
-      api<Stats>(`/stats?today=${localDate()}`)
-        .then(setStats)
-        .catch(() => setOffline(true));
-    }, []),
+      load();
+    }, [load]),
   );
 
   const loading = !stats && !offline;
-  const s = stats ?? { xp: 0, level: 1, levelProgress: 0, streak: 0, checkedInToday: false };
-  const tip = suggestion(new Date().getHours(), s.checkedInToday);
+  const tip = suggestion(new Date().getHours(), !!stats?.checkedInToday);
+  // The suggestion card is the one primary action; tiles cover everything else.
   const actions = [
     { label: "Check in", glyph: "edit" as IconName, to: "/checkin" as const },
     { label: "Breathe", glyph: "wind" as IconName, to: "/breathe" as const },
     { label: "Talk to Sol", glyph: "chat" as IconName, to: "chat" as const },
     { label: "Resources", glyph: "book" as IconName, to: "/resources" as const },
-  ];
+  ].filter((a) => a.to !== tip.to);
 
   return (
     <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
@@ -88,29 +92,32 @@ export default function Home() {
           {name ? `, ${name}` : ""}
         </Text>
         <Text className="mt-1 font-body text-base text-muted">
-          {s.checkedInToday ? "You’ve checked in today. Lovely." : "How is your heart today?"}
+          {stats?.checkedInToday ? "You’ve checked in today. Lovely." : "How is your heart today?"}
         </Text>
         <DemoPill />
 
-        <Animated.View entering={enter(0)} className={`mt-5 flex-row items-center gap-4 rounded-sheet bg-card p-5 ${loading ? "opacity-60" : ""}`}>
-          <Sol size={104} level={s.level} />
-          <View className="flex-1">
-            <Text className="font-bold text-sm text-sage-dark">LEVEL {s.level}</Text>
-            <XpBar progress={s.levelProgress} label={`${s.xp} experience points`} />
-            <Text className="mt-2 font-body text-sm text-muted">{s.xp} XP</Text>
-            <View className="mt-1 flex-row items-center gap-1.5">
-              <Icon name="flame" color={colors.blush} size={18} filled />
-              <Text className="font-medium text-base text-ink">
-                {s.streak} day{s.streak === 1 ? "" : "s"} streak
-              </Text>
+        {loading ? (
+          <View accessibilityLabel="Loading your progress" className="mt-5"><Skeleton className="h-36 rounded-sheet" /></View>
+        ) : offline || !stats ? (
+          <Animated.View entering={enter(0)} className="mt-5 items-center rounded-sheet bg-card p-5">
+            <Sol size={72} level={1} />
+            <Text accessibilityRole="alert" className="mt-3 text-center font-body text-base text-ink">Can’t load your progress right now.</Text>
+            <View className="mt-3 self-stretch"><Button variant="soft" label="Try again" onPress={load} /></View>
+          </Animated.View>
+        ) : (
+          <Animated.View entering={enter(0)} className="mt-5 flex-row items-center gap-4 rounded-sheet bg-card p-5">
+            <Sol size={104} level={stats.level} />
+            <View className="flex-1">
+              <View className="flex-row items-center gap-1.5">
+                <Icon name="flame" color={colors.blush} size={22} filled />
+                <Text className="font-heading text-2xl text-ink">
+                  {stats.streak === 0 ? "Start a streak today" : `${stats.streak}-day streak`}
+                </Text>
+              </View>
+              <XpBar progress={stats.levelProgress} label={`${stats.xp} experience points`} />
+              <Text className="mt-2 font-body text-sm text-muted">Level {stats.level} · {stats.xp} XP</Text>
             </View>
-          </View>
-        </Animated.View>
-
-        {offline && (
-          <Text accessibilityRole="alert" className="mt-3 text-center font-body text-sm text-muted">
-            Sol is waking up. Your progress will appear in a moment.
-          </Text>
+          </Animated.View>
         )}
 
         <Animated.View entering={enter(1)} className="mt-5 rounded-sheet bg-peach-soft p-5">
@@ -119,16 +126,16 @@ export default function Home() {
           <View className="mt-3 self-start"><Button label={tip.cta} onPress={() => (tip.to === "chat" ? startChat(router) : router.push(tip.to))} /></View>
         </Animated.View>
 
-        <Animated.View entering={enter(2)} className="mt-5 flex-row flex-wrap justify-between gap-y-3">
+        <Animated.View entering={enter(2)} className="mt-5 flex-row justify-between">
           {actions.map((a) => (
             <PressScale
               key={a.label}
               accessibilityLabel={a.label}
               onPress={() => { tap(); if (a.to === "chat") startChat(router); else router.push(a.to); }}
-              className="min-h-[88px] w-[48.5%] rounded-card border border-line bg-card"
+              className="min-h-[88px] w-[31.5%] rounded-card border border-line bg-card"
             >
               <Icon name={a.glyph} color={colors.sageDark} size={26} />
-              <Text className="mt-1 font-medium text-base text-ink">{a.label}</Text>
+              <Text className="mt-1 text-center font-medium text-sm text-ink">{a.label}</Text>
             </PressScale>
           ))}
         </Animated.View>
