@@ -6,27 +6,18 @@ import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withRepea
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Icon, type IconName } from "@/components/icons";
 import { Sol } from "@/components/sol";
-import { Button, DemoPill, PressScale, Skeleton, rise, tap } from "@/components/ui";
+import { Button, Chip, DemoPill, PressScale, Skeleton, rise, tap } from "@/components/ui";
+import { another, forMood, ofDay } from "@/lib/affirmations";
 import { api } from "@/lib/api";
 import { startChat } from "@/lib/chat";
 import { type Cheer, isLow, loadCheers, pick } from "@/lib/cheers";
 import { localDate } from "@/lib/date";
 import { K_ANSWERS } from "@/lib/session";
-import { vaultSupported } from "@/lib/vault";
+import { vault, vaultSupported } from "@/lib/vault";
 import { colors } from "@/theme/tokens";
 
 type Stats = { xp: number; level: number; levelProgress: number; streak: number; checkedInToday: boolean };
 
-const AFFIRMATIONS = [
-  "I can take this one breath at a time.",
-  "My feelings are valid, and they will pass.",
-  "I am allowed to rest.",
-  "Small steps still move me forward.",
-  "I am doing the best I can today.",
-  "I deserve the same kindness I give others.",
-  "Showing up is enough for today.",
-];
-const affirmationOfDay = () => AFFIRMATIONS[Math.floor(Date.parse(`${localDate()}T12:00:00Z`) / 86400000) % AFFIRMATIONS.length];
 
 function greeting() {
   const h = new Date().getHours();
@@ -120,6 +111,14 @@ export default function Home() {
     }, [load]),
   );
 
+  const [pickedAff, setPickedAff] = useState<string | null>(null);
+  const [kept, setKept] = useState<string | null>(null);
+  const affList = forMood(mood);
+  const aff = pickedAff ?? ofDay(affList, localDate());
+  const keepAff = () => {
+    vault.add(`Affirmation: ${aff}`).then(() => setKept(aff)).catch(() => {});
+  };
+
   const streakN = useCountUp(stats?.streak ?? 0);
   const xpN = useCountUp(stats?.xp ?? 0);
   const loading = !stats && !offline;
@@ -192,7 +191,7 @@ export default function Home() {
 
         {vaultSupported && (
           <Animated.View entering={enter(3)} className="mt-5">
-            <PressScale accessibilityLabel="Evening chat. Tell Sol about your day, privately" onPress={() => { tap(); router.push("/friend"); }} className="min-h-[72px] flex-row items-center gap-3 rounded-card border border-line bg-card px-4">
+            <PressScale accessibilityLabel="Evening chat. Tell Sol about your day, privately" onPress={() => { tap(); router.push("/friend"); }} className="min-h-[72px] rounded-card border border-line bg-card" inner="flex-1 flex-row items-center gap-3 px-4">
               <Icon name="lock" color={colors.sageDark} size={22} />
               <View className="flex-1">
                 <Text className="font-medium text-base text-ink">How was your day?</Text>
@@ -205,7 +204,11 @@ export default function Home() {
 
         <Animated.View entering={enter(4)} className="mt-5 rounded-sheet border border-line bg-card p-5">
           <Text className="font-bold text-xs tracking-widest text-muted">TODAY’S AFFIRMATION</Text>
-          <Text className="mt-2 font-heading text-2xl leading-8 text-ink">“{affirmationOfDay()}”</Text>
+          <Text accessibilityLiveRegion="polite" className="mt-2 font-heading text-2xl leading-8 text-ink">“{aff}”</Text>
+          <View className="mt-3 flex-row gap-2">
+            <Chip label="Another one" selected={false} onPress={() => { setPickedAff(another(affList, aff, Math.random)); }} />
+            {vaultSupported && <Chip label={kept === aff ? "Kept privately" : "Keep this"} selected={kept === aff} onPress={keepAff} />}
+          </View>
         </Animated.View>
       </ScrollView>
     </SafeAreaView>
