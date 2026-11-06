@@ -16,6 +16,7 @@ export default function TabsLayout() {
       screenListeners={{ tabPress: () => tap() }}
       screenOptions={{
         headerShown: false,
+        animation: "fade",
         tabBarActiveTintColor: colors.sageDark,
         tabBarInactiveTintColor: colors.muted,
         tabBarStyle: { backgroundColor: colors.cream, borderTopColor: colors.line, height: 64, paddingTop: 6 },
