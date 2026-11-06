@@ -10,7 +10,7 @@
     const seen = new Set();
     const ft = (sel, from, to, at) => { const first = !seen.has(sel); seen.add(sel); return tl.fromTo(sel, from, first ? to : { ...to, immediateRender: false }, at); };
     ft("#phone-body", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.1 }, 0); // the phone is already there at frame 0 (the thumbnail)
-    ft("#phone-body", { opacity: 1, x: 0 }, { opacity: 0, x: 80, duration: 0.4, ease: "power2.in" }, 149.48);
+    ft("#phone-body", { opacity: 1, x: 0 }, { opacity: 0, x: 80, duration: 0.4, ease: "power2.in" }, 181.44);
     window.__timelines["phone"] = tl;
   </script>
 </template>

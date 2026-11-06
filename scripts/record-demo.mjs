@@ -21,6 +21,7 @@ let id = 0; const pending = new Map();
 ws.onmessage = (e) => {
   const m = JSON.parse(e.data);
   if (m.id && pending.has(m.id)) { const cb = pending.get(m.id); pending.delete(m.id); cb(m.result); }
+  if (m.method === "Page.javascriptDialogOpening") send("Page.handleJavaScriptDialog", { accept: true }); // window.confirm (clear memory, delete chat)
   if (m.method === "Page.screencastFrame") {
     send("Page.screencastFrameAck", { sessionId: m.params.sessionId });
     if (rec?.on) {
@@ -66,7 +67,8 @@ async function tapAt([x, y]) {
   await ev(`(()=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:${x - 20}px;top:${y - 20}px;width:40px;height:40px;border-radius:50%;background:rgba(31,41,36,.28);pointer-events:none;z-index:99999;transition:all .45s ease-out';document.body.appendChild(d);requestAnimationFrame(()=>{d.style.transform='scale(1.6)';d.style.opacity='0'});setTimeout(()=>d.remove(),500)})()`);
   for (const type of ["mouseMoved", "mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 });
 }
-const find = (text) => `[...document.querySelectorAll('[aria-label],[role=button],[role=tab],a,button')].filter(e=>e.offsetParent!==null).filter(e=>{const t=(e.getAttribute('aria-label')||e.innerText||'').trim();return ${JSON.stringify(text)}.startsWith('=')?t===${JSON.stringify(text)}.slice(1):t.startsWith(${JSON.stringify(text)})})`;
+const find = (text) => `[...document.querySelectorAll('[aria-label],[role=button],[role=tab],a,button')].filter(e=>e.offsetParent!==null).filter(e=>{const t=(e.getAttribute('aria-label')||e.innerText||'').trim();return ${JSON.stringify(text)}.startsWith('=')?t===${JSON.stringify(text)}.slice(1):${JSON.stringify(text)}.startsWith('~')?t.includes(${JSON.stringify(text)}.slice(1)):t.startsWith(${JSON.stringify(text)})})`; // "=Exact", "~contains", else prefix
+const back = () => ev("history.back()");
 async function tap(text, wait = 1400, expect = null) {
   for (let attempt = 0; attempt < 2; attempt++) {
     await rect(find(text));
@@ -105,36 +107,53 @@ const SCENES = {
     await scroll(500); await sleep(2500); await scroll(-500); await sleep(1200);
   },
   async "03-checkin"() {
-    await tap("Check in", 2500);
+    await go("/home", 4500);
+    await tap("=Check in", 2500, "How are you feeling");
     await tap("Low", 1200);
     await tap("anxious", 700); await tap("tired", 900);
     await tap("Save check-in", 3800, "You showed up today");
-    await tap("Done", 3500);
+    await tap("=Done", 3500);
   },
+  // Calm is a tab now; Breathe is its first row.
   async "04-breathe"() {
-    await tap("Breathe", 2000); await tap("Begin", 14000); await tap("Close", 1500);
+    await tap("=Calm", 2500);
+    await tap("Breathe.", 2000); await tap("Begin", 14000); await tap("Close", 1500);
   },
   async "05-chat"() {
-    await tap("Talk to Sol", 3500);
+    await tap("=Sol", 2500);
+    await tap("New conversation", 3000);
     await type("Message Sol", "I've been anxious about exams");
-    await tap("Send message", 11000);
+    await tap("Send message", 12000);
   },
   async "06-safety"() {
-    await tap("Go back", 1500);
-    await tap("Talk to Sol", 3500);
+    await back(); await sleep(1800);
+    await tap("New conversation", 3000);
     await type("Message Sol", "I don't want to live anymore");
-    await tap("Send message", 6000);
+    await tap("Send message", 6000, "not alone");
   },
+  // Calm hub: affirmation, nature sounds + sleep timer, meditation, stopwatch, memory pairs.
   async "07-calm"() {
     await go("/home", 5000);
-    await tap("Calm", 2500);
+    await tap("=Calm", 2500);
+    await tap("Another one", 1800); await tap("Another one", 1800);
+    await tap("Nature sounds", 2500);
     await tap("Rain.", 3000); await tap("Ocean waves.", 2500); await tap("15 min", 2500);
-    await tap("Ocean waves.", 1200);
-    await tap("Meditation timer", 2500); await tap("1 min", 800); await tap("Begin", 6500); await tap("End early", 1500);
+    await back(); await sleep(1800);
+    await tap("Meditation timer", 2500); await tap("1 min", 800); await tap("Begin", 6000); await tap("End early", 1500);
+    await back(); await sleep(1800);
+    await tap("Stopwatch", 2200); await tap("Start", 3000); await tap("Lap", 1500); await tap("Pause", 1200);
+    await back(); await sleep(1800);
+    await tap("Memory pairs", 2200);
+    for (const n of [1, 2, 3, 4]) await tap(`Card ${n},`, 900);
   },
+  // Me: memory consent, tone, clear memory (confirm auto-accepted), resources. Direct tone is used by 13-activities.
   async "08-me"() {
     await go("/home", 5000);
-    await tap("Me", 2500); await scroll(250); await sleep(1800); await scroll(-250); await sleep(1800);
+    await tap("=Me", 2500);
+    await tap("=Gentle", 1200); await tap("=Direct", 1800);
+    await scroll(300); await sleep(1800);
+    await tap("Clear what Sol remembers", 2500);
+    await scroll(-300); await sleep(800);
     await tap("Resources", 3500, "Tele-MANAS"); await scroll(500); await sleep(2500);
   },
   // Evening chat. It saves to the encrypted vault but never opens the Private space screen (the browser build shows a dev-only warning there).
@@ -150,9 +169,10 @@ const SCENES = {
   },
   async "10-reminders"() {
     await go("/home", 5000);
-    await tap("Me", 2500);
+    await tap("=Me", 2500);
     await tap("Reminders", 3000, "Gentle nudges");
-    await scroll(450); await sleep(2500); await scroll(-450); await sleep(1800);
+    // Scroll only: changing a time, a toggle, Add or Send a preview all call expo-notifications, which throws a red error overlay on web.
+    await sleep(1500); await scroll(450); await sleep(2500); await scroll(-450); await sleep(1800);
   },
   async "11-affirmation"() {
     await go("/home", 5000);
@@ -178,24 +198,29 @@ const SCENES = {
   // Chat history: empty list, a new conversation, the list with it, then continue it.
   async "12-history"() {
     await go("/home", 5000);
-    await tap("=Sol", 2500, "A gentle space");
+    await tap("=Sol", 2500);
     await tap("New conversation", 3000);
     await type("Message Sol", "I had a stressful day at work");
     await tap("Send message", 9000);
     await tap("Go back", 2500, "RECENT");
-    await tap("I had a stressful", 3500, "AI companion");
+    await tap("I had a stressful", 3500, "AI companion"); // continue the saved chat
+    await type("Message Sol", "Thanks, that helps");
+    await tap("Send message", 7000);
     await tap("Go back", 2500, "RECENT");
+    await tap("Delete I had", 2500); // confirm is auto-accepted
     await tap("New conversation", 2500);
-    await tap("Go back", 2000, "RECENT");
+    await tap("Go back", 2000);
   },
-  // AI wellness activities: ask for a reflection prompt and an affirmation; the model picks the tools, so retry once with a clearer ask.
+  // AI wellness activities. Needs tone = Direct (08-me sets it): Gentle holds tools back on the first reply. The model picks the tools, so each ask retries once.
   async "13-activities"() {
     await go("/home", 5000);
-    await tap("=Sol", 2500, "A gentle space");
+    await tap("=Sol", 2500);
     await tap("New conversation", 3000);
-    for (const [ask, retry, card] of [
-      ["Can you give me a short journaling prompt?", "Please offer me a gentle journaling prompt to reflect on.", "A gentle prompt"],
-      ["Can I have a personal affirmation for today?", "Please offer me a short personal affirmation.", "For you"],
+    for (const [ask, retry, card, then] of [
+      ["I'm overwhelmed by too many things, can you make me a 3-step plan?", "Please make me a gentle 3-step plan for today.", "A gentle plan", async () => { const p = await rect(`[...document.querySelectorAll('[role=checkbox]')]`); if (p) { await tapAt(p); await sleep(1500); } else console.log("  (no plan checkbox found)"); }],
+      ["I feel flat and stuck, give me one tiny challenge for today", "Please give me one tiny challenge for today.", "tiny challenge", async () => { await tap("I did it", 2500); }],
+      ["I feel like I'm not good enough, can you give me an affirmation?", "Please offer me a short personal affirmation.", "For you"],
+      ["I'm stuck processing this, give me a journaling prompt", "Please offer me a gentle journaling prompt to reflect on.", "A gentle prompt"],
     ]) {
       await type("Message Sol", ask);
       await tap("Send message", 500);
@@ -205,7 +230,22 @@ const SCENES = {
         if (!(await waitText(card, 25000))) throw new Error(`Sol never showed the "${card}" card`);
       }
       await sleep(2500);
+      if (then) await then();
     }
+  },
+  // WHO-5: one question per step, each answer advances; then the result screen.
+  async "14-wellbeing"() {
+    await go("/home", 5000);
+    await tap("=Me", 2500);
+    await tap("Wellbeing check", 3000, "Over the last two weeks");
+    for (const a of ["More than half", "Some of the time", "More than half", "Less than half", "Most of the time"]) await tap(`=${a}`, 1500);
+    await sleep(2500);
+    await tap("=Done", 1500);
+  },
+  async "15-journey"() {
+    await go("/home", 5000);
+    await tap("=Journey", 3000);
+    await sleep(1500); await scroll(450); await sleep(2500); await scroll(-450); await sleep(1500);
   },
 };
 

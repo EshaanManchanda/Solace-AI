@@ -9,9 +9,9 @@ const vd = (n) => probe(`assets/voice/raw/0${n}.wav`);
 
 // the three inserted beats: [scene id, voice line, label, clips {src, from, share, y0}]
 const BEATS = [
-  ["s02a-talk", 4, "TALK TO SOL", [{ src: "05-chat", from: 4.5, share: 1, y0: 90 }]],
-  ["s02b-suggest", 5, "SOL SUGGESTS", [{ src: "05-chat", from: 9.0, share: 0.3, y0: 330 }, { src: "13-activities", from: 21.0, share: 0.4, y0: 330 }, { src: "13-activities", from: 38.2, share: 0.3, y0: 780 }]],
-  ["s02c-more", 6, "HISTORY AND REMINDERS", [{ src: "12-history", from: 30.0, share: 0.5, y0: 40 }, { src: "10-reminders", from: 14.5, share: 0.5, y0: 140 }]],
+  ["s02a-talk", 4, "TALK TO SOL", [{ src: "05-chat", from: 14.8, share: 1, y0: 90 }]],
+  ["s02b-suggest", 5, "SOL SUGGESTS", [{ src: "05-chat", from: 22.5, share: 0.34, y0: 600 }, { src: "13-activities", from: 29.5, share: 0.33, y0: 570 }, { src: "13-activities", from: 17.5, share: 0.33, y0: 300 }]],
+  ["s02c-more", 6, "HISTORY AND REMINDERS", [{ src: "12-history", from: 23.5, share: 0.45, y0: 0 }, { src: "10-reminders", from: 9.5, share: 0.55, y0: 140 }]],
 ];
 let t = 10.4;
 const beats = BEATS.map(([id, n, label, clips]) => {

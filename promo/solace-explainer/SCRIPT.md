@@ -1,71 +1,87 @@
-# SCRIPT: Solace explainer (Eshaan walks through every feature)
+# SCRIPT: Solace explainer v3 (Eshaan walks through every feature)
 
 **Voice:** Eshaan clone (Chatterbox, ref E:/freelancing/youtube/techlovev/_raw/voice-ref-eshaan.wav)
 
-Every claim matches what the app does today. Private notes and the evening chat stay on the phone; normal chat with Sol uses Google Gemini. Wellness plans and daily challenges are NOT built: they appear only as "next".
+Every claim matches what the app does today. Private notes and the evening chat stay on the phone; normal chat with Sol uses Google Gemini. Wellness plans and daily challenges are built (they appear inside the chat). Hindi, mood insights, a private-space lock and Google sign-in are NOT built: they appear only as "next". "Each reminder opens the right screen" is how the app is built; it is not claimed as verified on a device.
 
 ---
 
 ## Line 1: intro
 
-    This is Solace, a calm AI companion I built for the Humanity Founders hackathon. Its mascot is Sol, a little orb. No account is needed.
+    This is Solace, a calm AI companion I built for the Humanity Founders hackathon. Its mascot is Sol, a little orb. Here is everything it does.
 
 ## Line 2: onboarding
 
-    It starts with four quick questions: your name, what brings you here, how you feel, and when you would like a daily check-in.
+    It opens on a breathing orb, then four quick questions: your name, what brings you here, how you feel, and when you want a daily check-in.
 
-## Line 3: check-in
+## Line 3: account
 
-    Every day, you check in. You pick how you feel, name the feelings behind it, and add a note if you want. It takes under a minute.
+    Create an account, or look around first with a sample journey, clearly labelled as sample data. Guests can upgrade later.
 
-## Line 4: the orb
+## Line 4: home
 
-    Sol is the orb. Its colour and face follow your mood, so a rough day looks different from a good one. The message under it follows your mood too.
+    Home is your calm hub: a greeting, your streak, your last seven days of mood, and one suggestion from Sol for what to do next.
 
-## Line 5: streak
+## Line 5: check-in
 
-    Each check-in adds to your streak and your experience points. Showing up is what counts.
+    Check in once a day. Pick how you feel, name the feelings behind it, add a note if you want. It takes under a minute and earns experience points.
 
-## Line 6: chat
+## Line 6: the orb
 
-    You can talk to Sol about how you feel, any time. Sol is an AI, and it says so. Replies come from Google Gemini, and they appear word by word.
+    Sol is the orb. Its colour and face follow your mood, so a rough day looks different from a good one.
 
-## Line 7: suggestions
+## Line 7: chat
 
-    When it helps, Sol suggests something small: a breathing exercise, a gentle journaling prompt, or a personal affirmation, right inside the chat.
+    Talk to Sol about anything. Sol is an AI, and says so. Replies come from Google Gemini and appear word by word.
 
-## Line 8: personal
+## Line 8: memory
 
-    Sol gets to know you through your check-ins, but only if you allow it. One setting turns that memory on or off, and the lines on Home are matched to how you have been feeling.
+    Sol remembers earlier chats and check-ins only if you allow it. One switch turns memory on, one button clears it, and you pick a gentle or direct tone.
 
-## Line 9: history
+## Line 9: activities
 
-    Every conversation is saved. Come back to an old chat and continue it, start a new one, or delete the ones you do not want.
+    In chat, Sol offers small things: a gentle plan to tick off, a tiny challenge worth experience points, an affirmation, or a journaling prompt.
 
-## Line 10: safety
+## Line 10: wellbeing
+
+    Now and then, a one-minute wellbeing check, the five questions of the WHO-5. Sol uses your result to go gently.
+
+## Line 11: history
+
+    Every conversation is saved. Continue an old chat, start a new one, or delete the ones you do not want.
+
+## Line 12: safety
 
     If someone says they might hurt themselves, Sol stops chatting and shows real help. Tele-MANAS, free, twenty-four seven. That check runs before any AI is called.
 
-## Line 11: breathing
+## Line 13: breathing
 
-    When you need to slow down, there is guided breathing. Four slow cycles, with a soft sound and a gentle haptic.
+    To slow down, there is guided breathing. Four slow cycles, with a soft sound and a gentle haptic.
 
-## Line 12: calm
+## Line 14: calm
 
-    The Calm screen has six nature sounds, a sleep timer, and a quiet meditation timer. I made the sounds myself, so nothing is licensed.
+    The Calm tab holds six nature sounds I made myself, a sleep timer, a meditation timer, a stopwatch, a memory game, and affirmations matched to your mood.
 
-## Line 13: affirmations
+## Line 15: journey
 
-    Affirmations match your mood. Tap another one, or keep it in your private space.
+    Journey shows your week, your streak, your level, and badges you earn just by showing up.
 
-## Line 14: private
+## Line 16: private
 
-    The evening chat asks how your day was. If you keep your answers, they are encrypted on your phone and never leave it. Only if you choose Ask Sol about this, after a clear warning, one note is sent to Gemini.
+    The evening chat asks how your day was. Kept answers are encrypted on your phone and never leave it. Only if you choose Ask Sol about this, after a warning, one note goes to Gemini.
 
-## Line 15: reminders
+## Line 17: reminders
 
-    Gentle reminders can nudge you to check in, hear an affirmation, take a breathing break, look after yourself, or chat in the evening. You choose the times, and each one opens the right screen. And help is always one tap away.
+    Gentle reminders nudge you to check in, hear an affirmation, breathe, look after yourself, or chat in the evening, plus any you write. You choose the times, and each opens the right screen.
 
-## Line 16: close
+## Line 18: built
 
-    Solace is a companion, not a substitute for professional care. Next, I want to add Hindi, mood insights, a lock for your private space, wellness plans, and small daily challenges. Thanks for watching.
+    Under the hood: an Expo and React Native app, a Node API, Postgres on Supabase with row level security, and Gemini through the Vercel AI SDK.
+
+## Line 19: design
+
+    I designed it to feel calm: a soft palette, haptics, one main action on each screen, and a kind message instead of a frozen spinner.
+
+## Line 20: close
+
+    Solace is a companion, not a substitute for professional care. Next: Hindi, mood insights, a lock for your private space, and Google sign in. Thanks for watching.

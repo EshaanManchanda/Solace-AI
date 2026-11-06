@@ -1,294 +1,327 @@
 {
- "total": 166.07,
+ "total": 196.39,
  "scenes": [
   {
    "sid": "s01-intro",
    "start": 0,
-   "dur": 10.46,
+   "dur": 11.46,
    "line": 0.25,
-   "vdur": 9.76
+   "vdur": 10.76
   },
   {
    "sid": "s02-onboarding",
-   "start": 10.459999999999999,
-   "dur": 8.74,
-   "line": 10.71,
-   "vdur": 8.04
+   "start": 11.459999999999999,
+   "dur": 8.82,
+   "line": 11.71,
+   "vdur": 8.12
   },
   {
-   "sid": "s03-checkin",
-   "start": 19.199999999999996,
-   "dur": 9.7,
-   "line": 19.45,
-   "vdur": 9
+   "sid": "s03-account",
+   "start": 20.279999999999998,
+   "dur": 8.06,
+   "line": 20.53,
+   "vdur": 7.36
   },
   {
-   "sid": "s04-orb",
-   "start": 28.899999999999995,
+   "sid": "s04-home",
+   "start": 28.339999999999996,
+   "dur": 8.94,
+   "line": 28.59,
+   "vdur": 8.24
+  },
+  {
+   "sid": "s05-checkin",
+   "start": 37.279999999999994,
+   "dur": 9.78,
+   "line": 37.53,
+   "vdur": 9.08
+  },
+  {
+   "sid": "s06-orb",
+   "start": 47.059999999999995,
+   "dur": 7.26,
+   "line": 47.31,
+   "vdur": 6.56
+  },
+  {
+   "sid": "s07-chat",
+   "start": 54.31999999999999,
+   "dur": 8.7,
+   "line": 54.57,
+   "vdur": 8
+  },
+  {
+   "sid": "s08-memory",
+   "start": 63.019999999999996,
+   "dur": 10.74,
+   "line": 63.27,
+   "vdur": 10.04
+  },
+  {
+   "sid": "s09-activities",
+   "start": 73.75999999999999,
+   "dur": 11.38,
+   "line": 74.01,
+   "vdur": 10.68
+  },
+  {
+   "sid": "s10-wellbeing",
+   "start": 85.13999999999999,
+   "dur": 8.06,
+   "line": 85.39,
+   "vdur": 7.36
+  },
+  {
+   "sid": "s11-history",
+   "start": 93.19999999999999,
+   "dur": 7.74,
+   "line": 93.45,
+   "vdur": 7.04
+  },
+  {
+   "sid": "s12-safety",
+   "start": 100.93999999999998,
+   "dur": 10.42,
+   "line": 101.19,
+   "vdur": 9.72
+  },
+  {
+   "sid": "s13-breathe",
+   "start": 111.35999999999999,
+   "dur": 7.38,
+   "line": 111.61,
+   "vdur": 6.68
+  },
+  {
+   "sid": "s14-calm",
+   "start": 118.73999999999998,
+   "dur": 12.78,
+   "line": 118.99,
+   "vdur": 12.08
+  },
+  {
+   "sid": "s15-journey",
+   "start": 131.51999999999998,
+   "dur": 6.98,
+   "line": 131.77,
+   "vdur": 6.28
+  },
+  {
+   "sid": "s16-private",
+   "start": 138.49999999999997,
+   "dur": 10.54,
+   "line": 138.75,
+   "vdur": 9.84
+  },
+  {
+   "sid": "s17-reminders",
+   "start": 149.03999999999996,
+   "dur": 12.54,
+   "line": 149.29,
+   "vdur": 11.84
+  },
+  {
+   "sid": "s18-built",
+   "start": 161.57999999999996,
+   "dur": 10.9,
+   "line": 161.83,
+   "vdur": 10.2
+  },
+  {
+   "sid": "s19-design",
+   "start": 172.47999999999996,
    "dur": 9.06,
-   "line": 29.15,
+   "line": 172.73,
    "vdur": 8.36
   },
   {
-   "sid": "s05-streak",
-   "start": 37.959999999999994,
-   "dur": 6.34,
-   "line": 38.21,
-   "vdur": 5.64
-  },
-  {
-   "sid": "s06-chat",
-   "start": 44.3,
-   "dur": 10.86,
-   "line": 44.55,
-   "vdur": 10.16
-  },
-  {
-   "sid": "s07-suggest",
-   "start": 55.16,
-   "dur": 9.74,
-   "line": 55.41,
-   "vdur": 9.04
-  },
-  {
-   "sid": "s08-personal",
-   "start": 64.89999999999999,
-   "dur": 10.5,
-   "line": 65.15,
-   "vdur": 9.8
-  },
-  {
-   "sid": "s09-history",
-   "start": 75.39999999999999,
-   "dur": 8.26,
-   "line": 75.65,
-   "vdur": 7.56
-  },
-  {
-   "sid": "s10-safety",
-   "start": 83.66,
-   "dur": 12.42,
-   "line": 83.91,
-   "vdur": 11.72
-  },
-  {
-   "sid": "s11-breathe",
-   "start": 96.08,
-   "dur": 8.3,
-   "line": 96.33,
-   "vdur": 7.6
-  },
-  {
-   "sid": "s12-calm",
-   "start": 104.38,
-   "dur": 11.42,
-   "line": 104.63,
-   "vdur": 10.72
-  },
-  {
-   "sid": "s13-affirm",
-   "start": 115.8,
-   "dur": 5.98,
-   "line": 116.05,
-   "vdur": 5.28
-  },
-  {
-   "sid": "s14-private",
-   "start": 121.78,
-   "dur": 13.58,
-   "line": 122.03,
-   "vdur": 12.88
-  },
-  {
-   "sid": "s15-reminders",
-   "start": 135.36,
-   "dur": 14.22,
-   "line": 135.61,
-   "vdur": 13.52
-  },
-  {
-   "sid": "s16-close",
-   "start": 149.58,
-   "dur": 16.49,
-   "line": 149.83,
-   "vdur": 13.84
+   "sid": "s20-close",
+   "start": 181.53999999999996,
+   "dur": 14.85,
+   "line": 181.79,
+   "vdur": 12.2
   }
  ],
  "captions": [
   [
    "This is Solace, a calm AI companion I built for the Humanity Founders hackathon.",
    0.37,
-   6.12
+   6.45
   ],
   [
    "Its mascot is Sol, a little orb.",
-   6.12,
-   8.42
+   6.45,
+   8.88
   ],
   [
-   "No account is needed.",
-   8.42,
-   9.93
+   "Here is everything it does.",
+   8.88,
+   10.93
   ],
   [
-   "It starts with four quick questions: your name, what brings you here, how you feel, and when you would like a daily check-in.",
-   10.83,
-   18.67
+   "It opens on a breathing orb, then four quick questions: your name, what brings you here, how you feel, and when you want a daily check-in.",
+   11.83,
+   19.75
   ],
   [
-   "Every day, you check in.",
-   19.57,
-   21.23
+   "Create an account, or look around first with a sample journey, clearly labelled as sample data.",
+   20.65,
+   26.32
   ],
   [
-   "You pick how you feel, name the feelings behind it, and add a note if you want.",
-   21.23,
-   26.71
+   "Guests can upgrade later.",
+   26.32,
+   27.81
   ],
   [
-   "It takes under a minute.",
-   26.71,
-   28.37
+   "Home is your calm hub: a greeting, your streak, your last seven days of mood, and one suggestion from Sol for what to do next.",
+   28.71,
+   36.75
+  ],
+  [
+   "Check in once a day.",
+   37.65,
+   38.89
+  ],
+  [
+   "Pick how you feel, name the feelings behind it, add a note if you want.",
+   38.89,
+   43.3
+  ],
+  [
+   "It takes under a minute and earns experience points.",
+   43.3,
+   46.53
   ],
   [
    "Sol is the orb.",
-   29.27,
-   30.13
+   47.43,
+   48.38
   ],
   [
    "Its colour and face follow your mood, so a rough day looks different from a good one.",
-   30.13,
-   34.98
+   48.38,
+   53.79
   ],
   [
-   "The message under it follows your mood too.",
-   34.98,
-   37.43
+   "Talk to Sol about anything.",
+   54.69,
+   56.62
   ],
   [
-   "Each check-in adds to your streak and your experience points.",
-   38.33,
-   42.14
+   "Sol is an AI, and says so.",
+   56.62,
+   58.48
   ],
   [
-   "Showing up is what counts.",
-   42.14,
-   43.77
+   "Replies come from Google Gemini and appear word by word.",
+   58.48,
+   62.49
   ],
   [
-   "You can talk to Sol about how you feel, any time.",
-   44.67,
-   48.16
+   "Sol remembers earlier chats and check-ins only if you allow it.",
+   63.39,
+   67.52
   ],
   [
-   "Sol is an AI, and it says so.",
-   48.16,
-   50.22
+   "One switch turns memory on, one button clears it, and you pick a gentle or direct tone.",
+   67.52,
+   73.23
   ],
   [
-   "Replies come from Google Gemini, and they appear word by word.",
-   50.22,
-   54.63
+   "In chat, Sol offers small things: a gentle plan to tick off, a tiny challenge worth experience points, an affirmation, or a journaling prompt.",
+   74.13,
+   84.61
   ],
   [
-   "When it helps, Sol suggests something small: a breathing exercise, a gentle journaling prompt, or a personal affirmation, right inside the chat.",
-   55.53,
-   64.37
+   "Now and then, a one-minute wellbeing check, the five questions of the WHO-5.",
+   85.51,
+   90.46
   ],
   [
-   "Sol gets to know you through your check-ins, but only if you allow it.",
-   65.27,
-   69.13
-  ],
-  [
-   "One setting turns that memory on or off, and the lines on Home are matched to how you have been feeling.",
-   69.13,
-   74.87
+   "Sol uses your result to go gently.",
+   90.46,
+   92.67
   ],
   [
    "Every conversation is saved.",
-   75.77,
-   77.46
+   93.57,
+   95.45
   ],
   [
-   "Come back to an old chat and continue it, start a new one, or delete the ones you do not want.",
-   77.46,
-   83.13
+   "Continue an old chat, start a new one, or delete the ones you do not want.",
+   95.45,
+   100.41
   ],
   [
    "If someone says they might hurt themselves, Sol stops chatting and shows real help.",
-   84.03,
-   90.04
+   101.31,
+   106.28
   ],
   [
    "Tele-MANAS, free, twenty-four seven.",
-   90.04,
-   92.65
+   106.28,
+   108.44
   ],
   [
    "That check runs before any AI is called.",
-   92.65,
-   95.55
+   108.44,
+   110.83
   ],
   [
-   "When you need to slow down, there is guided breathing.",
-   96.45,
-   100.08
+   "To slow down, there is guided breathing.",
+   111.73,
+   114.43
   ],
   [
    "Four slow cycles, with a soft sound and a gentle haptic.",
-   100.08,
-   103.85
+   114.43,
+   118.21
   ],
   [
-   "The Calm screen has six nature sounds, a sleep timer, and a quiet meditation timer.",
-   104.75,
-   111.36
+   "The Calm tab holds six nature sounds I made myself, a sleep timer, a meditation timer, a stopwatch, a memory game, and affirmations matched to your mood.",
+   119.11,
+   130.99
   ],
   [
-   "I made the sounds myself, so nothing is licensed.",
-   111.36,
-   115.27
-  ],
-  [
-   "Affirmations match your mood.",
-   116.17,
-   118.03
-  ],
-  [
-   "Tap another one, or keep it in your private space.",
-   118.03,
-   121.25
+   "Journey shows your week, your streak, your level, and badges you earn just by showing up.",
+   131.89,
+   137.97
   ],
   [
    "The evening chat asks how your day was.",
-   122.15,
-   124.55
+   138.87,
+   140.97
   ],
   [
-   "If you keep your answers, they are encrypted on your phone and never leave it.",
-   124.55,
-   129.35
+   "Kept answers are encrypted on your phone and never leave it.",
+   140.97,
+   144.2
   ],
   [
-   "Only if you choose Ask Sol about this, after a clear warning, one note is sent to Gemini.",
-   129.35,
-   134.83
+   "Only if you choose Ask Sol about this, after a warning, one note goes to Gemini.",
+   144.2,
+   148.51
   ],
   [
-   "Gentle reminders can nudge you to check in, hear an affirmation, take a breathing break, look after yourself, or chat in the evening.",
-   135.73,
-   143.67
+   "Gentle reminders nudge you to check in, hear an affirmation, breathe, look after yourself, or chat in the evening, plus any you write.",
+   149.41,
+   157.71
   ],
   [
-   "You choose the times, and each one opens the right screen.",
-   143.67,
-   147.14
+   "You choose the times, and each opens the right screen.",
+   157.71,
+   161.05
   ],
   [
-   "And help is always one tap away.",
-   147.14,
-   149.05
+   "Under the hood: an Expo and React Native app, a Node API, Postgres on Supabase with row level security, and Gemini through the Vercel AI SDK.",
+   161.95,
+   171.95
+  ],
+  [
+   "I designed it to feel calm: a soft palette, haptics, one main action on each screen, and a kind message instead of a frozen spinner.",
+   172.85,
+   181.01
   ]
  ]
 }

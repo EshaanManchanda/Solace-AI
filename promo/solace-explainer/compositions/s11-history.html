@@ -1,0 +1,48 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-600.ttf"); font-weight: 600; }
+    #root { position: absolute; inset: 0; }
+    .lbl { position: absolute; left: 120px; top: 96px; font: 800 34px/40px Inter, sans-serif; letter-spacing: 0.18em; color: #2F5641; }
+    .ttl { position: absolute; left: 120px; top: 150px; font: 600 104px/112px Fraunces, serif; letter-spacing: -0.015em; color: #1F2924; }
+    .ttl .ln { display: block; white-space: nowrap; }
+    .sup { position: absolute; left: 120px; top: 410px; width: 940px; font: 600 42px/56px Inter, sans-serif; color: #526059; }
+    .orb { position: absolute; left: 96px; top: 560px; transform-origin: 50% 50%; }
+    .scr { position: absolute; top: 80px; width: 425px; height: 920px; object-fit: cover; border-radius: 48px; background: #FBF7F2; }
+    .dg { position: absolute; left: 1227px; top: 80px; width: 425px; height: 920px; border-radius: 48px; background: #FBF7F2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+    .dn { width: 340px; padding: 22px 0 24px; border-radius: 28px; background: #fff; border: 3px solid #E2DCD3; text-align: center; }
+    .dn b { display: block; font: 800 34px/40px Inter, sans-serif; color: #1F2924; }
+    .dn i { display: block; font: 600 28px/36px Inter, sans-serif; color: #526059; font-style: normal; }
+    .da { font: 800 38px/38px Inter, sans-serif; color: #2F5641; }
+  </style>
+  <div id="root" data-composition-id="s11-history" data-width="1920" data-height="1080">
+    <div class="lbl" id="s11-history-lbl">CHAT HISTORY</div>
+    <div class="ttl" id="s11-history-ttl"><span class="ln">Pick up where</span><span class="ln">you left off</span></div>
+    <div class="sup" id="s11-history-sup">Continue, start new, or delete any conversation.</div>
+    <svg id="s11-history-orb" class="orb" width="300" height="300" viewBox="0 0 100 100"><defs>
+    <radialGradient id="s11-history-g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F2B8A0" stop-opacity="0.9" /><stop offset="1" stop-color="#F2B8A0" stop-opacity="0" /></radialGradient>
+    <radialGradient id="s11-history-b" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FBE6DC" /><stop offset="0.6" stop-color="#F2B8A0" /><stop offset="1" stop-color="#E9A58B" /></radialGradient></defs>
+    <circle cx="50" cy="50" r="50" fill="url(#s11-history-g)" /><g transform="translate(50 50) scale(0.64) translate(-50 -50)">
+    <circle cx="50" cy="50" r="46" fill="url(#s11-history-b)" /><ellipse cx="36" cy="46" rx="4" ry="5.5" fill="#1F2924" /><ellipse cx="64" cy="46" rx="4" ry="5.5" fill="#1F2924" />
+    <path d="M42 62 Q50 65 58 62" stroke="#1F2924" stroke-width="3" stroke-linecap="round" fill="none" /><ellipse cx="28" cy="58" rx="5" ry="3" fill="#E58E78" opacity="0.5" /><ellipse cx="72" cy="58" rx="5" ry="3" fill="#E58E78" opacity="0.5" /></g></svg>
+
+    <video id="s11-history-v0" class="clip scr" src="assets/clips/12-history.mp4" data-start="0" data-duration="3.1" data-media-start="23.5" data-track-index="1" style="left: 1227px" muted playsinline></video>
+    <video id="s11-history-v1" class="clip scr" src="assets/clips/12-history.mp4" data-start="3.1" data-duration="4.64" data-media-start="31" data-track-index="1" style="left: 1227px" muted playsinline></video>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // fromTo that applies its starting values only on an element's first tween (later ones must not override the resting state)
+    const seen = new Set();
+    const ft = (sel, from, to, at) => { const first = !seen.has(sel); seen.add(sel); return tl.fromTo(sel, from, first ? to : { ...to, immediateRender: false }, at); };
+    ft("#s11-history-lbl", { opacity: 0, y: 14, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 0.2);
+    ft("#s11-history-ttl .ln", { opacity: 0, y: 44, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", stagger: 0.1 }, 0.3);
+    ft("#s11-history-sup", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.8);
+    ft("#s11-history-orb", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 0.55);
+    ft("#s11-history-v0", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 0);
+    ft("#s11-history-v0", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power1.in" }, 2.88);
+    ft("#s11-history-v1", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 3.1);
+    ft("#s11-history-v1", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power1.in" }, 7.52);
+
+    ft("#s11-history-lbl,#s11-history-ttl,#s11-history-sup,#s11-history-orb", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power1.in" }, 7.50);
+    window.__timelines["s11-history"] = tl;
+  </script>
+</template>

@@ -17,21 +17,25 @@ const F = { 1: ["M40 66 Q50 57 60 66", 3.8, 49], 2: ["M41 64 Q50 60 59 64", 4.6,
 
 // [id, label, title lines, support line, orb mood, clips [{src, from, len?, rate?}]]
 const SCENES = [
-  ["intro", "SOLACE", ["A calm AI", "companion"], "Meet Sol, the mascot. No account needed.", 3, [{ src: "02-home", from: 1.5 }]],
-  ["onboarding", "ONBOARDING", ["Four quick", "questions"], "Name, goals, how you feel, check-in time.", 3, [{ src: "00-onboarding", from: 8.5, rate: 1.6 }]],
-  ["checkin", "CHECK-IN", ["How are you", "feeling?"], "Five faces, your feelings, an optional note.", 3, [{ src: "03-checkin", from: 0.3 }]],
-  ["orb", "THE ORB", ["Sol feels", "with you"], "Colour, face and message follow your mood.", 2, [{ src: "03-checkin", from: 8.3 }]],
-  ["streak", "STREAK", ["Show up,", "watch it grow"], "Streak and experience points rise with every check-in.", 4, [{ src: "02-home", from: 5.0 }]],
-  ["chat", "TALK TO SOL", ["An AI companion,", "clearly labelled"], "Empathetic replies from Google Gemini, streamed.", 3, [{ src: "05-chat", from: 1.0 }]],
-  ["suggest", "SUGGESTIONS", ["Small things", "that help"], "A breathing exercise, a journaling prompt, an affirmation.", 4, [{ src: "05-chat", from: 9.0, share: 0.3 }, { src: "13-activities", from: 21.0, share: 0.4 }, { src: "13-activities", from: 38.2, share: 0.3 }]],
-  ["personal", "PERSONAL", ["Gets to know you,", "only if you allow it"], "One switch for memory. Home lines match your mood.", 3, [{ src: "08-me", from: 6.0, share: 0.55 }, { src: "02-home", from: 7.0, share: 0.45 }]],
-  ["history", "CHAT HISTORY", ["Pick up where", "you left off"], "Continue, start new, or delete any conversation.", 3, [{ src: "12-history", from: 29.0 }]],
-  ["safety", "SAFETY", ["Help comes", "first"], "Tele-MANAS 14416. Free, 24/7. Checked before any AI call.", 2, [{ src: "06-safety", from: 1.0 }]],
-  ["breathe", "BREATHE", ["Four slow", "cycles"], "A soft sound and a gentle haptic on your phone.", 4, [{ src: "04-breathe", from: 1.5 }]],
-  ["calm", "CALM", ["Sounds, a timer,", "a quiet sit"], "Six nature sounds, a sleep timer, a meditation timer.", 2, [{ src: "07-calm", from: 4.0, rate: 1.6 }]],
-  ["affirm", "AFFIRMATIONS", ["Words that match", "your mood"], "Tap another one, or keep it in your private space.", 5, [{ src: "11-affirmation", from: 6.5 }]],
+  ["intro", "SOLACE", ["A calm AI", "companion"], "Meet Sol, the mascot. Here is everything it does.", 3, [{ src: "01-splash", from: 0.8, share: 0.45 }, { src: "02-home", from: 8.6, share: 0.55 }]],
+  ["onboarding", "ONBOARDING", ["Four quick", "questions"], "Name, goals, how you feel, check-in time.", 3, [{ src: "00-onboarding", from: 10, rate: 1.8 }]],
+  ["account", "ACCOUNT", ["Sign up, or", "look around"], "A labelled sample journey. Guests can upgrade.", 3, [{ src: "00-onboarding", from: 25.6 }]],
+  ["home", "HOME", ["Your calm", "hub"], "Streak, last seven days, one suggestion from Sol.", 4, [{ src: "02-home", from: 8.8 }]],
+  ["checkin", "CHECK-IN", ["How are you", "feeling?"], "Pick a face, name the feelings, add a note.", 3, [{ src: "03-checkin", from: 3.6 }]],
+  ["orb", "THE ORB", ["Sol feels", "with you"], "Colour, face and message follow your mood.", 2, [{ src: "03-checkin", from: 14.2 }]],
+  ["chat", "TALK TO SOL", ["An AI companion,", "clearly labelled"], "Replies from Google Gemini, streamed word by word.", 3, [{ src: "05-chat", from: 14.8 }]],
+  ["memory", "MEMORY", ["Remembers only", "if you allow it"], "One switch, one clear button, gentle or direct tone.", 3, [{ src: "08-me", from: 6.8, share: 0.7, rate: 1.2 }, { src: "05-chat", from: 17.8, share: 0.3 }]],
+  ["activities", "ACTIVITIES", ["Small things", "that help"], "A gentle plan, a tiny challenge, an affirmation, a prompt.", 4, [{ src: "13-activities", from: 15.5, share: 0.26 }, { src: "13-activities", from: 29.5, share: 0.26 }, { src: "13-activities", from: 41.5, share: 0.24 }, { src: "13-activities", from: 47.8, share: 0.24 }]],
+  ["wellbeing", "WELLBEING", ["A one-minute", "check"], "The WHO-5: five questions. Sol goes gently.", 4, [{ src: "14-wellbeing", from: 8.2, rate: 1.6 }]],
+  ["history", "CHAT HISTORY", ["Pick up where", "you left off"], "Continue, start new, or delete any conversation.", 3, [{ src: "12-history", from: 23.5, share: 0.4 }, { src: "12-history", from: 31, share: 0.6 }]],
+  ["safety", "SAFETY", ["Help comes", "first"], "Tele-MANAS 14416, free, 24/7. Checked before any AI call.", 2, [{ src: "06-safety", from: 4.6, share: 0.65 }, { src: "08-me", from: 18.4, share: 0.35 }]],
+  ["breathe", "BREATHE", ["Four slow", "cycles"], "A soft sound and a gentle haptic on your phone.", 4, [{ src: "04-breathe", from: 4.0 }]],
+  ["calm", "CALM", ["Sounds, timers,", "a little play"], "Nature sounds, sleep timer, meditation, stopwatch, memory pairs.", 2, [{ src: "07-calm", from: 5.0, share: 0.2 }, { src: "07-calm", from: 13.5, share: 0.2 }, { src: "07-calm", from: 32, share: 0.2 }, { src: "07-calm", from: 43, share: 0.2 }, { src: "07-calm", from: 56, share: 0.2 }]],
+  ["journey", "JOURNEY", ["Showing up,", "made visible"], "Week, streak, level, XP and badges.", 5, [{ src: "15-journey", from: 5.6 }]],
   ["private", "PRIVATE", ["Your answers stay", "on your phone"], "Encrypted on the device. Sharing is a separate, warned choice.", 4, [{ src: "09-friend", from: 11.0, rate: 1.1 }]],
-  ["reminders", "REMINDERS", ["Gentle nudges,", "your times"], "Check-in, affirmation, breathing, self-care, evening chat, your own.", 3, [{ src: "10-reminders", from: 14.0, share: 0.6 }, { src: "08-me", from: 12.5, share: 0.4 }]],
+  ["reminders", "REMINDERS", ["Gentle nudges,", "your times"], "Check-in, affirmation, breathing, self-care, evening, your own.", 3, [{ src: "10-reminders", from: 4.5 }]],
+  ["built", "UNDER THE HOOD", ["Under the", "hood"], "A Node API, Postgres with row level security, Gemini.", 4, { diagram: [["Expo + React Native", "the app on your phone"], ["Node + Express API", "checks your login"], ["Supabase Postgres", "row level security"], ["Gemini", "via the Vercel AI SDK"]] }],
+  ["design", "DESIGN", ["Calm by", "design"], "Soft palette, haptics, one action per screen.", 5, [{ src: "02-home", from: 9.0, share: 0.5 }, { src: "04-breathe", from: 6.0, share: 0.5 }]],
 ];
 const END = { id: "close", hold: 2.4 };
 const GAP = 0.7, LEAD = 0.25;
@@ -69,7 +73,8 @@ const warnings = [];
 
 SCENES.forEach(([id, label, title, support, mood, clips], k) => {
   const sc = T[k], sid = `s${String(k + 1).padStart(2, "0")}-${id}`;
-  const vids = clips.map((c, j) => {
+  const diag = Array.isArray(clips) ? null : clips.diagram; // a clip-less scene: nodes drawn inside the phone screen
+  const vids = (Array.isArray(clips) ? clips : []).map((c, j) => {
     const slot = c.share ? +(sc.dur * c.share).toFixed(2) : sc.dur;
     const at = j === 0 ? 0 : +(sc.dur * clips.slice(0, j).reduce((a, x) => a + (x.share ?? 1), 0)).toFixed(2);
     const rate = c.rate ?? 1;
@@ -87,12 +92,18 @@ SCENES.forEach(([id, label, title, support, mood, clips], k) => {
     .sup { position: absolute; left: 120px; top: 410px; width: 940px; font: 600 42px/56px Inter, sans-serif; color: #526059; }
     .orb { position: absolute; left: 96px; top: 560px; transform-origin: 50% 50%; }
     .scr { position: absolute; top: 80px; width: 425px; height: 920px; object-fit: cover; border-radius: 48px; background: #FBF7F2; }
+    .dg { position: absolute; left: 1227px; top: 80px; width: 425px; height: 920px; border-radius: 48px; background: #FBF7F2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+    .dn { width: 340px; padding: 22px 0 24px; border-radius: 28px; background: #fff; border: 3px solid #E2DCD3; text-align: center; }
+    .dn b { display: block; font: 800 34px/40px Inter, sans-serif; color: #1F2924; }
+    .dn i { display: block; font: 600 28px/36px Inter, sans-serif; color: #526059; font-style: normal; }
+    .da { font: 800 38px/38px Inter, sans-serif; color: #2F5641; }
   </style>
   <div id="root" data-composition-id="${sid}" data-width="${W}" data-height="${H}">
     <div class="lbl" id="${sid}-lbl">${label}</div>
     <div class="ttl" id="${sid}-ttl">${title.map((l) => `<span class="ln">${l}</span>`).join("")}</div>
     <div class="sup" id="${sid}-sup">${support}</div>
     ${orbSvg(sid, mood, 300)}
+${diag ? `    <div class="dg" id="${sid}-dg">${diag.map(([a, b], n) => `${n ? '<div class="da dgx">↓</div>' : ""}<div class="dn dgx"><b>${a}</b><i>${b}</i></div>`).join("")}</div>` : ""}
 ${vids.map((v) => `    <video id="${v.id}" class="clip scr" src="assets/clips/${v.src}.mp4" data-start="${v.at}" data-duration="${v.slot}" data-media-start="${v.from}"${v.rate !== 1 ? ` data-playback-rate="${v.rate}"` : ""} data-track-index="1" style="left: 1227px" muted playsinline></video>`).join("\n")}
   </div>
   <script>
@@ -102,6 +113,9 @@ ${HELPER}
     ft("#${sid}-sup", ${first ? '{ opacity: 1, y: 0 }' : '{ opacity: 0, y: 16 }'}, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.8);
     ft("#${sid}-orb", ${first ? '{ opacity: 1, scale: 1 }' : '{ opacity: 0, scale: 0.6 }'}, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 0.55);
 ${vids.map((v) => `    ft("#${v.id}", ${first ? '{ opacity: 1, scale: 1 }' : '{ opacity: 0, scale: 1.04 }'}, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, ${v.at});${k < SCENES.length - 1 || true ? `\n    ft("#${v.id}", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power1.in" }, ${(v.at + v.slot - 0.22).toFixed(2)});` : ""}`).join("\n")}
+${diag ? `    ft("#${sid}-dg", ${first ? '{ opacity: 1 }' : '{ opacity: 0 }'}, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.3);
+    ft("#${sid}-dg .dgx", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out", stagger: 1.0 }, 1.0);
+    ft("#${sid}-dg", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power1.in" }, ${(sc.dur - 0.24).toFixed(2)});` : ""}
     ft("#${sid}-lbl,#${sid}-ttl,#${sid}-sup,#${sid}-orb", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power1.in" }, ${(sc.dur - 0.24).toFixed(2)});
     window.__timelines["${sid}"] = tl;
   </script>
@@ -134,7 +148,7 @@ fs.writeFileSync(`compositions/${eid}.html`, `<template>
       <ellipse cx="36" cy="46" rx="4" ry="5.5" fill="#1F2924" /><ellipse cx="64" cy="46" rx="4" ry="5.5" fill="#1F2924" /><path d="M40 60 Q50 68 60 60" stroke="#1F2924" stroke-width="3" stroke-linecap="round" fill="none" /><ellipse cx="28" cy="58" rx="5" ry="3" fill="#E8A24A" opacity="0.5" /><ellipse cx="72" cy="58" rx="5" ry="3" fill="#E8A24A" opacity="0.5" /></g></svg>
     <div id="${eid}-mark"><span>S</span><span>o</span><span>l</span><span>a</span><span>c</span><span>e</span></div>
     <div id="${eid}-nxt">Next, on the roadmap:</div>
-    <div id="${eid}-lst"><span>Hindi</span><span>Mood insights</span><span>A lock for your private space</span><span>Wellness plans</span><span>Small daily challenges</span></div>
+    <div id="${eid}-lst"><span>Hindi</span><span>Mood insights</span><span>A lock for your private space</span><span>Sign in with Google</span></div>
     <div id="${eid}-note">A calm companion, not a substitute for professional care.</div>
   </div>
   <script>
@@ -188,7 +202,7 @@ fs.writeFileSync("compositions/captions.html", `<template>
     .pill { display: inline-block; max-width: 1000px; padding: 14px 28px 16px; border-radius: 22px; background: #ffffff; box-shadow: 0 10px 28px rgba(31, 41, 36, 0.14); font-family: Inter, sans-serif; font-weight: 800; font-size: 40px; line-height: 1.2; color: #1F2924; }
   </style>
   <div id="root" data-composition-id="captions" data-width="${W}" data-height="${H}">
-${caps.map((c, i) => `    <div class="cap" id="cap-${i}"><span class="pill">${c[0]}</span></div>`).join("\n")}
+${caps.map((c, i) => `    <div class="cap" id="cap-${i}"><span class="pill"${c[0].length > 125 ? ' style="font-size:34px"' : ""}>${c[0]}</span></div>`).join("\n")}
   </div>
   <script>
 ${HELPER}

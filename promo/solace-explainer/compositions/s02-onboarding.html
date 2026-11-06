@@ -8,6 +8,11 @@
     .sup { position: absolute; left: 120px; top: 410px; width: 940px; font: 600 42px/56px Inter, sans-serif; color: #526059; }
     .orb { position: absolute; left: 96px; top: 560px; transform-origin: 50% 50%; }
     .scr { position: absolute; top: 80px; width: 425px; height: 920px; object-fit: cover; border-radius: 48px; background: #FBF7F2; }
+    .dg { position: absolute; left: 1227px; top: 80px; width: 425px; height: 920px; border-radius: 48px; background: #FBF7F2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+    .dn { width: 340px; padding: 22px 0 24px; border-radius: 28px; background: #fff; border: 3px solid #E2DCD3; text-align: center; }
+    .dn b { display: block; font: 800 34px/40px Inter, sans-serif; color: #1F2924; }
+    .dn i { display: block; font: 600 28px/36px Inter, sans-serif; color: #526059; font-style: normal; }
+    .da { font: 800 38px/38px Inter, sans-serif; color: #2F5641; }
   </style>
   <div id="root" data-composition-id="s02-onboarding" data-width="1920" data-height="1080">
     <div class="lbl" id="s02-onboarding-lbl">ONBOARDING</div>
@@ -19,7 +24,8 @@
     <circle cx="50" cy="50" r="50" fill="url(#s02-onboarding-g)" /><g transform="translate(50 50) scale(0.64) translate(-50 -50)">
     <circle cx="50" cy="50" r="46" fill="url(#s02-onboarding-b)" /><ellipse cx="36" cy="46" rx="4" ry="5.5" fill="#1F2924" /><ellipse cx="64" cy="46" rx="4" ry="5.5" fill="#1F2924" />
     <path d="M42 62 Q50 65 58 62" stroke="#1F2924" stroke-width="3" stroke-linecap="round" fill="none" /><ellipse cx="28" cy="58" rx="5" ry="3" fill="#E58E78" opacity="0.5" /><ellipse cx="72" cy="58" rx="5" ry="3" fill="#E58E78" opacity="0.5" /></g></svg>
-    <video id="s02-onboarding-v0" class="clip scr" src="assets/clips/00-onboarding.mp4" data-start="0" data-duration="8.74" data-media-start="8.5" data-playback-rate="1.6" data-track-index="1" style="left: 1227px" muted playsinline></video>
+
+    <video id="s02-onboarding-v0" class="clip scr" src="assets/clips/00-onboarding.mp4" data-start="0" data-duration="8.82" data-media-start="10" data-playback-rate="1.8" data-track-index="1" style="left: 1227px" muted playsinline></video>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -31,8 +37,9 @@
     ft("#s02-onboarding-sup", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.8);
     ft("#s02-onboarding-orb", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 0.55);
     ft("#s02-onboarding-v0", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 0);
-    ft("#s02-onboarding-v0", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power1.in" }, 8.52);
-    ft("#s02-onboarding-lbl,#s02-onboarding-ttl,#s02-onboarding-sup,#s02-onboarding-orb", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power1.in" }, 8.50);
+    ft("#s02-onboarding-v0", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power1.in" }, 8.60);
+
+    ft("#s02-onboarding-lbl,#s02-onboarding-ttl,#s02-onboarding-sup,#s02-onboarding-orb", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power1.in" }, 8.58);
     window.__timelines["s02-onboarding"] = tl;
   </script>
 </template>

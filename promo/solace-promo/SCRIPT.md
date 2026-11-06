@@ -2,7 +2,7 @@
 
 **Voice:** Eshaan clone (Chatterbox, ref E:/freelancing/youtube/techlovev/_raw/voice-ref-eshaan.wav)
 
-Claims stay inside what the app does: the Private space and evening chat are encrypted on the phone and never uploaded; normal chat with Sol uses Google Gemini and is not part of that promise. Wellness plans and daily challenges are not built and are not mentioned.
+Claims stay inside what the app does: the Private space and evening chat are encrypted on the phone and never uploaded; normal chat with Sol uses Google Gemini and is not part of that promise. Plans and daily challenges are built (they appear inside the chat) and may be mentioned.
 
 ---
 
@@ -24,7 +24,7 @@ Claims stay inside what the app does: the Private space and evening chat are enc
 
 ## Line 5: suggestions
 
-    When it helps, Sol suggests a breath, a gentle prompt, or an affirmation.
+    When it helps, Sol suggests a breath, a tiny challenge, or a gentle plan.
 
 ## Line 6: history and reminders
 
