@@ -43,3 +43,9 @@ test("challenges are counted in total and for today (device-local date)", () => 
   assert.equal(s.challengesToday, 2);
   assert.equal(s.xp, 15 * 3 + 15);
 });
+
+test("badges are earned from the best streak, so they survive a broken streak", () => {
+  const s = computeStats(c("2026-10-01", "2026-10-02", "2026-10-03"), [{ type: "breathe", local_date: "2026-10-03" }], "2026-11-06");
+  assert.equal(s.streak, 0);
+  assert.deepEqual(s.badges, ["first_checkin", "streak_3", "first_breath"]);
+});

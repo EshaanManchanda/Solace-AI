@@ -8,10 +8,19 @@ import { Button, DemoPill, Skeleton, rise } from "@/components/ui";
 import { api } from "@/lib/api";
 import { localDate } from "@/lib/date";
 import { MOODS } from "@/lib/moods";
+import { Icon, type IconName } from "@/components/icons";
 import { colors } from "@/theme/tokens";
 
 type Checkin = { mood: number; emotions: string[]; note: string | null; local_date: string };
-type Stats = { xp: number; level: number; streak: number };
+type Stats = { xp: number; level: number; streak: number; badges?: string[] };
+const BADGES: { id: string; label: string; icon: IconName }[] = [
+  { id: "first_checkin", label: "First check-in", icon: "edit" },
+  { id: "streak_3", label: "3-day streak", icon: "flame" },
+  { id: "streak_7", label: "7-day streak", icon: "flame" },
+  { id: "first_breath", label: "First breath", icon: "wind" },
+  { id: "first_challenge", label: "Challenge done", icon: "sprout" },
+  { id: "level_5", label: "Level 5", icon: "star" },
+];
 
 const addDays = (ymd: string, n: number) => {
   const d = new Date(`${ymd}T12:00:00`);
@@ -90,6 +99,21 @@ export default function Journey() {
                   <Text className="font-body text-sm text-muted">{s.l}</Text>
                 </View>
               ))}
+            </Animated.View>
+
+            <Animated.View entering={rise(2)} className="mt-6">
+              <Text className="mb-2 font-heading text-xl text-ink">Badges</Text>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-3">
+                {BADGES.map((b) => {
+                  const got = stats?.badges?.includes(b.id) ?? false;
+                  return (
+                    <View key={b.id} accessible accessibilityLabel={`${b.label}, ${got ? "earned" : "not yet"}`} className={`w-24 items-center rounded-card p-3 ${got ? "bg-sage-soft" : "border border-dashed border-line"}`}>
+                      <Icon name={b.icon} size={28} color={got ? colors.sage : colors.muted} filled={got} />
+                      <Text className={`mt-2 text-center font-body text-xs ${got ? "text-ink" : "text-muted"}`}>{b.label}</Text>
+                    </View>
+                  );
+                })}
+              </ScrollView>
             </Animated.View>
 
             {(checkins?.length ?? 0) === 0 && !error && (

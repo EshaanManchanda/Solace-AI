@@ -17,7 +17,21 @@ export function computeStats(checkins, activities, today) {
     streak++;
     cursor--;
   }
+  const sorted = [...days].sort((a, b) => a - b);
+  let best = 0, run = 0;
+  sorted.forEach((d, i) => { run = d === sorted[i - 1] + 1 ? run + 1 : 1; best = Math.max(best, run); });
+  const did = (t) => activities.some((a) => a.type === t);
+  const level = Math.floor(xp / LEVEL_XP) + 1;
+  const badges = [
+    checkins.length >= 1 && "first_checkin",
+    best >= 3 && "streak_3",
+    best >= 7 && "streak_7",
+    did("breathe") && "first_breath",
+    did("challenge") && "first_challenge",
+    level >= 5 && "level_5",
+  ].filter(Boolean);
   return {
+    badges,
     xp,
     level: Math.floor(xp / LEVEL_XP) + 1,
     levelProgress: (xp % LEVEL_XP) / LEVEL_XP,
