@@ -73,3 +73,9 @@ Bucket A, before the freeze (Mon 9 Nov 2 PM):
 - [~] R5 Icons + splash multicolour DONE (scripts/gen-icons.mjs); H4 Me polish DONE. STILL YOURS: re-run supabase/schema.sql in the cloud SQL editor; fill the REPLACE-ME values in mobile/eas.json (API URL, Supabase URL, anon key); real-phone pass; APK build (you log in to EAS)
 Bucket B, after the hackathon:
 - [ ] R6 Hindi  - [ ] R7 On-device mood insights  - [ ] R8 Weekly opt-in AI reflection  - [ ] R9 App lock  - [ ] R10 Data export
+
+## AI experience gaps (done 2026-11-07)
+- [x] A1 Sol remembers earlier chats (consent-gated), wellbeing score + tone preference in prompt
+- [x] A2 Tools + cards: daily challenge (+15 XP), 3-step plan, wellbeing check invite
+- [x] A3 WHO-5 wellbeing screen (/wellbeing) + "How Sol talks" on Me
+- [ ] **Re-run supabase/schema.sql** (adds challenge type, profiles.style, profiles.wellbeing)

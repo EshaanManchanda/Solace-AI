@@ -1,4 +1,4 @@
-export const XP = { checkin: 10, breathe: 15, affirmation: 5, reflection: 10 };
+export const XP = { checkin: 10, breathe: 15, affirmation: 5, reflection: 10, challenge: 15 };
 export const LEVEL_XP = 100;
 
 const dayNum = (d) => Math.floor(Date.parse(`${d}T00:00:00Z`) / 86400000);

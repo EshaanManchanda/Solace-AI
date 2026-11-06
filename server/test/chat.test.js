@@ -140,3 +140,15 @@ test("rate limit: the 21st message in a minute is refused", async () => {
   assert.equal(tooMany("rl-user", t + 21), true);
   assert.equal(tooMany("rl-user", t + 61_000), false); // window slides
 });
+
+test("prompt uses earlier chats, wellbeing and style only with memory on", async () => {
+  const { pastFrom } = await import("../src/store.js");
+  const past = pastFrom([{ created_at: "2026-11-05T10:00:00Z", parts: [{ type: "text", text: "My exam is on Friday and I can't sleep" }] }, { created_at: "x", parts: [{ type: "text", text: "hi" }] }]);
+  assert.equal(past.length, 1);
+  const profile = { style: "direct", wellbeing: { score: 32, date: "2026-11-06" } };
+  const on = buildSystemPrompt({ profile, past });
+  assert.match(on, /exam is on Friday/);
+  assert.match(on, /WHO-5/);
+  assert.match(on, /concise and practical/);
+  assert.doesNotMatch(buildSystemPrompt({ profile, past, memory: false }), /exam is on Friday|WHO-5/);
+});

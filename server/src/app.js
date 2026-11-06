@@ -18,6 +18,8 @@ const schemas = {
     goals: z.array(z.string().max(40)).max(10).optional(),
     answers: z.record(z.any()).optional(),
     memory_consent: z.boolean().optional(),
+    style: z.enum(["gentle", "direct"]).optional(),
+    wellbeing: z.object({ score: z.number().int().min(0).max(100), date }).optional(),
   }),
   checkin: z.object({
     mood: z.number().int().min(1).max(5),
@@ -25,7 +27,7 @@ const schemas = {
     note: z.string().max(1000).optional(),
     local_date: date,
   }),
-  activity: z.object({ type: z.enum(["breathe", "affirmation", "reflection"]), local_date: date }),
+  activity: z.object({ type: z.enum(["breathe", "affirmation", "reflection", "challenge"]), local_date: date }),
 };
 
 const bad = (res, e) => res.status(400).json({ error: "invalid_request", details: e.issues?.map((i) => i.path.join(".")) });

@@ -8,6 +8,8 @@ create table if not exists public.profiles (
   answers jsonb not null default '{}',
   memory_consent boolean not null default true,
   memory_summary text,
+  style text check (style in ('gentle','direct')),
+  wellbeing jsonb,
   is_demo boolean not null default false,
   created_at timestamptz not null default now()
 );
@@ -26,7 +28,7 @@ create table if not exists public.mood_checkins (
 create table if not exists public.activities (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
-  type text not null check (type in ('breathe','affirmation','reflection')),
+  type text not null check (type in ('breathe','affirmation','reflection','challenge')),
   xp int not null default 0,
   local_date date not null,
   created_at timestamptz not null default now()
@@ -114,3 +116,9 @@ insert into public.cheer_messages (bucket, tags, body) values
   ('high', '{hopeful,calm}', 'Hold onto this feeling. It’s proof of what’s possible for you.'),
   ('high', '{grateful}', 'Beautiful. Maybe share the good mood with someone today.')
 on conflict do nothing;
+
+-- Upgrade for existing databases (idempotent): AI-experience additions.
+alter table public.profiles add column if not exists style text check (style in ('gentle','direct'));
+alter table public.profiles add column if not exists wellbeing jsonb;
+alter table public.activities drop constraint if exists activities_type_check;
+alter table public.activities add constraint activities_type_check check (type in ('breathe','affirmation','reflection','challenge'));

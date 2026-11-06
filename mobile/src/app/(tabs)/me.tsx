@@ -9,7 +9,7 @@ import { api } from "@/lib/api";
 import { K_ANSWERS, useSession } from "@/lib/session";
 import { getSoundOn, setSoundOn } from "@/lib/sound";
 import { supabase } from "@/lib/supabase";
-import { Toggle, tap } from "@/components/ui";
+import { Chip, Toggle, tap } from "@/components/ui";
 import { colors } from "@/theme/tokens";
 
 function Row({ glyph, title, sub, onPress }: { glyph: IconName; title: string; sub: string; onPress: () => void }) {
@@ -32,6 +32,7 @@ export default function Me() {
   const [memory, setMemory] = useState<boolean | null>(null); // null until the server answers, so the switch never shows a guess
   const [memoryFailed, setMemoryFailed] = useState(false);
   const [sound, setSound] = useState(true);
+  const [style, setStyle] = useState<"gentle" | "direct">("gentle");
 
   useEffect(() => {
     getSoundOn().then(setSound);
@@ -42,12 +43,18 @@ export default function Me() {
   const loadMemory = () => {
     setMemoryFailed(false);
     // memory_consent defaults to on for a profile that has never saved a choice
-    api<{ memory_consent?: boolean }>("/profile").then((p) => setMemory(p.memory_consent !== false)).catch(() => setMemoryFailed(true));
+    api<{ memory_consent?: boolean; style?: "gentle" | "direct" }>("/profile").then((p) => { setMemory(p.memory_consent !== false); if (p.style) setStyle(p.style); }).catch(() => setMemoryFailed(true));
   };
 
   const toggleSound = (v: boolean) => {
     setSound(v);
     setSoundOn(v);
+  };
+
+  const pickStyle = (v: "gentle" | "direct") => {
+    const prev = style;
+    setStyle(v);
+    api("/profile", { method: "PUT", body: { style: v } }).catch(() => { setStyle(prev); Alert.alert("Couldn’t save that", "Please try again."); });
   };
 
   const toggleMemory = (v: boolean) => {
@@ -73,20 +80,30 @@ export default function Me() {
         {session?.user.is_anonymous && <Row glyph="lock" title="Save your space" sub="Add an email so you never lose your check-ins" onPress={() => router.push("/sign-in?upgrade=1")} />}
         <Row glyph="bell" title="Reminders" sub="Check-ins, affirmations, breathing" onPress={() => router.push("/reminders")} />
         <Row glyph="book" title="Resources" sub="Helplines, calming tools, find a therapist" onPress={() => router.push("/resources")} />
+        <Row glyph="heart" title="Wellbeing check" sub="A 1-minute WHO-5 check Sol can learn from" onPress={() => router.push("/wellbeing")} />
         <Row glyph="lock" title="Private space" sub="Only on this phone. Encrypted." onPress={() => router.push("/private")} />
 
         <View className="min-h-[76px] flex-row items-center rounded-card border border-line bg-card px-4">
           <View className="flex-1 py-3 pr-3">
-            <Text className="font-medium text-base text-ink">Let Sol remember my check-ins</Text>
+            <Text className="font-medium text-base text-ink">Let Sol remember me</Text>
             {memoryFailed ? (
               <Pressable accessibilityRole="button" accessibilityLabel="Retry loading this setting" onPress={loadMemory} className="min-h-[44px] justify-center">
                 <Text className="font-body text-sm text-danger">Couldn’t load this setting. Tap to retry.</Text>
               </Pressable>
             ) : (
-              <Text className="font-body text-sm text-muted">{memory === null ? "Loading…" : "Sol uses your recent moods to reply more personally. You’re in control."}</Text>
+              <Text className="font-body text-sm text-muted">{memory === null ? "Loading…" : "Sol uses your recent moods, earlier chats and wellbeing check to reply more personally. You’re in control."}</Text>
             )}
           </View>
-          <Toggle label="Let Sol remember my check-ins" value={memory ?? false} onChange={toggleMemory} disabled={memory === null} />
+          <Toggle label="Let Sol remember me" value={memory ?? false} onChange={toggleMemory} disabled={memory === null} />
+        </View>
+
+        <View className="rounded-card border border-line bg-card p-4">
+          <Text className="font-medium text-base text-ink">How Sol talks</Text>
+          <Text className="mb-2 font-body text-sm text-muted">Pick the tone that suits you.</Text>
+          <View className="flex-row gap-3">
+            <Chip label="Gentle" selected={style === "gentle"} onPress={() => pickStyle("gentle")} />
+            <Chip label="Direct" selected={style === "direct"} onPress={() => pickStyle("direct")} />
+          </View>
         </View>
 
         <View className="min-h-[68px] flex-row items-center rounded-card border border-line bg-card px-4">

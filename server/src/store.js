@@ -1,14 +1,22 @@
 import { userClient } from "./supabase.js";
 
+/** Last few things the user said in OTHER conversations, trimmed. */
+export const pastFrom = (rows) =>
+  rows
+    .map((r) => ({ date: String(r.created_at).slice(0, 10), text: (r.parts ?? []).filter((x) => x.type === "text").map((x) => x.text).join(" ").trim().slice(0, 140) }))
+    .filter((r) => r.text.length > 8)
+    .slice(0, 4);
+
 /** Supabase-backed persistence for chat. All queries run as the user (RLS). */
 export const supabaseStore = {
-  async context(req, limit = 7) {
+  async context(req, conversationId, limit = 7) {
     const sb = userClient(req.token);
-    const [p, c] = await Promise.all([
-      sb.from("profiles").select("name,goals,memory_consent").eq("user_id", req.user.id).maybeSingle(),
+    const [p, c, m] = await Promise.all([
+      sb.from("profiles").select("name,goals,memory_consent,style,wellbeing").eq("user_id", req.user.id).maybeSingle(),
       sb.from("mood_checkins").select("mood,emotions,note,local_date").order("local_date", { ascending: false }).limit(limit),
+      sb.from("messages").select("parts,created_at").eq("role", "user").neq("conversation_id", conversationId).order("created_at", { ascending: false }).limit(6),
     ]);
-    return { profile: p.data ?? null, checkins: c.data ?? [] };
+    return { profile: p.data ?? null, checkins: c.data ?? [], past: pastFrom(m.data ?? []) };
   },
 
   /** Shared presets (user_id null) plus this user's own AI lines for one mood bucket; RLS does the filtering. */

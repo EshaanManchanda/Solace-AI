@@ -4,7 +4,9 @@ import { CRISIS_REPLY, isCrisis } from "./safety.js";
 
 const MOOD_WORD = { 1: "rough", 2: "low", 3: "okay", 4: "good", 5: "great" };
 
-export function buildSystemPrompt({ profile, checkins = [], memory = true } = {}) {
+const STYLE = { gentle: "Be especially soft and slow-paced.", direct: "Be warm but concise and practical; get to a useful suggestion sooner." };
+
+export function buildSystemPrompt({ profile, checkins = [], past = [], memory = true } = {}) {
   const name = profile?.name ? `The person's name is ${profile.name}.` : "";
   const goals = profile?.goals?.length ? `They came to Solace for: ${profile.goals.join(", ")}.` : "";
   const recent =
@@ -12,14 +14,22 @@ export function buildSystemPrompt({ profile, checkins = [], memory = true } = {}
       ? "Recent check-ins (newest first, use only if relevant, never recite them as a list):\n" +
         checkins.map((c) => `- ${c.local_date}: ${MOOD_WORD[c.mood]}${c.emotions?.length ? ` (${c.emotions.join(", ")})` : ""}${c.note ? `, "${c.note}"` : ""}`).join("\n")
       : "";
+  const earlier =
+    memory && past.length
+      ? "Things they said in earlier chats (newest first; mention one only if it truly connects, as a friend would, never list them):\n" + past.map((p) => `- ${p.date}: "${p.text}"`).join("\n")
+      : "";
+  const wb = memory && profile?.wellbeing?.score != null ? `Their latest wellbeing check (WHO-5, 0-100, under 50 suggests low wellbeing) on ${profile.wellbeing.date}: ${profile.wellbeing.score}. Never quote the number.` : "";
   return [
     "You are Sol, the gentle companion inside the Solace wellness app. You are warm, calm and curious.",
     "Style: 2-4 short sentences. Reflect what the person said in your own words, then ask at most one soft question. No lectures, no bullet lists, no generic motivational slogans, no emojis unless they use them.",
     "You are not a therapist and never diagnose. For nuanced distress or hopelessness, call showCrisisResources.",
-    "When it genuinely helps, offer one small activity with a tool: suggestBreathing (anxious, tense, overwhelmed), suggestAffirmation (low self-worth), suggestReflection (stuck or processing). Offer at most one per reply and still write a short caring message.",
+    "When it genuinely helps, offer one small activity with a tool: suggestBreathing (anxious, tense, overwhelmed), suggestAffirmation (low self-worth), suggestReflection (stuck or processing). suggestChallenge (a tiny doable action for today, when they feel stuck or flat), suggestPlan (a 3-step plan, only when they ask for structure or say they feel overwhelmed by many things), suggestWellbeingCheck (rarely, if they have no recent score and keep describing a long low stretch). Offer at most one per reply and still write a short caring message.",
     name,
     goals,
+    STYLE[profile?.style] ?? "",
     recent,
+    earlier,
+    wb,
   ]
     .filter(Boolean)
     .join("\n");
@@ -40,6 +50,21 @@ export const tools = {
     description: "Offer a gentle journaling/reflection prompt.",
     inputSchema: z.object({ prompt: z.string().max(160) }),
     execute: async ({ prompt }) => ({ prompt }),
+  }),
+  suggestChallenge: tool({
+    description: "Offer one tiny challenge for today that takes under 5 minutes and earns XP when done.",
+    inputSchema: z.object({ title: z.string().max(60), detail: z.string().max(140).describe("What exactly to do, concrete and small") }),
+    execute: async (c) => c,
+  }),
+  suggestPlan: tool({
+    description: "Offer a short gentle 3-step plan for the next day or two.",
+    inputSchema: z.object({ title: z.string().max(60), steps: z.array(z.string().max(100)).min(2).max(4) }),
+    execute: async (p) => p,
+  }),
+  suggestWellbeingCheck: tool({
+    description: "Invite the person to take the 1-minute WHO-5 wellbeing check.",
+    inputSchema: z.object({ reason: z.string().max(120) }),
+    execute: async ({ reason }) => ({ reason }),
   }),
   showCrisisResources: tool({
     description: "Show crisis support resources when the person may be at risk of harming themselves.",
@@ -94,7 +119,7 @@ export function chatHandler({ getModel, store }) {
     const model = getModel();
     if (!model) return res.status(503).json({ error: "not_configured" });
 
-    const ctx = await store.context(req).catch(() => ({}));
+    const ctx = await store.context(req, id).catch(() => ({}));
     const result = streamText({
       model,
       system: buildSystemPrompt({ ...ctx, memory: ctx.profile?.memory_consent !== false }),

@@ -4,7 +4,7 @@ import { fetch as expoFetch } from "expo/fetch";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { KeyboardAvoidingView, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { Sol } from "./sol";
-import { AffirmationCard, BreathingCard, CrisisCard, ReflectionCard } from "./tool-cards";
+import { AffirmationCard, BreathingCard, ChallengeCard, CrisisCard, PlanCard, ReflectionCard, WellbeingCard } from "./tool-cards";
 import { tap } from "./ui";
 import { API_URL, authHeaders } from "@/lib/api";
 import { colors } from "@/theme/tokens";
@@ -145,6 +145,17 @@ function Message({ message, live }: { message: UIMessage; live: boolean }) {
       }
       if (part.type === "tool-suggestReflection" && "output" in part && part.output) {
         return <ReflectionCard key={i} prompt={(part.output as { prompt: string }).prompt} />;
+      }
+      if (part.type === "tool-suggestChallenge" && "output" in part && part.output) {
+        const o = part.output as { title: string; detail: string };
+        return <ChallengeCard key={i} title={o.title} detail={o.detail} />;
+      }
+      if (part.type === "tool-suggestPlan" && "output" in part && part.output) {
+        const o = part.output as { title: string; steps: string[] };
+        return <PlanCard key={i} title={o.title} steps={o.steps} />;
+      }
+      if (part.type === "tool-suggestWellbeingCheck" && "output" in part && part.output) {
+        return <WellbeingCard key={i} reason={(part.output as { reason?: string }).reason} />;
       }
       if (part.type === "tool-showCrisisResources" && "output" in part && part.output) {
         return <CrisisCard key={i} />;
