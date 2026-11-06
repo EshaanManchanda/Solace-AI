@@ -1,10 +1,13 @@
 import cors from "cors";
 import express from "express";
 import { z } from "zod";
+import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { requireAuth } from "./auth.js";
-import { isGeminiConfigured, isSupabaseConfigured } from "./config.js";
+import { chatHandler } from "./chat.js";
+import { config, isGeminiConfigured, isSupabaseConfigured } from "./config.js";
 import { buildDemoSeed } from "./seed.js";
 import { computeStats, XP } from "./stats.js";
+import { supabaseStore } from "./store.js";
 import { userClient } from "./supabase.js";
 
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -27,7 +30,9 @@ const schemas = {
 const bad = (res, e) => res.status(400).json({ error: "invalid_request", details: e.issues?.map((i) => i.path.join(".")) });
 const fail = (res, error) => (error ? (console.error(error.message), res.status(500).json({ error: "server_error" })) : null);
 
-export function createApp({ verify } = {}) {
+const defaultModel = () => (isGeminiConfigured() ? createGoogleGenerativeAI({ apiKey: config().geminiKey })("gemini-2.5-flash") : null);
+
+export function createApp({ verify, getModel = defaultModel, store = supabaseStore } = {}) {
   const app = express();
   app.disable("x-powered-by");
   app.use(cors());
@@ -95,6 +100,32 @@ export function createApp({ verify } = {}) {
       db(req).from("activities").select("type,xp,local_date"),
     ]);
     fail(res, c.error || a.error) ?? res.json(computeStats(c.data, a.data, today.data));
+  });
+
+  app.post("/chat", auth, chatHandler({ getModel, store }));
+
+  app.post("/conversations", auth, async (req, res) => {
+    const { data, error } = await db(req).from("conversations").insert({ user_id: req.user.id }).select("id,title,updated_at").single();
+    fail(res, error) ?? res.json(data);
+  });
+
+  app.get("/conversations", auth, async (req, res) => {
+    const { data, error } = await db(req).from("conversations").select("id,title,updated_at").order("updated_at", { ascending: false }).limit(50);
+    fail(res, error) ?? res.json(data);
+  });
+
+  app.get("/conversations/:id/messages", auth, async (req, res) => {
+    const { data, error } = await db(req)
+      .from("messages")
+      .select("id,role,parts")
+      .eq("conversation_id", req.params.id)
+      .order("created_at", { ascending: true });
+    fail(res, error) ?? res.json(data);
+  });
+
+  app.delete("/conversations/:id", auth, async (req, res) => {
+    const { error } = await db(req).from("conversations").delete().eq("id", req.params.id);
+    fail(res, error) ?? res.json({ ok: true });
   });
 
   // Judge-friendly sandbox: only seeds a user that has no history yet.

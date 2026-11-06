@@ -12,9 +12,9 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@ai-sdk/google": "^4.0.112",
+    "@ai-sdk/google": "^3.0.141",
     "@supabase/supabase-js": "^2.119.0",
-    "ai": "^7.0.163",
+    "ai": "^6.0.323",
     "cors": "^2.8.6",
     "express": "^5.3.0",
     "jose": "^6.2.15",

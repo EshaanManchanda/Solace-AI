@@ -10,7 +10,7 @@ Deadline: Tue 10 Nov 11:59 AM. Feature freeze: Mon 2 PM.
 ## Phase 1: First run + AI core (Sat)
 - [x] T3 Splash (+/health warm-up) + onboarding
 - [x] T4 (code done; needs Supabase keys to test) Auth: email, Guest, Demo account + /seed-demo + profile
-- [ ] T8 Sol AI chat (streaming, 60-min timebox, persisted)
+- [x] T8 server (mobile chat UI next) Sol AI chat (streaming, 60-min timebox, persisted)
 - [ ] Checkpoint B
 
 ## Phase 2: Daily loop (Sat night - Sun)

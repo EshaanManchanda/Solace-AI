@@ -1,0 +1,37 @@
+import { userClient } from "./supabase.js";
+
+/** Supabase-backed persistence for chat. All queries run as the user (RLS). */
+export const supabaseStore = {
+  async context(req) {
+    const sb = userClient(req.token);
+    const [p, c] = await Promise.all([
+      sb.from("profiles").select("name,goals,memory_consent").eq("user_id", req.user.id).maybeSingle(),
+      sb.from("mood_checkins").select("mood,emotions,note,local_date").order("local_date", { ascending: false }).limit(7),
+    ]);
+    return { profile: p.data ?? null, checkins: c.data ?? [] };
+  },
+
+  /** Idempotent: replaces the conversation's messages with the full list the client holds. */
+  async save(req, conversationId, messages) {
+    const sb = userClient(req.token);
+    const first = messages.find((m) => m.role === "user");
+    const text = (first?.parts ?? []).filter((p) => p.type === "text").map((p) => p.text).join(" ").trim();
+    const conv = await sb.from("conversations").select("title").eq("id", conversationId).maybeSingle();
+    if (conv.error || !conv.data) throw new Error("conversation not found");
+    const patch = { updated_at: new Date().toISOString() };
+    if (conv.data.title === "New chat" && text) patch.title = text.length > 40 ? `${text.slice(0, 40)}…` : text;
+    await sb.from("conversations").update(patch).eq("id", conversationId);
+    await sb.from("messages").delete().eq("conversation_id", conversationId);
+    const base = Date.now();
+    const { error } = await sb.from("messages").insert(
+      messages.map((m, i) => ({
+        conversation_id: conversationId,
+        user_id: req.user.id,
+        role: m.role,
+        parts: m.parts,
+        created_at: new Date(base + i).toISOString(),
+      })),
+    );
+    if (error) throw new Error(error.message);
+  },
+};
