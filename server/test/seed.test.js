@@ -13,5 +13,12 @@ test("demo seed gives a 5-day streak that becomes 6 after today's check-in", () 
 
 test("demo seed dates cross month boundaries correctly", () => {
   const s = buildDemoSeed("u1", "2026-03-02");
-  assert.deepEqual(s.checkins.map((c) => c.local_date), ["2026-02-25", "2026-02-26", "2026-02-27", "2026-02-28", "2026-03-01"]);
+  assert.deepEqual(s.checkins.map((c) => c.local_date).slice(-5), ["2026-02-25", "2026-02-26", "2026-02-27", "2026-02-28", "2026-03-01"]);
+});
+
+test("demo seed has enough history (7 check-ins after today) for Sol's Gemini messages, without extending the streak", () => {
+  const today = "2026-11-06";
+  const s = buildDemoSeed("u1", today);
+  assert.ok(s.checkins.length + 1 >= 7);
+  assert.ok(!s.checkins.some((c) => c.local_date === "2026-10-31"), "a one-day gap keeps the streak at 5");
 });
