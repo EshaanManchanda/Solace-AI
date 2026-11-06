@@ -70,6 +70,7 @@ export default function Me() {
           <Text className="font-body text-sm text-muted">{session?.user.is_anonymous ? "Guest" : session?.user.email ?? ""}</Text>
         </View>
 
+        {session?.user.is_anonymous && <Row glyph="lock" title="Save your space" sub="Add an email so you never lose your check-ins" onPress={() => router.push("/sign-in?upgrade=1")} />}
         <Row glyph="bell" title="Reminders" sub="Check-ins, affirmations, breathing" onPress={() => router.push("/reminders")} />
         <Row glyph="book" title="Resources" sub="Helplines, calming tools, find a therapist" onPress={() => router.push("/resources")} />
         <Row glyph="lock" title="Private space" sub="Only on this phone. Encrypted." onPress={() => router.push("/private")} />

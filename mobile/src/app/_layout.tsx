@@ -25,6 +25,7 @@ function Routes() {
       <Stack.Screen name="intro" />
       <Stack.Screen name="questions" />
       <Stack.Screen name="sign-in" />
+      <Stack.Screen name="reset" />
       <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
       <Stack.Screen name="chat/[id]" options={{ animation: "slide_from_right" }} />
       <Stack.Screen name="reminders" options={{ animation: "slide_from_right" }} />
