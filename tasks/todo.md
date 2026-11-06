@@ -81,3 +81,6 @@ Bucket B, after the hackathon:
 - [ ] **Re-run supabase/schema.sql** (adds challenge type, profiles.style, profiles.wellbeing)
 - [x] A4 Sol remembers label, Gentle/Direct tones, persisted plan/challenge state, Home wellbeing prompt (14-day, snoozable), Clear what Sol remembers, challenge count on Home
 - [x] A5 Achievements: 6 badges (best-streak based) in /stats, horizontal row on Journey
+
+## Home declutter (tasks/plan-home.md, 2026-11-07)
+- [x] H-P1 Trim Home (XP/level/challenges removed, affirmation moved to Calm)

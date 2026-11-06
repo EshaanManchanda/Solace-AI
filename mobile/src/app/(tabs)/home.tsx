@@ -2,23 +2,22 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withSpring, withTiming } from "react-native-reanimated";
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withTiming } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Icon, type IconName } from "@/components/icons";
 import { Sol } from "@/components/sol";
 import { Button, Chip, DemoPill, PressScale, Skeleton, rise, tap } from "@/components/ui";
-import { another, forMood, ofDay } from "@/lib/affirmations";
 import { api } from "@/lib/api";
 import { startChat } from "@/lib/chat";
 import { type Cheer, isLow, loadCheers, pick } from "@/lib/cheers";
 import { localDate } from "@/lib/date";
 import { MOODS } from "@/lib/moods";
 import { K_ANSWERS } from "@/lib/session";
-import { vault, vaultSupported } from "@/lib/vault";
+import { vaultSupported } from "@/lib/vault";
 import { colors } from "@/theme/tokens";
 
 type Entry = { mood: number; emotions: string[]; note?: string | null; local_date: string };
-type Stats = { xp: number; level: number; levelProgress: number; streak: number; checkedInToday: boolean; challenges?: number; challengesToday?: number };
+type Stats = { xp: number; level: number; levelProgress: number; streak: number; checkedInToday: boolean };
 
 
 function greeting() {
@@ -30,21 +29,6 @@ function suggestion(h: number, checkedIn: boolean) {
   if (!checkedIn) return { text: "Start with a quick check-in. It takes under a minute.", cta: "Check in", to: "/checkin" as const };
   if (h >= 20) return { text: "Winding down? A few slow breaths can help you sleep.", cta: "Breathe", to: "/breathe" as const };
   return { text: "Want to talk through your day with Sol?", cta: "Talk to Sol", to: "chat" as const };
-}
-
-/** XP fill animated with transform only (scaleX from the left edge). */
-function XpBar({ progress, label }: { progress: number; label: string }) {
-  const [w, setW] = useState(0);
-  const p = useSharedValue(0);
-  useEffect(() => {
-    p.value = withSpring(Math.max(progress, 0.04), { stiffness: 200, damping: 24 });
-  }, [progress, p]);
-  const fill = useAnimatedStyle(() => ({ transform: [{ translateX: -w / 2 }, { scaleX: p.value }, { translateX: w / 2 }] }));
-  return (
-    <View onLayout={(e) => setW(e.nativeEvent.layout.width)} className="mt-2 h-2.5 overflow-hidden rounded-full bg-sage-soft" accessibilityLabel={label}>
-      <Animated.View style={fill} className="h-full w-full rounded-full bg-sage" />
-    </View>
-  );
 }
 
 /** Gentle flame flicker, infinite via withRepeat(withSequence) (no reverse). Static under reduced motion. */
@@ -128,14 +112,6 @@ export default function Home() {
     }, [load]),
   );
 
-  const [pickedAff, setPickedAff] = useState<string | null>(null);
-  const [kept, setKept] = useState<string | null>(null);
-  const affList = forMood(mood);
-  const aff = pickedAff ?? ofDay(affList, localDate());
-  const keepAff = () => {
-    vault.add(`Affirmation: ${aff}`).then(() => setKept(aff)).catch(() => {});
-  };
-
   const lastEntry = Object.values(week).sort((a, b) => b.local_date.localeCompare(a.local_date))[0];
   const felt = lastEntry?.emotions?.slice(0, 2).join(" and ");
   const ago = lastEntry ? daysBetween(lastEntry.local_date, localDate()) : 9;
@@ -145,7 +121,6 @@ export default function Home() {
       ? `${ago === 1 ? "Yesterday" : "A couple of days ago"} you felt ${felt}. How is today?`
       : "How is your heart today?";
   const streakN = useCountUp(stats?.streak ?? 0);
-  const xpN = useCountUp(stats?.xp ?? 0);
   const loading = !stats && !offline;
   const low = mood !== null && isLow(mood);
   const tip = low && stats?.checkedInToday ? { text: "Be gentle with yourself today. A few slow breaths can help.", cta: "Breathe together", to: "/breathe" as const } : suggestion(new Date().getHours(), !!stats?.checkedInToday);
@@ -187,13 +162,6 @@ export default function Home() {
                   {stats.streak === 0 ? "Start a streak today" : `${streakN}-day streak`}
                 </Text>
               </View>
-              <XpBar progress={stats.levelProgress} label={`${stats.xp} experience points`} />
-              <Text className="mt-2 font-body text-sm text-muted">Level {stats.level} · {xpN} XP</Text>
-              {!!stats.challenges && (
-                <Text accessibilityLabel={`${stats.challengesToday ?? 0} challenges done today, ${stats.challenges} in total`} className="mt-1 font-body text-sm text-sage-dark">
-                  ✓ {stats.challengesToday ? `${stats.challengesToday} challenge${stats.challengesToday > 1 ? "s" : ""} done today` : "No challenge yet today"} · {stats.challenges} total
-                </Text>
-              )}
             </View>
           </Animated.View>
         )}
@@ -235,15 +203,6 @@ export default function Home() {
           <Text accessibilityLiveRegion="polite" className="mt-2 font-body text-lg leading-7 text-ink">{cheer?.text ?? tip.text}</Text>
           {cheer?.source === "ai" && <Text className="mt-1 font-body text-xs text-muted">Written by Sol from your check-ins</Text>}
           <View className="mt-3 self-start"><Button label={tip.cta} onPress={() => (tip.to === "chat" ? startChat(router) : router.push(tip.to))} /></View>
-        </Animated.View>
-
-        <Animated.View entering={enter(2)} className="mt-5 rounded-sheet border border-line bg-card p-5">
-          <Text className="font-bold text-xs tracking-widest text-muted">TODAY’S AFFIRMATION</Text>
-          <Text accessibilityLiveRegion="polite" className="mt-2 font-heading text-2xl leading-8 text-ink">“{aff}”</Text>
-          <View className="mt-3 flex-row gap-2">
-            <Chip label="Another one" selected={false} onPress={() => { setPickedAff(another(affList, aff, Math.random)); }} />
-            {vaultSupported && <Chip label={kept === aff ? "Kept privately" : "Keep this"} selected={kept === aff} onPress={keepAff} />}
-          </View>
         </Animated.View>
 
         <Animated.View entering={enter(3)} className="mt-5 flex-row flex-wrap justify-between gap-y-3">

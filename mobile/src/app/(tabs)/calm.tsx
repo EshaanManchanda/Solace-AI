@@ -1,10 +1,14 @@
 import { useRouter } from "expo-router";
+import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import Animated from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Icon, type IconName } from "@/components/icons";
 import { Sol } from "@/components/sol";
-import { PressScale, rise, tap } from "@/components/ui";
+import { Chip, PressScale, rise, tap } from "@/components/ui";
+import { another, forMood, ofDay } from "@/lib/affirmations";
+import { localDate } from "@/lib/date";
+import { vault, vaultSupported } from "@/lib/vault";
 import { colors } from "@/theme/tokens";
 
 const ITEMS = [
@@ -17,6 +21,10 @@ const ITEMS = [
 
 export default function Calm() {
   const router = useRouter();
+  const list = forMood(null);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [kept, setKept] = useState<string | null>(null);
+  const aff = picked ?? ofDay(list, localDate());
   return (
     <SafeAreaView className="flex-1 bg-cream">
       <Text accessibilityRole="header" className="px-5 pt-3 font-heading text-3xl text-ink">Calm</Text>
@@ -24,6 +32,14 @@ export default function Calm() {
         <View className="items-center py-2">
           <Sol size={96} level={2} />
           <Text className="mt-2 font-body text-base text-muted">Pick something to settle into</Text>
+        </View>
+        <View className="rounded-sheet border border-line bg-card p-5">
+          <Text className="font-bold text-xs tracking-widest text-muted">TODAY’S AFFIRMATION</Text>
+          <Text accessibilityLiveRegion="polite" className="mt-2 font-heading text-2xl leading-8 text-ink">“{aff}”</Text>
+          <View className="mt-3 flex-row gap-2">
+            <Chip label="Another one" selected={false} onPress={() => setPicked(another(list, aff, Math.random))} />
+            {vaultSupported && <Chip label={kept === aff ? "Kept privately" : "Keep this"} selected={kept === aff} onPress={() => { vault.add(`Affirmation: ${aff}`).then(() => setKept(aff)).catch(() => {}); }} />}
+          </View>
         </View>
         {ITEMS.map((it, i) => (
           <Animated.View key={it.to} entering={rise(i)}>
