@@ -12,6 +12,7 @@ import { api } from "@/lib/api";
 import { startChat } from "@/lib/chat";
 import { type Cheer, isLow, loadCheers, pick } from "@/lib/cheers";
 import { localDate } from "@/lib/date";
+import { MOODS } from "@/lib/moods";
 import { K_ANSWERS } from "@/lib/session";
 import { vault, vaultSupported } from "@/lib/vault";
 import { colors } from "@/theme/tokens";
@@ -84,6 +85,7 @@ export default function Home() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [offline, setOffline] = useState(false);
   const [mood, setMood] = useState<number | null>(null);
+  const [week, setWeek] = useState<Record<string, number>>({});
   const [cheer, setCheer] = useState<Cheer | null>(null);
   const cheerMood = useRef<number | null>(null); // the mood the current line was picked for
 
@@ -98,8 +100,9 @@ export default function Home() {
     useCallback(() => {
       AsyncStorage.getItem(K_ANSWERS).then((r) => r && setName(JSON.parse(r).name ?? "")).catch(() => {});
       // Latest check-in (within 2 days) tints Sol and picks a matching line; presets, or Gemini lines once there is history.
-      api<{ mood: number; emotions: string[]; local_date: string }[]>("/checkins?days=1")
+      api<{ mood: number; emotions: string[]; local_date: string }[]>("/checkins?days=7")
         .then(async (rows) => {
+          setWeek(Object.fromEntries(rows.map((r) => [r.local_date, r.mood]).reverse()));
           const last = rows[0];
           const m = last && daysBetween(last.local_date, localDate()) <= 2 ? last.mood : null;
           setMood(m);
@@ -169,6 +172,24 @@ export default function Home() {
               <XpBar progress={stats.levelProgress} label={`${stats.xp} experience points`} />
               <Text className="mt-2 font-body text-sm text-muted">Level {stats.level} · {xpN} XP</Text>
             </View>
+          </Animated.View>
+        )}
+
+        {stats && !offline && (
+          <Animated.View entering={enter(0)} className="mt-3 flex-row justify-between rounded-card border border-line bg-card px-4 py-3" accessibilityLabel="Your last 7 days">
+            {Array.from({ length: 7 }, (_, i) => {
+              const d = new Date();
+              d.setDate(d.getDate() - (6 - i));
+              const m = MOODS.find((x) => x.value === week[localDate(d)]);
+              return (
+                <View key={i} accessible accessibilityLabel={`${d.toLocaleDateString(undefined, { weekday: "long" })}: ${m?.label ?? "no check-in"}`} className="items-center gap-1">
+                  <Text className="font-body text-xs text-muted">{d.toLocaleDateString(undefined, { weekday: "narrow" })}</Text>
+                  <View className={`h-9 w-9 items-center justify-center rounded-full ${m ? "bg-peach-soft" : "border border-dashed border-line"}`}>
+                    {m && <Text className="text-lg">{m.face}</Text>}
+                  </View>
+                </View>
+              );
+            })}
           </Animated.View>
         )}
 
