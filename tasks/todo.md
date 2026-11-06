@@ -51,3 +51,11 @@ Deadline: Tue 10 Nov 11:59 AM. Feature freeze: Mon 2 PM.
 - [ ] C4 Stopwatch
 - [ ] C5 Mini games (memory pairs, glow sequence)
 - [ ] C6 Verify
+
+## Private friend (details in tasks/plan-vault.md) - BUILD FIRST (user decision)
+- [x] V1 Crypto + vault core (tests first)
+- [ ] V2 Private space screen
+- [ ] V3 Daily "how was your day" friend chat (local)
+- [ ] V4 Opt-in "Ask Sol about this" (warned)
+- [ ] V5 Evening reminder
+- [ ] V6 Privacy verification (no network carries vault text)
