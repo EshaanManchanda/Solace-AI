@@ -25,7 +25,7 @@ const AFFIRMATIONS = [
   "I deserve the same kindness I give others.",
   "Showing up is enough for today.",
 ];
-const affirmationOfDay = () => AFFIRMATIONS[Math.floor(Date.now() / 86400000) % AFFIRMATIONS.length];
+const affirmationOfDay = () => AFFIRMATIONS[Math.floor(Date.parse(`${localDate()}T12:00:00Z`) / 86400000) % AFFIRMATIONS.length];
 
 function greeting() {
   const h = new Date().getHours();

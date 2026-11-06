@@ -65,6 +65,7 @@ export default function Me() {
 
         <Row glyph="bell" title="Reminders" sub="Check-ins, affirmations, breathing" onPress={() => router.push("/reminders")} />
         <Row glyph="book" title="Resources" sub="Helplines, calming tools, find a therapist" onPress={() => router.push("/resources")} />
+        <Row glyph="lock" title="Private space" sub="Only on this phone. Encrypted." onPress={() => router.push("/private")} />
 
         <View className="min-h-[76px] flex-row items-center rounded-card border border-line bg-card px-4">
           <View className="flex-1 py-3 pr-3">
