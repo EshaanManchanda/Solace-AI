@@ -30,7 +30,7 @@ export default function ChatScreen() {
         <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={() => router.back()} className="h-11 w-11 items-center justify-center">
           <Text className="text-2xl text-muted">←</Text>
         </Pressable>
-        <Text className="font-heading text-xl text-ink">Sol</Text>
+        <Text className="font-heading text-xl text-ink">Sol · AI companion</Text>
       </View>
       {failed ? (
         <View className="flex-1 items-center justify-center gap-4 px-8">

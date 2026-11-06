@@ -6,7 +6,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-na
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Icon, type IconName } from "@/components/icons";
 import { Sol } from "@/components/sol";
-import { Button, PressScale, rise, tap } from "@/components/ui";
+import { Button, DemoPill, PressScale, rise, tap } from "@/components/ui";
 import { api } from "@/lib/api";
 import { startChat } from "@/lib/chat";
 import { localDate } from "@/lib/date";
@@ -77,7 +77,7 @@ export default function Home() {
     { label: "Check in", glyph: "edit" as IconName, to: "/checkin" as const },
     { label: "Breathe", glyph: "wind" as IconName, to: "/breathe" as const },
     { label: "Talk to Sol", glyph: "chat" as IconName, to: "chat" as const },
-    { label: "Resources", glyph: "book" as IconName, to: "/(tabs)/me" as const },
+    { label: "Resources", glyph: "book" as IconName, to: "/resources" as const },
   ];
 
   return (
@@ -90,11 +90,12 @@ export default function Home() {
         <Text className="mt-1 font-body text-base text-muted">
           {s.checkedInToday ? "You’ve checked in today. Lovely." : "How is your heart today?"}
         </Text>
+        <DemoPill />
 
         <Animated.View entering={enter(0)} className={`mt-5 flex-row items-center gap-4 rounded-sheet bg-card p-5 ${loading ? "opacity-60" : ""}`}>
           <Sol size={104} level={s.level} />
           <View className="flex-1">
-            <Text className="font-bold text-sm text-sage-dark">SELF-LOVE LEVEL {s.level}</Text>
+            <Text className="font-bold text-sm text-sage-dark">LEVEL {s.level}</Text>
             <XpBar progress={s.levelProgress} label={`${s.xp} experience points`} />
             <Text className="mt-2 font-body text-sm text-muted">{s.xp} XP</Text>
             <View className="mt-1 flex-row items-center gap-1.5">

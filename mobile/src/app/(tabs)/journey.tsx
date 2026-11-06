@@ -5,7 +5,7 @@ import Animated from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Icon, type IconName } from "@/components/icons";
 import { Sol } from "@/components/sol";
-import { Button, Skeleton, rise } from "@/components/ui";
+import { Button, DemoPill, Skeleton, rise } from "@/components/ui";
 import { api } from "@/lib/api";
 import { localDate } from "@/lib/date";
 import { MOODS } from "@/lib/moods";
@@ -52,6 +52,7 @@ export default function Journey() {
       <ScrollView contentContainerClassName="px-5 pb-8 pt-4" showsVerticalScrollIndicator={false}>
         <Text className="font-heading text-3xl text-ink">Your journey</Text>
         <Text className="mt-1 font-body text-base text-muted">Small moments, noticed.</Text>
+        <DemoPill />
 
         {checkins === null ? (
           <View accessibilityLabel="Loading your journey" className="gap-4 pt-5">

@@ -118,9 +118,9 @@ export default function Reminders() {
         <Text className="font-body text-xs text-muted">New reminders start at 18:00 each day. Tap a time to change it.</Text>
 
         <View className="mt-4 rounded-sheet bg-peach-soft p-5">
-          <Text className="font-heading text-xl text-ink">Try it now</Text>
-          <Text className="mt-1 font-body text-sm text-ink">Sends a notification in 5 seconds. Close the app, then tap it to jump to your check-in.</Text>
-          <View className="mt-3"><Button label="Send test nudge (5 s)" onPress={nudge} /></View>
+          <Text className="font-heading text-xl text-ink">Preview notification delivery</Text>
+          <Text className="mt-1 font-body text-sm text-ink">Sends a sample reminder in 5 seconds. Close the app, then tap it to jump to your check-in.</Text>
+          <View className="mt-3"><Button label="Send 5-second preview notification" onPress={nudge} /></View>
         </View>
         {!!msg && <Text accessibilityLiveRegion="polite" className="text-center font-body text-sm text-muted">{msg}</Text>}
       </ScrollView>

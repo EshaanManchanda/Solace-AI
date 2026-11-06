@@ -1,8 +1,9 @@
 import * as Haptics from "expo-haptics";
-import { type ReactNode, useEffect } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import Animated, { FadeInDown, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSpring, withTiming } from "react-native-reanimated";
 import { colors } from "@/theme/tokens";
+import { api } from "@/lib/api";
 
 export const tap = () => Haptics.selectionAsync().catch(() => {});
 export const success = () => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
@@ -124,4 +125,18 @@ export function Skeleton({ className = "" }: { className?: string }) {
   }, [reduce, o]);
   const style = useAnimatedStyle(() => ({ opacity: o.value }));
   return <Animated.View style={style} className={`rounded-card bg-sage-soft ${className}`} />;
+}
+
+/** Shown only for the seeded demo account, so sample data is never mistaken for real history. */
+export function DemoPill() {
+  const [demo, setDemo] = useState(false);
+  useEffect(() => {
+    api<{ is_demo?: boolean }>("/profile").then((p) => setDemo(!!p.is_demo)).catch(() => {});
+  }, []);
+  if (!demo) return null;
+  return (
+    <View className="mt-3 self-start rounded-full bg-sage-soft px-3 py-1.5">
+      <Text className="font-body text-xs text-sage-dark">Sample journey · pre-filled demo data</Text>
+    </View>
+  );
 }
