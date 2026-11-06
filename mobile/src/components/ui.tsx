@@ -1,7 +1,7 @@
 import * as Haptics from "expo-haptics";
 import { type ReactNode, useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
-import Animated, { FadeInDown, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSpring, withTiming } from "react-native-reanimated";
+import Animated, { Easing, FadeInDown, Keyframe, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSpring, withTiming } from "react-native-reanimated";
 import { colors } from "@/theme/tokens";
 import { api } from "@/lib/api";
 import { playSound, type SoundName } from "@/lib/sound";
@@ -147,6 +147,32 @@ export function DemoPill() {
   return (
     <View className="mt-3 self-start rounded-full bg-sage-soft px-3 py-1.5">
       <Text className="font-body text-xs text-sage-dark">Sample journey · pre-filled demo data</Text>
+    </View>
+  );
+}
+
+// Light celebratory burst: 12 dots fly out from the centre and fade. Skipped under reduced motion.
+const BURST = Array.from({ length: 12 }, (_, i) => {
+  const a = (i / 12) * Math.PI * 2;
+  const r = 90 + (i % 3) * 22;
+  return { dx: Math.cos(a) * r, dy: Math.sin(a) * r - 20, color: ["bg-sage", "bg-peach", "bg-sage-dark"][i % 3] };
+});
+
+export function Confetti() {
+  const reduce = useReducedMotion();
+  if (reduce) return null;
+  return (
+    <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" className="absolute inset-0 items-center justify-center">
+      {BURST.map((b, i) => (
+        <Animated.View
+          key={i}
+          className={`absolute h-2.5 w-2.5 rounded-full ${b.color}`}
+          entering={new Keyframe({
+            0: { opacity: 1, transform: [{ translateX: 0 }, { translateY: 0 }, { scale: 0.4 }] },
+            100: { opacity: 0, transform: [{ translateX: b.dx }, { translateY: b.dy }, { scale: 1 }], easing: Easing.out(Easing.quad) },
+          }).duration(1000).delay(i * 25)}
+        />
+      ))}
     </View>
   );
 }

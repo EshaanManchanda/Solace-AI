@@ -4,7 +4,7 @@ import { Text, View } from "react-native";
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
-import { Button, success, tap } from "@/components/ui";
+import { Confetti, Button, success, tap } from "@/components/ui";
 import { api } from "@/lib/api";
 import { playSound } from "@/lib/sound";
 import { localDate } from "@/lib/date";
@@ -52,6 +52,7 @@ export default function Breathe() {
       <View className="flex-1 items-center justify-center px-8">
         {done ? (
           <>
+            <Confetti />
             <Sol size={160} level={4} celebrate />
             <Text className="mt-6 text-center font-heading text-3xl text-ink">Well done.</Text>
             <Text className="mt-2 text-center font-body text-lg text-muted">

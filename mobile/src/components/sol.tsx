@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useId } from "react";
 import Animated, {
   Easing,
   useAnimatedProps,
@@ -17,6 +17,10 @@ const AnimatedEllipse = Animated.createAnimatedComponent(Ellipse);
 
 /** Sol: the soft glowing orb companion. `level` raises glow; `celebrate` makes Sol hop once. */
 export function Sol({ size = 120, level = 1, celebrate = false }: { size?: number; level?: number; celebrate?: boolean }) {
+  // unique gradient ids: duplicate ids across mounted screens break url(#id) fills on web
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const gid = `g${uid}`;
+  const bid = `b${uid}`;
   const reduce = useReducedMotion();
   const t = useSharedValue(0);
   const blink = useSharedValue(1);
@@ -53,24 +57,24 @@ export function Sol({ size = 120, level = 1, celebrate = false }: { size?: numbe
       <Animated.View style={[{ position: "absolute", width: size, height: size }, glowStyle]}>
         <Svg width={size} height={size} viewBox="0 0 100 100">
           <Defs>
-            <RadialGradient id="g" cx="50%" cy="50%" r="50%">
+            <RadialGradient id={gid} cx="50%" cy="50%" r="50%">
               <Stop offset="0" stopColor="#F2B8A0" stopOpacity="0.9" />
               <Stop offset="1" stopColor="#F2B8A0" stopOpacity="0" />
             </RadialGradient>
           </Defs>
-          <Circle cx="50" cy="50" r="50" fill="url(#g)" />
+          <Circle cx="50" cy="50" r="50" fill={`url(#${gid})`} />
         </Svg>
       </Animated.View>
       <Animated.View style={body}>
         <Svg width={size * 0.64} height={size * 0.64} viewBox="0 0 100 100">
           <Defs>
-            <RadialGradient id="b" cx="40%" cy="35%" r="70%">
+            <RadialGradient id={bid} cx="40%" cy="35%" r="70%">
               <Stop offset="0" stopColor="#FBE6DC" />
               <Stop offset="0.6" stopColor="#F2B8A0" />
               <Stop offset="1" stopColor="#E9A58B" />
             </RadialGradient>
           </Defs>
-          <Circle cx="50" cy="50" r="46" fill="url(#b)" />
+          <Circle cx="50" cy="50" r="46" fill={`url(#${bid})`} />
           <AnimatedEllipse cx="36" cy="46" rx="4" ry="5.5" fill="#2E3A35" animatedProps={eyeL} />
           <AnimatedEllipse cx="64" cy="46" rx="4" ry="5.5" fill="#2E3A35" animatedProps={eyeL} />
           <Path d="M40 60 Q50 68 60 60" stroke="#2E3A35" strokeWidth="3" strokeLinecap="round" fill="none" />

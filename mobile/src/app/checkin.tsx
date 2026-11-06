@@ -5,7 +5,7 @@ import { KeyboardAvoidingView, Pressable, ScrollView, Text, TextInput, View } fr
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
 import Animated, { FadeInDown, ZoomIn } from "react-native-reanimated";
-import { Button, Chip, PressScale, success, tap } from "@/components/ui";
+import { Confetti, Button, Chip, PressScale, success, tap } from "@/components/ui";
 import { api } from "@/lib/api";
 import { startChat } from "@/lib/chat";
 import { localDate } from "@/lib/date";
@@ -39,6 +39,7 @@ export default function CheckIn() {
     return (
       <SafeAreaView className="flex-1 bg-cream">
         <View className="flex-1 items-center justify-center px-8">
+          <Confetti />
           <Sol size={160} level={4} celebrate />
           <Animated.Text entering={ZoomIn.springify().stiffness(200).damping(24)} className="mt-8 text-center font-heading text-3xl text-ink">You showed up today.</Animated.Text>
           <Text className="mt-2 text-center font-body text-lg text-muted">That matters. +10 XP</Text>

@@ -2,7 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
-import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withSpring, withTiming } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Icon, type IconName } from "@/components/icons";
 import { Sol } from "@/components/sol";
@@ -52,6 +52,35 @@ function XpBar({ progress, label }: { progress: number; label: string }) {
   );
 }
 
+/** Gentle flame flicker, infinite via withRepeat(withSequence) (no reverse). Static under reduced motion. */
+function Flame() {
+  const reduce = useReducedMotion();
+  const s = useSharedValue(1);
+  useEffect(() => {
+    if (reduce) return;
+    s.value = withRepeat(withSequence(withTiming(1.12, { duration: 650 }), withTiming(0.94, { duration: 500 }), withTiming(1, { duration: 400 })), -1);
+  }, [reduce, s]);
+  const style = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
+  return <Animated.View style={style}><Icon name="flame" color={colors.blush} size={22} filled /></Animated.View>;
+}
+
+/** Counts 0 -> target in 14 short steps; jumps straight to target under reduced motion. */
+function useCountUp(target: number) {
+  const reduce = useReducedMotion();
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    if (reduce || target === 0) { setV(target); return; }
+    let i = 0;
+    const id = setInterval(() => {
+      i += 1;
+      setV(Math.round(target * Math.min(1, i / 14)));
+      if (i >= 14) clearInterval(id);
+    }, 45);
+    return () => clearInterval(id);
+  }, [target, reduce]);
+  return v;
+}
+
 const enter = rise;
 
 export default function Home() {
@@ -74,6 +103,8 @@ export default function Home() {
     }, [load]),
   );
 
+  const streakN = useCountUp(stats?.streak ?? 0);
+  const xpN = useCountUp(stats?.xp ?? 0);
   const loading = !stats && !offline;
   const tip = suggestion(new Date().getHours(), !!stats?.checkedInToday);
   // The suggestion card is the one primary action; tiles cover everything else.
@@ -109,13 +140,13 @@ export default function Home() {
             <Sol size={104} level={stats.level} />
             <View className="flex-1">
               <View className="flex-row items-center gap-1.5">
-                <Icon name="flame" color={colors.blush} size={22} filled />
-                <Text className="font-heading text-2xl text-ink">
-                  {stats.streak === 0 ? "Start a streak today" : `${stats.streak}-day streak`}
+                <Flame />
+                <Text accessibilityLabel={stats.streak === 0 ? "Start a streak today" : `${stats.streak}-day streak`} className="font-heading text-2xl text-ink">
+                  {stats.streak === 0 ? "Start a streak today" : `${streakN}-day streak`}
                 </Text>
               </View>
               <XpBar progress={stats.levelProgress} label={`${stats.xp} experience points`} />
-              <Text className="mt-2 font-body text-sm text-muted">Level {stats.level} · {stats.xp} XP</Text>
+              <Text className="mt-2 font-body text-sm text-muted">Level {stats.level} · {xpN} XP</Text>
             </View>
           </Animated.View>
         )}
