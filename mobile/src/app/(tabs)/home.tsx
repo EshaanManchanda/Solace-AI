@@ -12,7 +12,7 @@ import { startChat } from "@/lib/chat";
 import { type Cheer, isLow, loadCheers, pick } from "@/lib/cheers";
 import { localDate } from "@/lib/date";
 import { MOODS } from "@/lib/moods";
-import { K_ANSWERS } from "@/lib/session";
+import { K_ANSWERS, K_MOOD } from "@/lib/session";
 import { vaultSupported } from "@/lib/vault";
 import { colors } from "@/theme/tokens";
 
@@ -95,6 +95,7 @@ export default function Home() {
           const last = rows[0];
           const m = last && daysBetween(last.local_date, localDate()) <= 2 ? last.mood : null;
           setMood(m);
+          (m ? AsyncStorage.setItem(K_MOOD, String(m)) : AsyncStorage.removeItem(K_MOOD)).catch(() => {});
           // a line picked for another mood must not sit next to the new orb while the new lines load
           if (cheerMood.current !== m) { setCheer(null); cheerMood.current = m; }
           if (!m) return;

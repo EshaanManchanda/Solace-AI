@@ -5,6 +5,7 @@ import { supabase } from "./supabase";
 
 const K_ONBOARDED = "solace.onboarded";
 export const K_ANSWERS = "solace.answers";
+export const K_MOOD = "solace.lastMood"; // latest mood within 2 days, written by Home, read by Calm
 
 type Ctx = {
   ready: boolean;

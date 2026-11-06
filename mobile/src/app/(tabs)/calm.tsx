@@ -1,5 +1,6 @@
-import { useRouter } from "expo-router";
-import { useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useFocusEffect, useRouter } from "expo-router";
+import { useCallback, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import Animated from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -8,6 +9,7 @@ import { Sol } from "@/components/sol";
 import { Chip, PressScale, rise, tap } from "@/components/ui";
 import { another, forMood, ofDay } from "@/lib/affirmations";
 import { localDate } from "@/lib/date";
+import { K_MOOD } from "@/lib/session";
 import { vault, vaultSupported } from "@/lib/vault";
 import { colors } from "@/theme/tokens";
 
@@ -21,10 +23,12 @@ const ITEMS = [
 
 export default function Calm() {
   const router = useRouter();
-  const list = forMood(null);
+  const [mood, setMood] = useState<number | null>(null);
+  const list = forMood(mood);
   const [picked, setPicked] = useState<string | null>(null);
   const [kept, setKept] = useState<string | null>(null);
   const aff = picked ?? ofDay(list, localDate());
+  useFocusEffect(useCallback(() => { AsyncStorage.getItem(K_MOOD).then((v) => setMood(v ? Number(v) : null)).catch(() => {}); }, []));
   return (
     <SafeAreaView className="flex-1 bg-cream">
       <Text accessibilityRole="header" className="px-5 pt-3 font-heading text-3xl text-ink">Calm</Text>
