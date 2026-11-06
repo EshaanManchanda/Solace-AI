@@ -33,6 +33,9 @@ function Routes() {
       <Stack.Screen name="friend" options={{ animation: "slide_from_right" }} />
       <Stack.Screen name="calm" options={{ animation: "slide_from_right" }} />
       <Stack.Screen name="meditate" options={{ animation: "slide_from_right" }} />
+      <Stack.Screen name="sounds" options={{ animation: "slide_from_right" }} />
+      <Stack.Screen name="stopwatch" options={{ animation: "slide_from_right" }} />
+      <Stack.Screen name="memory" options={{ animation: "slide_from_right" }} />
       <Stack.Screen name="resources" options={{ animation: "slide_from_right" }} />
       <Stack.Screen name="checkin" options={{ presentation: "modal", animation: "slide_from_bottom" }} />
       <Stack.Screen name="breathe" options={{ presentation: "modal", animation: "slide_from_bottom" }} />

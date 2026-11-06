@@ -45,11 +45,11 @@ Deadline: Tue 10 Nov 11:59 AM. Feature freeze: Mon 2 PM.
 - [ ] Device check: orb colours/faces on a phone; splash colour cycle
 
 ## Calm toolkit (details in tasks/plan-calm.md) - after step 4 polish, before the freeze if time allows
-- [ ] C1 Calm hub + Home tile
-- [ ] C2 Nature sounds (6 synthesized loops, picker, volume, sleep timer)
-- [ ] C3 Meditation timer
-- [ ] C4 Stopwatch
-- [ ] C5 Mini games (memory pairs, glow sequence)
+- [x] C1 Calm hub (4 cards) + Home tile; sounds moved to /sounds
+- [x] C2 Nature sounds (built earlier)
+- [x] C3 Meditation timer (built earlier)
+- [x] C4 Stopwatch
+- [~] C5 Memory pairs done; glow sequence skipped
 - [ ] C6 Verify
 
 ## Private friend (details in tasks/plan-vault.md) - BUILD FIRST (user decision)
