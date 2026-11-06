@@ -220,7 +220,7 @@ export default function Home() {
           ))}
         </Animated.View>
 
-        {wbDue && !offline && stats && (
+        {wbDue && !offline && stats?.checkedInToday && (
           <Animated.View entering={enter(4)} className="mt-5 rounded-card border border-line bg-card p-4">
             <Text className="font-medium text-base text-ink">How have the last two weeks been?</Text>
             <Text className="mt-1 font-body text-sm text-muted">A 1-minute check helps Sol support you better.</Text>
