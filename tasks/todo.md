@@ -37,3 +37,9 @@ Deadline: Tue 10 Nov 11:59 AM. Feature freeze: Mon 2 PM.
 - [x] H3 Motion effects (flame, count-up, confetti, orb) gated by reduced motion
 - [ ] H4 Me states + switch thumb + reminders label
 - [ ] H5 Verify (tsc, tests, export, design-is rerun, device pass)
+
+## Mood orb + cheer messages (done 2026-11-06)
+- [x] Sol takes `mood` (colour + face) and `tint` (colour only); splash cycles colours; check-in success uses the chosen mood
+- [x] `cheer_messages` table (bucket + emotion tags + RLS) with 21 preset lines; GET /cheers?mood=&emotions= ranks by tag; Gemini writes tagged lines once a day after 7+ check-ins (consent + crisis gated)
+- [ ] **Before the cloud build: re-run supabase/schema.sql in the Supabase SQL editor** (adds cheer_messages and the preset rows; it is idempotent)
+- [ ] Device check: orb colours/faces on a phone; splash colour cycle

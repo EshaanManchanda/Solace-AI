@@ -9,6 +9,7 @@ import { Sol } from "@/components/sol";
 import { Button, DemoPill, PressScale, Skeleton, rise, tap } from "@/components/ui";
 import { api } from "@/lib/api";
 import { startChat } from "@/lib/chat";
+import { type Cheer, isLow, loadCheers, pick } from "@/lib/cheers";
 import { localDate } from "@/lib/date";
 import { K_ANSWERS } from "@/lib/session";
 import { colors } from "@/theme/tokens";
@@ -81,6 +82,8 @@ function useCountUp(target: number) {
   return v;
 }
 
+const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T12:00:00`) - Date.parse(`${a}T12:00:00`)) / 86400000);
+
 const enter = rise;
 
 export default function Home() {
@@ -88,6 +91,8 @@ export default function Home() {
   const [name, setName] = useState("");
   const [stats, setStats] = useState<Stats | null>(null);
   const [offline, setOffline] = useState(false);
+  const [mood, setMood] = useState<number | null>(null);
+  const [cheer, setCheer] = useState<Cheer | null>(null);
 
   const load = useCallback(() => {
     setOffline(false);
@@ -99,6 +104,17 @@ export default function Home() {
   useFocusEffect(
     useCallback(() => {
       AsyncStorage.getItem(K_ANSWERS).then((r) => r && setName(JSON.parse(r).name ?? "")).catch(() => {});
+      // Latest check-in (within 2 days) tints Sol and picks a matching line; presets, or Gemini lines once there is history.
+      api<{ mood: number; emotions: string[]; local_date: string }[]>("/checkins?days=1")
+        .then(async (rows) => {
+          const last = rows[0];
+          const m = last && daysBetween(last.local_date, localDate()) <= 2 ? last.mood : null;
+          setMood(m);
+          if (!m) return setCheer(null);
+          const lines = await loadCheers(m, last.emotions ?? []);
+          setCheer((prev) => pick(lines, prev?.text));
+        })
+        .catch(() => {});
       load();
     }, [load]),
   );
@@ -106,7 +122,8 @@ export default function Home() {
   const streakN = useCountUp(stats?.streak ?? 0);
   const xpN = useCountUp(stats?.xp ?? 0);
   const loading = !stats && !offline;
-  const tip = suggestion(new Date().getHours(), !!stats?.checkedInToday);
+  const low = mood !== null && isLow(mood);
+  const tip = low && stats?.checkedInToday ? { text: "", cta: "Breathe together", to: "/breathe" as const } : suggestion(new Date().getHours(), !!stats?.checkedInToday);
   // The suggestion card is the one primary action; tiles cover everything else.
   const actions = [
     { label: "Check in", glyph: "edit" as IconName, to: "/checkin" as const },
@@ -137,7 +154,7 @@ export default function Home() {
           </Animated.View>
         ) : (
           <Animated.View entering={enter(0)} className="mt-5 flex-row items-center gap-4 rounded-sheet bg-card p-5">
-            <Sol size={104} level={stats.level} />
+            <Sol size={104} level={stats.level} mood={mood} />
             <View className="flex-1">
               <View className="flex-row items-center gap-1.5">
                 <Flame />
@@ -152,8 +169,9 @@ export default function Home() {
         )}
 
         <Animated.View entering={enter(1)} className="mt-5 rounded-sheet bg-peach-soft p-5">
-          <Text className="font-bold text-xs tracking-widest text-muted">SOL SUGGESTS</Text>
-          <Text className="mt-2 font-body text-lg leading-7 text-ink">{tip.text}</Text>
+          <Text className="font-bold text-xs tracking-widest text-muted">{cheer ? "SOL SAYS" : "SOL SUGGESTS"}</Text>
+          <Text accessibilityLiveRegion="polite" className="mt-2 font-body text-lg leading-7 text-ink">{cheer?.text ?? tip.text}</Text>
+          {cheer?.source === "ai" && <Text className="mt-1 font-body text-xs text-muted">Written by Sol from your check-ins</Text>}
           <View className="mt-3 self-start"><Button label={tip.cta} onPress={() => (tip.to === "chat" ? startChat(router) : router.push(tip.to))} /></View>
         </Animated.View>
 

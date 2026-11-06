@@ -11,12 +11,25 @@ import Animated, {
   withSpring,
   withTiming,
 } from "react-native-reanimated";
+import { colors, orb } from "@/theme/tokens";
 import Svg, { Circle, Defs, Ellipse, Path, RadialGradient, Stop } from "react-native-svg";
 
 const AnimatedEllipse = Animated.createAnimatedComponent(Ellipse);
 
-/** Sol: the soft glowing orb companion. `level` raises glow; `celebrate` makes Sol hop once. */
-export function Sol({ size = 120, level = 1, celebrate = false }: { size?: number; level?: number; celebrate?: boolean }) {
+// Face per mood (0 = default smile): mouth curve, eye height, eye y.
+const FACE: Record<number, { mouth: string; ry: number; ey: number }> = {
+  0: { mouth: "M40 60 Q50 68 60 60", ry: 5.5, ey: 46 },
+  1: { mouth: "M40 66 Q50 57 60 66", ry: 3.8, ey: 49 },
+  2: { mouth: "M41 64 Q50 60 59 64", ry: 4.6, ey: 48 },
+  3: { mouth: "M42 62 Q50 65 58 62", ry: 5.5, ey: 46 },
+  4: { mouth: "M40 60 Q50 68 60 60", ry: 5.5, ey: 46 },
+  5: { mouth: "M37 57 Q50 75 63 57", ry: 6.5, ey: 45 },
+};
+
+/** Sol: the soft glowing orb companion. `mood` (1-5) sets colour AND face; `tint` sets colour only; `level` raises glow; `celebrate` hops once. */
+export function Sol({ size = 120, level = 1, celebrate = false, mood = null, tint = null }: { size?: number; level?: number; celebrate?: boolean; mood?: number | null; tint?: number | null }) {
+  const pal = orb[(tint ?? mood ?? 3) as 1 | 2 | 3 | 4 | 5] ?? orb[3];
+  const face = FACE[mood ?? 0] ?? FACE[0];
   // unique gradient ids: duplicate ids across mounted screens break url(#id) fills on web
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const gid = `g${uid}`;
@@ -46,7 +59,7 @@ export function Sol({ size = 120, level = 1, celebrate = false }: { size?: numbe
   }));
   const glow = 0.25 + Math.min(level, 10) * 0.05;
   const glowStyle = useAnimatedStyle(() => ({ opacity: glow + t.value * 0.2 + hop.value * 0.2, transform: [{ scale: 1.1 + t.value * 0.15 }] }));
-  const eyeL = useAnimatedProps(() => ({ ry: 5.5 * blink.value }));
+  const eyeL = useAnimatedProps(() => ({ ry: face.ry * blink.value }));
 
   return (
     <Animated.View
@@ -58,8 +71,8 @@ export function Sol({ size = 120, level = 1, celebrate = false }: { size?: numbe
         <Svg width={size} height={size} viewBox="0 0 100 100">
           <Defs>
             <RadialGradient id={gid} cx="50%" cy="50%" r="50%">
-              <Stop offset="0" stopColor="#F2B8A0" stopOpacity="0.9" />
-              <Stop offset="1" stopColor="#F2B8A0" stopOpacity="0" />
+              <Stop offset="0" stopColor={pal.mid} stopOpacity="0.9" />
+              <Stop offset="1" stopColor={pal.mid} stopOpacity="0" />
             </RadialGradient>
           </Defs>
           <Circle cx="50" cy="50" r="50" fill={`url(#${gid})`} />
@@ -69,17 +82,17 @@ export function Sol({ size = 120, level = 1, celebrate = false }: { size?: numbe
         <Svg width={size * 0.64} height={size * 0.64} viewBox="0 0 100 100">
           <Defs>
             <RadialGradient id={bid} cx="40%" cy="35%" r="70%">
-              <Stop offset="0" stopColor="#FBE6DC" />
-              <Stop offset="0.6" stopColor="#F2B8A0" />
-              <Stop offset="1" stopColor="#E9A58B" />
+              <Stop offset="0" stopColor={pal.light} />
+              <Stop offset="0.6" stopColor={pal.mid} />
+              <Stop offset="1" stopColor={pal.dark} />
             </RadialGradient>
           </Defs>
           <Circle cx="50" cy="50" r="46" fill={`url(#${bid})`} />
-          <AnimatedEllipse cx="36" cy="46" rx="4" ry="5.5" fill="#2E3A35" animatedProps={eyeL} />
-          <AnimatedEllipse cx="64" cy="46" rx="4" ry="5.5" fill="#2E3A35" animatedProps={eyeL} />
-          <Path d="M40 60 Q50 68 60 60" stroke="#2E3A35" strokeWidth="3" strokeLinecap="round" fill="none" />
-          <Ellipse cx="28" cy="58" rx="5" ry="3" fill="#E58E78" opacity="0.5" />
-          <Ellipse cx="72" cy="58" rx="5" ry="3" fill="#E58E78" opacity="0.5" />
+          <AnimatedEllipse cx="36" cy={face.ey} rx="4" ry={face.ry} fill={colors.ink} animatedProps={eyeL} />
+          <AnimatedEllipse cx="64" cy={face.ey} rx="4" ry={face.ry} fill={colors.ink} animatedProps={eyeL} />
+          <Path d={face.mouth} stroke={colors.ink} strokeWidth="3" strokeLinecap="round" fill="none" />
+          <Ellipse cx="28" cy="58" rx="5" ry="3" fill={pal.cheek} opacity="0.5" />
+          <Ellipse cx="72" cy="58" rx="5" ry="3" fill={pal.cheek} opacity="0.5" />
         </Svg>
       </Animated.View>
     </Animated.View>

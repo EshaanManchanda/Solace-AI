@@ -68,3 +68,49 @@ begin
     execute format('create policy "own rows" on public.%I for all using (user_id = auth.uid()) with check (user_id = auth.uid())', t);
   end loop;
 end $$;
+
+-- Encouragement lines Sol shows on Home. user_id null = shared preset; otherwise a Gemini-written line for that user only.
+-- bucket follows the check-in mood (low = 1-2, mid = 3, high = 4-5); tags are check-in emotions (empty = suits any feeling).
+create table if not exists public.cheer_messages (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references auth.users(id) on delete cascade,
+  bucket text not null check (bucket in ('low','mid','high')),
+  tags text[] not null default '{}',
+  body text not null check (char_length(body) between 1 and 160),
+  source text not null default 'preset' check (source in ('preset','ai')),
+  created_at timestamptz not null default now()
+);
+create index if not exists cheer_messages_lookup on public.cheer_messages (bucket, created_at desc);
+create unique index if not exists cheer_messages_unique on public.cheer_messages (coalesce(user_id, '00000000-0000-0000-0000-000000000000'::uuid), body);
+
+alter table public.cheer_messages enable row level security;
+drop policy if exists "read shared or own" on public.cheer_messages;
+drop policy if exists "insert own ai" on public.cheer_messages;
+drop policy if exists "delete own" on public.cheer_messages;
+create policy "read shared or own" on public.cheer_messages for select using (user_id is null or user_id = auth.uid());
+create policy "insert own ai" on public.cheer_messages for insert with check (user_id = auth.uid() and source = 'ai');
+create policy "delete own" on public.cheer_messages for delete using (user_id = auth.uid());
+
+insert into public.cheer_messages (bucket, tags, body) values
+  ('low', '{sad,lonely}', 'I’m here with you. Feeling low is okay, and it won’t last forever.'),
+  ('low', '{overwhelmed,anxious,stressed}', 'You don’t have to fix anything right now. One slow breath is enough.'),
+  ('low', '{}', 'Hard days count too. Thank you for showing up for yourself.'),
+  ('low', '{tired,irritable}', 'Be gentle with yourself today. You’re doing more than you think.'),
+  ('low', '{}', 'Whatever you’re feeling is allowed. Want to talk it through with me?'),
+  ('low', '{stressed,tired,anxious}', 'Tiny step: sip some water, drop your shoulders, breathe out slowly.'),
+  ('low', '{sad,lonely}', 'This feeling is a visitor, not a home. I’m staying right here.'),
+  ('low', '{overwhelmed,sad}', 'You’ve gotten through every hard day so far. That’s real strength.'),
+  ('low', '{lonely}', 'Feeling lonely doesn’t mean you’re alone. I’m here, and help is there whenever you want it.'),
+  ('mid', '{calm}', 'A steady day is a good day. Notice one small thing that feels okay.'),
+  ('mid', '{tired}', 'You’re doing fine. Keep going at your own pace.'),
+  ('mid', '{}', 'Little check-ins add up. Proud of you for showing up.'),
+  ('mid', '{stressed,anxious}', 'Take a breath and look around. What’s one thing you can enjoy?'),
+  ('mid', '{calm,tired}', 'Not every day needs to be big. Calm counts.'),
+  ('mid', '{}', 'You’re building a habit that looks after you. Keep it gentle.'),
+  ('high', '{grateful,hopeful}', 'Look at you glowing. Let this moment sink in.'),
+  ('high', '{}', 'Good days deserve to be noticed. What made today feel good?'),
+  ('high', '{grateful}', 'I love seeing you like this. Keep that spark close.'),
+  ('high', '{hopeful}', 'You’ve earned this lift. Enjoy it fully.'),
+  ('high', '{hopeful,calm}', 'Hold onto this feeling. It’s proof of what’s possible for you.'),
+  ('high', '{grateful}', 'Beautiful. Maybe share the good mood with someone today.')
+on conflict do nothing;

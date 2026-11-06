@@ -11,6 +11,23 @@ export const supabaseStore = {
     return { profile: p.data ?? null, checkins: c.data ?? [] };
   },
 
+  /** Shared presets (user_id null) plus this user's own AI lines for one mood bucket; RLS does the filtering. */
+  async cheers(req, bucket) {
+    const { data, error } = await userClient(req.token)
+      .from("cheer_messages")
+      .select("id,body,tags,source,created_at")
+      .eq("bucket", bucket)
+      .order("created_at", { ascending: false })
+      .limit(80);
+    if (error) throw new Error(error.message);
+    return data;
+  },
+
+  async addCheers(req, rows) {
+    const { error } = await userClient(req.token).from("cheer_messages").insert(rows.map((r) => ({ ...r, user_id: req.user.id })));
+    if (error) throw new Error(error.message);
+  },
+
   /** Idempotent: replaces the conversation's messages with the full list the client holds. */
   async save(req, conversationId, messages) {
     const sb = userClient(req.token);
