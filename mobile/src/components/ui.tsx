@@ -4,6 +4,11 @@ import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import Animated, { FadeInDown, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSpring, withTiming } from "react-native-reanimated";
 import { colors } from "@/theme/tokens";
 import { api } from "@/lib/api";
+import { cssInterop } from "nativewind";
+
+// NativeWind only styles registered components; Reanimated ones need this or className is dropped.
+cssInterop(Animated.View, { className: "style" });
+cssInterop(Animated.Text, { className: "style" });
 
 export const tap = () => Haptics.selectionAsync().catch(() => {});
 export const success = () => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
