@@ -25,6 +25,7 @@ Deadline: Tue 10 Nov 11:59 AM. Feature freeze: Mon 2 PM.
 - [x] T11 Reminders + "Send test nudge (5 s)"
 - [x] T12 Journey (7-day mood pills) + Resources
 - [~] T13 Polish pass (code-level done: tab icons, app icon+splash, 1-tap chat, Android keyboard, sign-up edge case; device pass pending)
+- [x] T13a Fix Reanimated className styling (Animated.View/Text registered with NativeWind in ui.tsx); web verified at 390 px on Home, Sign-in, Journey, Breathe, Check-in. Still to do: eyeball in Expo Go
 - [ ] T14 Final APK + cron ping
 - [ ] FREEZE Mon 2 PM
 - [ ] T15 Demo video (Mon 2-8 PM)

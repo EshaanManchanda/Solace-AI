@@ -245,3 +245,6 @@ Supabase (URL, anon key, service key; JWT secret if legacy), Google AI Studio ke
   4. Chat: Sol mentions the mood and offers a breathing card, then 4 cycles, then XP goes up.
   5. Reopen the chat from history, then delete one.
   6. Test nudge (5 s), background the app, then the tap lands on the check-in.
+
+## T13a: Reanimated `className` dropped (found 2026-11-06)
+Symptom: Home looked unstyled (no cards, invisible Check in button). Root cause: NativeWind v4 only styles registered components, and Reanimated's `Animated.View`/`Animated.Text` were not, so every `className` on them was silently dropped (PressScale, Button, Chip, Dot, Skeleton, Home/Journey cards, Breathe orb, splash title). Fix: `cssInterop(Animated.View|Text, { className: "style" })` once in `components/ui.tsx`. Verified by a 390x844 CDP screenshot (`scrollWidth == innerWidth`). Note: headless Chrome on Windows enforces a ~500 px minimum window, which fakes overflow; emulate device metrics instead.
