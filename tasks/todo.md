@@ -68,7 +68,7 @@ Deadline: Tue 10 Nov 11:59 AM. Feature freeze: Mon 2 PM.
 Bucket A, before the freeze (Mon 9 Nov 2 PM):
 - [x] R1 Private friend chat (= V3-V5 above)
 - [x] R2 Mood-matched affirmations ("Another one", "Keep this" into the vault)
-- [ ] R3 Calm hub + nature sounds (= C1-C2)
+- [x] R3 Calm hub + nature sounds (= C1-C2)
 - [ ] R4 Meditation timer (= C3; cut first)
 - [ ] R5 Native multicolour icon/splash, H4 polish, cloud schema re-run, real-phone pass, APK
 Bucket B, after the hackathon:

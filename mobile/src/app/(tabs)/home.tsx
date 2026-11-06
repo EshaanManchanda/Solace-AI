@@ -129,6 +129,7 @@ export default function Home() {
     { label: "Check in", glyph: "edit" as IconName, to: "/checkin" as const },
     { label: "Breathe", glyph: "wind" as IconName, to: "/breathe" as const },
     { label: "Talk to Sol", glyph: "chat" as IconName, to: "chat" as const },
+    { label: "Calm", glyph: "music" as IconName, to: "/calm" as const },
     { label: "Resources", glyph: "book" as IconName, to: "/resources" as const },
   ].filter((a) => a.to !== tip.to);
 
@@ -175,13 +176,13 @@ export default function Home() {
           <View className="mt-3 self-start"><Button label={tip.cta} onPress={() => (tip.to === "chat" ? startChat(router) : router.push(tip.to))} /></View>
         </Animated.View>
 
-        <Animated.View entering={enter(2)} className="mt-5 flex-row justify-between">
+        <Animated.View entering={enter(2)} className="mt-5 flex-row flex-wrap justify-between gap-y-3">
           {actions.map((a) => (
             <PressScale
               key={a.label}
               accessibilityLabel={a.label}
               onPress={() => { tap(); if (a.to === "chat") startChat(router); else router.push(a.to); }}
-              className="min-h-[88px] w-[31.5%] rounded-card border border-line bg-card"
+              className="min-h-[88px] w-[48.5%] rounded-card border border-line bg-card"
             >
               <Icon name={a.glyph} color={colors.sageDark} size={26} />
               <Text className="mt-1 text-center font-medium text-sm text-ink">{a.label}</Text>
