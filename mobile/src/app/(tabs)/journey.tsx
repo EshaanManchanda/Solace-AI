@@ -3,7 +3,6 @@ import { useCallback, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import Animated from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Icon, type IconName } from "@/components/icons";
 import { Sol } from "@/components/sol";
 import { Button, DemoPill, Skeleton, rise } from "@/components/ui";
 import { api } from "@/lib/api";
@@ -40,13 +39,6 @@ export default function Journey() {
   const byDate = new Map((checkins ?? []).map((c) => [c.local_date, c]));
   const noted = (checkins ?? []).filter((c) => c.note).slice(0, 3);
 
-  const badges = [
-    { title: "First check-in", got: (checkins?.length ?? 0) > 0, glyph: "sprout" as IconName },
-    { title: "3-day streak", got: (stats?.streak ?? 0) >= 3, glyph: "flame" as IconName },
-    { title: "7-day streak", got: (stats?.streak ?? 0) >= 7, glyph: "star" as IconName },
-    { title: "Level 2", got: (stats?.level ?? 1) >= 2, glyph: "heart" as IconName },
-  ];
-
   return (
     <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
       <ScrollView contentContainerClassName="px-5 pb-8 pt-4" showsVerticalScrollIndicator={false}>
@@ -80,7 +72,7 @@ export default function Journey() {
                         <Text className="text-xl">{m ? m.face : ""}</Text>
                       </View>
                       <Text className="mt-1 font-body text-xs text-muted">{dow(d)}</Text>
-                      <Text className="font-body text-[10px] text-muted">{m ? m.label : "·"}</Text>
+                      <Text className="font-body text-xs text-muted">{m ? m.label : "·"}</Text>
                     </View>
                   );
                 })}
@@ -107,16 +99,6 @@ export default function Journey() {
                 <View className="mt-4 self-stretch"><Button label="Check in now" onPress={() => router.push("/checkin")} /></View>
               </View>
             )}
-
-            <Text className="mb-2 mt-6 font-heading text-xl text-ink">Milestones</Text>
-            <Animated.View entering={rise(2)} className="flex-row flex-wrap justify-between gap-y-3">
-              {badges.map((b) => (
-                <View key={b.title} accessible accessibilityLabel={`${b.title}, ${b.got ? "earned" : "locked"}`} className={`w-[48.5%] flex-row items-center gap-3 rounded-card border p-3 ${b.got ? "border-sage/40 bg-sage-soft" : "border-line bg-card"}`}>
-                  <View className={b.got ? "" : "opacity-30"}><Icon name={b.glyph} color={b.got ? colors.sageDark : colors.muted} size={26} filled={b.got} /></View>
-                  <Text className={`flex-1 font-medium text-sm ${b.got ? "text-ink" : "text-muted"}`}>{b.title}</Text>
-                </View>
-              ))}
-            </Animated.View>
 
             {noted.length > 0 && (
               <>
