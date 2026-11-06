@@ -21,7 +21,7 @@ Capacity assumed from `CLAUDE.md`: feature freeze Mon 2 PM, Mon 2 to 8 PM is the
 
 ## Things to decide or fix before you post
 
-1. **Length.** `DEMO-VIDEO.md` set a 3:00 cap; the explainer is 3:16. `HACKATHON_SUMMARY.md` states no maximum. Trim to 3:00 if you want to keep your own cap (drop scene 19, "design", about 9 s, and shorten one more).
+1. **Length.** Decided: no trim. The explainer stays at 3:16 with all 20 scenes. `DEMO-VIDEO.md` had a 3:00 cap, but `HACKATHON_SUMMARY.md` states no maximum and asks for a walk through the whole prototype.
 2. **Reminders** are described as "each opens the right screen". It's how the app is built, but it is not verified on a device. Check it on the APK on Monday, or keep the wording.
 3. **Web-only gaps** the clips can't show: chat delete (`Alert.alert` does nothing on web) and reminder toggles (expo-notifications throws on web). Both work-in-principle on the phone; film them there.
 
