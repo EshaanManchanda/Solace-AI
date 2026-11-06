@@ -27,7 +27,7 @@ export default function CheckIn() {
     setError(false);
     try {
       await api("/checkins", { method: "POST", body: { mood, emotions, note: note.trim() || undefined, local_date: localDate() } });
-      success();
+      success("streak");
       setState("done");
     } catch {
       setError(true);

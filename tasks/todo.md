@@ -33,7 +33,7 @@ Deadline: Tue 10 Nov 11:59 AM. Feature freeze: Mon 2 PM.
 
 ## Home redesign + effects (details in tasks/plan-home.md)
 - [x] H1 Home structure + honest states (skeleton, retry, no fake zeros, streak first)
-- [ ] H2 Sound system (expo-audio, synthesized WAVs, Me mute switch)
+- [~] H2 Sound system (code done and bundles; needs a listen on a phone; web Switch thumb color is H4)
 - [ ] H3 Motion effects (flame, count-up, confetti, orb) gated by reduced motion
 - [ ] H4 Me states + switch thumb + reminders label
 - [ ] H5 Verify (tsc, tests, export, design-is rerun, device pass)

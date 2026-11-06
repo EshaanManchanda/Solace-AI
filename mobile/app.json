@@ -8,18 +8,41 @@
     "userInterfaceStyle": "light",
     "orientation": "portrait",
     "backgroundColor": "#FBF7F2",
-    "ios": { "bundleIdentifier": "ai.solace.app", "supportsTablet": false },
+    "ios": {
+      "bundleIdentifier": "ai.solace.app",
+      "supportsTablet": false
+    },
     "android": {
       "package": "ai.solace.app",
       "backgroundColor": "#FBF7F2",
-      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#FBF7F2" }
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FBF7F2"
+      }
     },
-    "web": { "output": "single", "favicon": "./assets/favicon.png" },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
     "plugins": [
       "expo-router",
-      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "backgroundColor": "#FBF7F2", "imageWidth": 220 }],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "backgroundColor": "#FBF7F2",
+          "imageWidth": 220
+        }
+      ],
       "expo-status-bar",
-      ["expo-notifications", { "icon": "./assets/adaptive-icon.png", "color": "#7FA38B" }]
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/adaptive-icon.png",
+          "color": "#7FA38B"
+        }
+      ],
+      "expo-audio"
     ]
   }
 }

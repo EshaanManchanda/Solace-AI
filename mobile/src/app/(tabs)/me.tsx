@@ -7,6 +7,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
 import { api } from "@/lib/api";
 import { K_ANSWERS, useSession } from "@/lib/session";
+import { getSoundOn, setSoundOn } from "@/lib/sound";
 import { supabase } from "@/lib/supabase";
 import { tap } from "@/components/ui";
 import { colors } from "@/theme/tokens";
@@ -29,11 +30,18 @@ export default function Me() {
   const { session } = useSession();
   const [name, setName] = useState("");
   const [memory, setMemory] = useState(true);
+  const [sound, setSound] = useState(true);
 
   useEffect(() => {
+    getSoundOn().then(setSound);
     AsyncStorage.getItem(K_ANSWERS).then((r) => r && setName(JSON.parse(r).name ?? "")).catch(() => {});
     api<{ memory_consent?: boolean }>("/profile").then((p) => typeof p.memory_consent === "boolean" && setMemory(p.memory_consent)).catch(() => {});
   }, []);
+
+  const toggleSound = (v: boolean) => {
+    setSound(v);
+    setSoundOn(v);
+  };
 
   const toggleMemory = (v: boolean) => {
     setMemory(v);
@@ -64,6 +72,14 @@ export default function Me() {
             <Text className="font-body text-sm text-muted">Sol uses your recent moods to reply more personally. You’re in control.</Text>
           </View>
           <Switch accessibilityLabel="Let Sol remember my check-ins" value={memory} onValueChange={toggleMemory} trackColor={{ true: colors.sage, false: colors.line }} />
+        </View>
+
+        <View className="min-h-[68px] flex-row items-center rounded-card border border-line bg-card px-4">
+          <View className="flex-1 py-3 pr-3">
+            <Text className="font-medium text-base text-ink">Sounds</Text>
+            <Text className="font-body text-sm text-muted">Soft chimes for check-ins and breathing. Silent when your phone is.</Text>
+          </View>
+          <Switch accessibilityLabel="Sounds" value={sound} onValueChange={toggleSound} trackColor={{ true: colors.sage, false: colors.line }} thumbColor={colors.card} />
         </View>
 
         {supabase && <Row glyph="logout" title="Sign out" sub="" onPress={signOut} />}

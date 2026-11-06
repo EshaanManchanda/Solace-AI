@@ -4,6 +4,7 @@ import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import Animated, { FadeInDown, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSpring, withTiming } from "react-native-reanimated";
 import { colors } from "@/theme/tokens";
 import { api } from "@/lib/api";
+import { playSound, type SoundName } from "@/lib/sound";
 import { cssInterop } from "nativewind";
 
 // NativeWind only styles registered components; Reanimated ones need this or className is dropped.
@@ -11,7 +12,10 @@ cssInterop(Animated.View, { className: "style" });
 cssInterop(Animated.Text, { className: "style" });
 
 export const tap = () => Haptics.selectionAsync().catch(() => {});
-export const success = () => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+export const success = (sound: SoundName = "chime") => {
+  Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+  playSound(sound);
+};
 
 const SNAPPY = { stiffness: 400, damping: 30 };
 
@@ -74,6 +78,7 @@ export function Button({ label, onPress, variant = "primary", loading, disabled 
       disabled={disabled || loading}
       onPress={() => {
         tap();
+        if (variant === "primary") playSound("tap");
         onPress();
       }}
       className={`min-h-[52px] rounded-full px-6 ${styles} ${disabled ? "opacity-50" : ""}`}

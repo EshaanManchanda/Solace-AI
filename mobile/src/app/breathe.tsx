@@ -6,6 +6,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
 import { Button, success, tap } from "@/components/ui";
 import { api } from "@/lib/api";
+import { playSound } from "@/lib/sound";
 import { localDate } from "@/lib/date";
 
 const CYCLES = 4;
@@ -36,6 +37,7 @@ export default function Breathe() {
     }
     const p = PHASES[step % PHASES.length];
     tap();
+    if (p.label !== "Hold") playSound("breathe");
     scale.value = reduce ? p.to : withTiming(p.to, { duration: p.ms, easing: Easing.inOut(Easing.sin) });
     const t = setTimeout(() => setStep((s) => s + 1), p.ms);
     return () => clearTimeout(t);
