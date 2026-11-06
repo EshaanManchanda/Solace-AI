@@ -9,6 +9,7 @@ test("flags explicit self-harm phrases", () => {
     "I want to die",
     "I'm going to end my life",
     "I don't want to live anymore",
+    "I don’t want to live anymore",
     "I have been cutting myself",
     "everyone would be better off without me",
   ])

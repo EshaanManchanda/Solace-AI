@@ -5,7 +5,7 @@ const PATTERNS = [
   /\b(want|going|plan(ning)?|wish)\s+to\s+(die|end\s+(my|it\s+all))\b/i,
   /\bend(ing)?\s+my\s+(own\s+)?life\b/i,
   /\btake\s+my\s+(own\s+)?life\b/i,
-  /\bdon'?t\s+want\s+to\s+(be\s+alive|live|exist)\b/i,
+  /\bdon['’]?t\s+want\s+to\s+(be\s+alive|live|exist)\b/i,
   /\bbetter\s+off\s+(dead|without\s+me)\b/i,
   /\bself[- ]?harm\b/i,
   /\bcut(ting)?\s+myself\b/i,
