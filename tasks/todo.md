@@ -84,3 +84,4 @@ Bucket B, after the hackathon:
 
 ## Home declutter (tasks/plan-home.md, 2026-11-07)
 - [x] H-P1 Trim Home (XP/level/challenges removed, affirmation moved to Calm)
+- [x] H-P2 Flame and count-up animate once

@@ -2,7 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withTiming } from "react-native-reanimated";
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Icon, type IconName } from "@/components/icons";
 import { Sol } from "@/components/sol";
@@ -31,29 +31,30 @@ function suggestion(h: number, checkedIn: boolean) {
   return { text: "Want to talk through your day with Sol?", cta: "Talk to Sol", to: "chat" as const };
 }
 
-/** Gentle flame flicker, infinite via withRepeat(withSequence) (no reverse). Static under reduced motion. */
+/** One gentle flame flicker on mount, then still. Static under reduced motion. */
 function Flame() {
   const reduce = useReducedMotion();
   const s = useSharedValue(1);
   useEffect(() => {
     if (reduce) return;
-    s.value = withRepeat(withSequence(withTiming(1.12, { duration: 650 }), withTiming(0.94, { duration: 500 }), withTiming(1, { duration: 400 })), -1);
+    s.value = withSequence(withTiming(1.12, { duration: 650 }), withTiming(0.94, { duration: 500 }), withTiming(1, { duration: 400 }));
   }, [reduce, s]);
   const style = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
   return <Animated.View style={style}><Icon name="flame" color={colors.blush} size={22} filled /></Animated.View>;
 }
 
-/** Counts 0 -> target in 14 short steps; jumps straight to target under reduced motion. */
+/** Counts 0 -> target in 14 short steps on the first Home view of a session; later views show the value. */
+let counted = false;
 function useCountUp(target: number) {
   const reduce = useReducedMotion();
   const [v, setV] = useState(0);
   useEffect(() => {
-    if (reduce || target === 0) { setV(target); return; }
+    if (reduce || target === 0 || counted) { setV(target); return; }
     let i = 0;
     const id = setInterval(() => {
       i += 1;
       setV(Math.round(target * Math.min(1, i / 14)));
-      if (i >= 14) clearInterval(id);
+      if (i >= 14) { clearInterval(id); counted = true; }
     }, 45);
     return () => clearInterval(id);
   }, [target, reduce]);
