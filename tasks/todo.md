@@ -1,0 +1,31 @@
+# Solace AI: task list (details in tasks/plan.md)
+Deadline: Tue 10 Nov 11:59 AM. Feature freeze: Mon 2 PM.
+
+## Phase 0: Foundation (Fri)
+- [x] T1 Scaffold Expo app (with-router-ai), tokens/fonts, 4-tab shell, Sol mascot
+- [ ] T2 Express server + Supabase schema (local_date), jose auth, /health, deploy to Render; disable Confirm Email, enable Anonymous sign-ins
+- [ ] T2.5 First EAS preview APK; verify solace:// deep link + 5 s test notification
+- [ ] Checkpoint A
+
+## Phase 1: First run + AI core (Sat)
+- [ ] T3 Splash (+/health warm-up) + onboarding
+- [ ] T4 Auth: email, Guest, Demo account + /seed-demo + profile
+- [ ] T8 Sol AI chat (streaming, 60-min timebox, persisted)
+- [ ] Checkpoint B
+
+## Phase 2: Daily loop (Sat night - Sun)
+- [ ] T5 Mood check-in (upsert on local_date)
+- [ ] T7 Breathe (4 cycles, haptics, XP)
+- [ ] T6 Home dashboard (/stats: level, XP, streak)
+- [ ] T9 Chat history (view/continue/new/delete)
+- [ ] T10 Tool cards + two-layer safety
+- [ ] Checkpoint C
+
+## Phase 3: Retention + ship (Mon)
+- [ ] T11 Reminders + "Send test nudge (5 s)"
+- [ ] T12 Journey (7-day mood pills) + Resources
+- [ ] T13 Polish pass (light only)
+- [ ] T14 Final APK + cron ping
+- [ ] FREEZE Mon 2 PM
+- [ ] T15 Demo video (Mon 2-8 PM)
+- [ ] Checkpoint D: post APK + video in Telegram Submission thread

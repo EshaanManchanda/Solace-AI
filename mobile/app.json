@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Solace",
+    "slug": "solace-ai",
+    "scheme": "solace",
+    "version": "1.0.0",
+    "userInterfaceStyle": "light",
+    "orientation": "portrait",
+    "backgroundColor": "#FBF7F2",
+    "ios": {
+      "bundleIdentifier": "ai.solace.app",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "ai.solace.app",
+      "backgroundColor": "#FBF7F2"
+    },
+    "web": {
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-splash-screen",
+      "expo-status-bar",
+      [
+        "expo-notifications",
+        {
+          "color": "#7FA38B"
+        }
+      ],
+      "expo-font",
+      "expo-localization"
+    ]
+  }
+}
