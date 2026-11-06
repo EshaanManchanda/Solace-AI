@@ -7,8 +7,8 @@ import { Button, Dots } from "@/components/ui";
 
 const SLIDES = [
   { title: "A calm place, just for you", body: "Solace helps you notice how you feel and look after yourself, a little each day.", level: 1 },
-  { title: "Meet Sol", body: "Your gentle AI companion. Sol listens, remembers how you’ve been, and suggests small things that actually help.", level: 3 },
-  { title: "Small steps, every day", body: "Mood check-ins, guided breathing and gentle reminders. Build a routine that feels kind.", level: 6 },
+  { title: "Meet Sol", body: "Your gentle AI companion. Sol listens, remembers how you’ve been, and suggests small things that actually help. Sol isn’t a therapist, and Tele-MANAS 14416 is always there if you need more.", level: 3 },
+  { title: "Feel calmer, one small step at a time", body: "Mood check-ins, guided breathing and gentle reminders help you sleep better, stress less and build a routine that feels kind. Private and judgment-free.", level: 6 },
 ];
 
 export default function Intro() {
