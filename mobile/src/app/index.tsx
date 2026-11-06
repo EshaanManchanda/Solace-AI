@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
 import Animated, {
   Easing,
   FadeIn,
@@ -37,6 +37,13 @@ export default function Splash() {
   useEffect(() => {
     if (!reduce) breath.value = withRepeat(withTiming(1, { duration: 2400, easing: Easing.inOut(Easing.sin) }), -1, true);
   }, [reduce, breath]);
+  // Footer cue flips with each half of the breath (in 2.4 s, out 2.4 s).
+  const [inhale, setInhale] = useState(true);
+  useEffect(() => {
+    if (reduce) return;
+    const id = setInterval(() => setInhale((v) => !v), 2400);
+    return () => clearInterval(id);
+  }, [reduce]);
   const pulse = useAnimatedStyle(() => ({ transform: [{ scale: 1 + 0.07 * breath.value }] }));
 
   useEffect(() => warmUp(), []);
@@ -87,7 +94,13 @@ export default function Splash() {
           Check in with your mood, breathe, and talk things through with Sol, at your own pace.
         </Animated.Text>
       </Pressable>
-      <Text className="pb-6 text-center font-body text-xs text-muted">Take a breath. You’re here.</Text>
+      <Animated.Text
+        key={inhale ? "in" : "out"}
+        entering={FadeIn.duration(500)}
+        className="pb-6 text-center font-body text-sm text-muted"
+      >
+        {reduce ? "Take a breath. You’re here." : inhale ? "Breathe in…" : "Breathe out…"}
+      </Animated.Text>
     </SafeAreaView>
   );
 }
