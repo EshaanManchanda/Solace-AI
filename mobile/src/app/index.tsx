@@ -1,11 +1,21 @@
 import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
-import Animated, { FadeIn, FadeInDown, useReducedMotion } from "react-native-reanimated";
+import { useCallback, useEffect, useState } from "react";
+import { Pressable, Text, View } from "react-native";
+import Animated, {
+  Easing,
+  FadeIn,
+  FadeInDown,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withRepeat,
+  withTiming,
+} from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
 import { warmUp } from "@/lib/api";
 import { useSession } from "@/lib/session";
+import { orb } from "@/theme/tokens";
 
 /** Splash: introduces Sol + the mission, wakes the server, then routes by state. */
 export default function Splash() {
@@ -22,23 +32,46 @@ export default function Splash() {
     return () => clearInterval(id);
   }, [reduce]);
 
+  // Slow breathing pulse (4.8 s in+out); static under reduced motion.
+  const breath = useSharedValue(0);
+  useEffect(() => {
+    if (!reduce) breath.value = withRepeat(withTiming(1, { duration: 2400, easing: Easing.inOut(Easing.sin) }), -1, true);
+  }, [reduce, breath]);
+  const pulse = useAnimatedStyle(() => ({ transform: [{ scale: 1 + 0.07 * breath.value }] }));
+
   useEffect(() => warmUp(), []);
 
+  const halo = useAnimatedStyle(() => ({
+    opacity: 0.35 + 0.45 * breath.value,
+    transform: [{ scale: 1 + 0.12 * breath.value }],
+  }));
+
+  const go = useCallback(() => {
+    router.replace(!onboarded ? "/intro" : session || preview ? "/(tabs)/home" : "/sign-in");
+  }, [onboarded, session, preview, router]);
   useEffect(() => {
     if (!ready) return;
-    const t = setTimeout(() => {
-      router.replace(!onboarded ? "/intro" : session || preview ? "/(tabs)/home" : "/sign-in");
-    }, 2200);
+    const t = setTimeout(go, 3000);
     return () => clearTimeout(t);
-  }, [ready, onboarded, session, preview, router]);
+  }, [ready, go]);
 
   return (
     <SafeAreaView className="flex-1 bg-cream">
-      <View className="flex-1 items-center justify-center px-8">
-        <Animated.View entering={FadeIn.duration(900)}>
-          <Sol size={180} level={2} tint={tint} />
+      <Pressable
+        onPress={ready ? go : undefined}
+        accessibilityRole="button"
+        accessibilityLabel="Solace, a gentle companion for your everyday wellbeing. Tap to continue."
+        className="flex-1 items-center justify-center px-8"
+      >
+        <Animated.View entering={FadeIn.duration(900)} className="items-center justify-center">
+          <Animated.View
+            style={[{ position: "absolute", width: 270, height: 270, borderRadius: 135, backgroundColor: orb[tint as 1 | 2 | 3 | 4 | 5].light }, halo]}
+          />
+          <Animated.View style={pulse}>
+            <Sol size={180} level={2} tint={tint} />
+          </Animated.View>
         </Animated.View>
-        <Animated.Text entering={FadeInDown.delay(500).duration(700)} className="mt-8 font-heading text-5xl text-ink">
+        <Animated.Text entering={FadeInDown.delay(500).duration(700)} className="mt-8 font-heading text-5xl text-ink" accessibilityRole="header">
           Solace
         </Animated.Text>
         <Animated.Text
@@ -47,7 +80,13 @@ export default function Splash() {
         >
           A gentle companion for your everyday wellbeing.
         </Animated.Text>
-      </View>
+        <Animated.Text
+          entering={FadeInDown.delay(1300).duration(700)}
+          className="mt-4 text-center font-body text-sm leading-6 text-muted"
+        >
+          Check in with your mood, breathe, and talk things through with Sol, at your own pace.
+        </Animated.Text>
+      </Pressable>
       <Text className="pb-6 text-center font-body text-xs text-muted">Take a breath. You’re here.</Text>
     </SafeAreaView>
   );
