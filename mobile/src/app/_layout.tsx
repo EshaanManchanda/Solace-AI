@@ -31,6 +31,9 @@ export default function Layout() {
           <Stack.Screen name="questions" />
           <Stack.Screen name="sign-in" />
           <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="chat/[id]" options={{ animation: "slide_from_right" }} />
+          <Stack.Screen name="checkin" options={{ presentation: "modal", animation: "slide_from_bottom" }} />
+          <Stack.Screen name="breathe" options={{ presentation: "modal", animation: "slide_from_bottom" }} />
         </Stack>
       </SessionProvider>
     </>

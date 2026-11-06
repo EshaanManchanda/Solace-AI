@@ -1,0 +1,106 @@
+import { useRouter } from "expo-router";
+import { useState } from "react";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Sol } from "@/components/sol";
+import { Button, Chip, success, tap } from "@/components/ui";
+import { api } from "@/lib/api";
+import { localDate } from "@/lib/date";
+import { MOODS } from "@/lib/moods";
+
+const EMOTIONS = ["calm", "grateful", "hopeful", "tired", "stressed", "anxious", "sad", "lonely", "irritable", "overwhelmed"];
+
+export default function CheckIn() {
+  const router = useRouter();
+  const [mood, setMood] = useState<number | null>(null);
+  const [emotions, setEmotions] = useState<string[]>([]);
+  const [note, setNote] = useState("");
+  const [state, setState] = useState<"form" | "saving" | "done">("form");
+  const [error, setError] = useState(false);
+
+  const save = async () => {
+    setState("saving");
+    setError(false);
+    try {
+      await api("/checkins", { method: "POST", body: { mood, emotions, note: note.trim() || undefined, local_date: localDate() } });
+      success();
+      setState("done");
+    } catch {
+      setError(true);
+      setState("form");
+    }
+  };
+
+  if (state === "done") {
+    return (
+      <SafeAreaView className="flex-1 bg-cream">
+        <View className="flex-1 items-center justify-center px-8">
+          <Sol size={160} level={4} />
+          <Text className="mt-8 text-center font-heading text-3xl text-ink">You showed up today.</Text>
+          <Text className="mt-2 text-center font-body text-lg text-muted">That matters. +10 XP</Text>
+        </View>
+        <View className="gap-2 px-6 pb-6">
+          <Button label="Talk to Sol about it" onPress={() => router.replace("/(tabs)/sol")} />
+          <Button variant="ghost" label="Done" onPress={() => router.back()} />
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  return (
+    <SafeAreaView className="flex-1 bg-cream">
+      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} className="flex-1">
+        <View className="flex-row justify-end px-4 pt-1">
+          <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={() => router.back()} className="h-11 w-11 items-center justify-center">
+            <Text className="text-2xl text-muted">✕</Text>
+          </Pressable>
+        </View>
+        <ScrollView contentContainerClassName="px-6 pb-4" keyboardShouldPersistTaps="handled">
+          <Text className="font-heading text-3xl leading-10 text-ink">How are you feeling right now?</Text>
+          <View className="mt-6 flex-row justify-between">
+            {MOODS.map((m) => (
+              <Pressable
+                key={m.value}
+                accessibilityRole="button"
+                accessibilityLabel={m.label}
+                accessibilityState={{ selected: mood === m.value }}
+                onPress={() => { tap(); setMood(m.value); }}
+                className={`h-[88px] w-[62px] items-center justify-center rounded-card border ${mood === m.value ? "border-sage-dark bg-sage-soft" : "border-line bg-card"}`}
+              >
+                <Text className="text-3xl">{m.face}</Text>
+                <Text className="mt-1 font-medium text-xs text-ink">{m.label}</Text>
+              </Pressable>
+            ))}
+          </View>
+
+          {mood !== null && (
+            <>
+              <Text className="mt-8 font-heading text-2xl text-ink">What’s behind it?</Text>
+              <Text className="mt-1 font-body text-sm text-muted">Pick any that fit.</Text>
+              <View className="mt-3 flex-row flex-wrap gap-2">
+                {EMOTIONS.map((e) => (
+                  <Chip key={e} label={e} selected={emotions.includes(e)} onPress={() => setEmotions((p) => (p.includes(e) ? p.filter((x) => x !== e) : [...p, e]))} />
+                ))}
+              </View>
+              <TextInput
+                accessibilityLabel="Optional note"
+                value={note}
+                onChangeText={setNote}
+                placeholder="Anything you want to remember? (optional)"
+                placeholderTextColor="#9AA5A0"
+                multiline
+                maxLength={500}
+                className="mt-6 min-h-[96px] rounded-card border border-line bg-card px-4 py-3 font-body text-base text-ink"
+                textAlignVertical="top"
+              />
+            </>
+          )}
+          {error && <Text accessibilityRole="alert" className="mt-3 font-body text-sm text-[#B4533A]">Couldn’t save. The server may be waking up, so please try again.</Text>}
+        </ScrollView>
+        <View className="px-6 pb-6">
+          <Button label="Save check-in" onPress={save} disabled={mood === null} loading={state === "saving"} />
+        </View>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}

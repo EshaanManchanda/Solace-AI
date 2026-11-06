@@ -1,15 +1,90 @@
-import { Text, View } from "react-native";
+import { useFocusEffect, useRouter } from "expo-router";
+import { useCallback, useState } from "react";
+import { ActivityIndicator, Alert, FlatList, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
+import { Button, tap } from "@/components/ui";
+import { api } from "@/lib/api";
+
+type Conv = { id: string; title: string; updated_at: string };
+
+const when = (iso: string) => {
+  const d = new Date(iso);
+  const days = Math.floor((Date.now() - d.getTime()) / 86400000);
+  return days <= 0 ? "Today" : days === 1 ? "Yesterday" : d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+};
 
 export default function SolTab() {
+  const router = useRouter();
+  const [convs, setConvs] = useState<Conv[] | null>(null);
+  const [error, setError] = useState(false);
+  const [creating, setCreating] = useState(false);
+
+  const load = useCallback(() => {
+    setError(false);
+    api<Conv[]>("/conversations").then(setConvs).catch(() => { setError(true); setConvs([]); });
+  }, []);
+  useFocusEffect(load);
+
+  const start = async () => {
+    setCreating(true);
+    try {
+      const c = await api<Conv>("/conversations", { method: "POST", body: {} });
+      router.push(`/chat/${c.id}`);
+    } catch {
+      setError(true);
+    } finally {
+      setCreating(false);
+    }
+  };
+
+  const remove = (c: Conv) =>
+    Alert.alert("Delete this chat?", "This can’t be undone.", [
+      { text: "Cancel", style: "cancel" },
+      { text: "Delete", style: "destructive", onPress: () => api(`/conversations/${c.id}`, { method: "DELETE" }).then(load).catch(() => setError(true)) },
+    ]);
+
   return (
-    <SafeAreaView className="flex-1 bg-cream">
-      <View className="flex-1 items-center justify-center px-6">
-        <Sol size={140} level={1} />
-        <Text className="mt-6 font-heading text-3xl text-ink">Talk to Sol</Text>
-        <Text className="mt-2 text-center font-body text-base text-muted">A gentle conversation, whenever you need it.</Text>
+    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+      <View className="items-center px-6 pb-4 pt-4">
+        <Sol size={96} level={3} />
+        <Text className="mt-3 font-heading text-3xl text-ink">Talk to Sol</Text>
+        <Text className="mt-1 text-center font-body text-base text-muted">A gentle space to say what’s on your mind.</Text>
+        <View className="mt-4 w-full"><Button label="New conversation" onPress={start} loading={creating} /></View>
       </View>
+
+      {error && (
+        <Text accessibilityRole="alert" className="px-6 pb-2 text-center font-body text-sm text-muted">
+          Can’t reach Sol right now. If the server is waking up, give it a few seconds.
+        </Text>
+      )}
+      {convs === null ? (
+        <View className="flex-1 items-center pt-8"><ActivityIndicator color="#5E8470" /></View>
+      ) : (
+        <FlatList
+          data={convs}
+          keyExtractor={(c) => c.id}
+          contentContainerClassName="gap-2 px-4 pb-6"
+          ListHeaderComponent={convs.length ? <Text className="px-2 pb-1 font-bold text-sm text-muted">RECENT</Text> : null}
+          ListEmptyComponent={!error ? <Text className="px-6 pt-6 text-center font-body text-base text-muted">No conversations yet. Say hello to Sol.</Text> : null}
+          renderItem={({ item }) => (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`${item.title}, ${when(item.updated_at)}`}
+              onPress={() => { tap(); router.push(`/chat/${item.id}`); }}
+              className="min-h-[64px] flex-row items-center rounded-card border border-line bg-card px-4 active:opacity-70"
+            >
+              <View className="flex-1 py-3">
+                <Text numberOfLines={1} className="font-medium text-base text-ink">{item.title}</Text>
+                <Text className="mt-0.5 font-body text-sm text-muted">{when(item.updated_at)}</Text>
+              </View>
+              <Pressable accessibilityRole="button" accessibilityLabel={`Delete ${item.title}`} onPress={() => remove(item)} className="h-11 w-11 items-center justify-center">
+                <Text className="text-lg text-muted">🗑</Text>
+              </Pressable>
+            </Pressable>
+          )}
+        />
+      )}
     </SafeAreaView>
   );
 }

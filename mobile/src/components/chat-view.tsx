@@ -1,0 +1,136 @@
+import { useChat } from "@ai-sdk/react";
+import { DefaultChatTransport, type UIMessage } from "ai";
+import { fetch as expoFetch } from "expo/fetch";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { Sol } from "./sol";
+import { AffirmationCard, BreathingCard, CrisisCard, ReflectionCard } from "./tool-cards";
+import { tap } from "./ui";
+import { API_URL, authHeaders } from "@/lib/api";
+
+const STARTERS = ["I’m feeling anxious", "I’m a bit low today", "I just want to talk", "Help me wind down"];
+
+export function ChatView({ id, initial }: { id: string; initial: UIMessage[] }) {
+  const [input, setInput] = useState("");
+  const scroller = useRef<ScrollView>(null);
+
+  const transport = useMemo(
+    () => new DefaultChatTransport({ api: `${API_URL}/chat`, fetch: expoFetch as unknown as typeof fetch, headers: authHeaders }),
+    [],
+  );
+  const { messages, sendMessage, status, error, clearError } = useChat({ id, messages: initial, transport });
+  const busy = status === "submitted" || status === "streaming";
+
+  useEffect(() => {
+    scroller.current?.scrollToEnd({ animated: true });
+  }, [messages, status]);
+
+  const send = (text: string) => {
+    const t = text.trim();
+    if (!t || busy) return;
+    clearError();
+    sendMessage({ text: t });
+    setInput("");
+  };
+
+  return (
+    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} keyboardVerticalOffset={Platform.OS === "ios" ? 8 : 0} className="flex-1">
+      <ScrollView ref={scroller} keyboardShouldPersistTaps="handled" contentContainerClassName="gap-4 px-4 pb-4 pt-2">
+        {messages.length === 0 && (
+          <View className="items-center pt-8">
+            <Sol size={120} level={3} />
+            <Text className="mt-4 text-center font-heading text-2xl text-ink">Hi, I’m Sol.</Text>
+            <Text className="mt-1 text-center font-body text-base text-muted">What’s on your mind today?</Text>
+            <View className="mt-6 w-full gap-2">
+              {STARTERS.map((s) => (
+                <Pressable key={s} accessibilityRole="button" onPress={() => { tap(); send(s); }} className="min-h-[48px] justify-center rounded-full border border-line bg-card px-5 active:opacity-70">
+                  <Text className="font-medium text-base text-ink">{s}</Text>
+                </Pressable>
+              ))}
+            </View>
+          </View>
+        )}
+        {messages.map((m) => (
+          <Message key={m.id} message={m} />
+        ))}
+        {status === "submitted" && <Typing />}
+        {error && (
+          <Text accessibilityRole="alert" className="text-center font-body text-sm text-[#B4533A]">
+            {error.message?.includes("not_configured") ? "Setup needed: add the server keys." : "Sol had trouble answering. Try again in a moment."}
+          </Text>
+        )}
+      </ScrollView>
+
+      <View className="flex-row items-end gap-2 border-t border-line bg-cream px-3 py-2">
+        <TextInput
+          accessibilityLabel="Message Sol"
+          value={input}
+          onChangeText={setInput}
+          placeholder="Tell Sol how you feel…"
+          placeholderTextColor="#9AA5A0"
+          multiline
+          className="max-h-32 min-h-[48px] flex-1 rounded-3xl border border-line bg-card px-4 py-3 font-body text-base text-ink"
+        />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Send message"
+          disabled={!input.trim() || busy}
+          onPress={() => send(input)}
+          className={`h-12 w-12 items-center justify-center rounded-full bg-sage-dark ${!input.trim() || busy ? "opacity-40" : ""}`}
+        >
+          <Text className="text-xl text-white">↑</Text>
+        </Pressable>
+      </View>
+    </KeyboardAvoidingView>
+  );
+}
+
+function Typing() {
+  return (
+    <View className="flex-row items-center gap-2 self-start">
+      <Sol size={32} level={1} />
+      <Text className="font-body text-sm text-muted">Sol is thinking…</Text>
+    </View>
+  );
+}
+
+function Message({ message }: { message: UIMessage }) {
+  const isUser = message.role === "user";
+  const parts = message.parts
+    .map((part, i) => {
+      if (part.type === "text") {
+        if (!part.text) return null;
+        return isUser ? (
+          <View key={i} className="max-w-[85%] self-end rounded-3xl rounded-br-md bg-sage-soft px-4 py-3">
+            <Text className="font-body text-base leading-6 text-ink">{part.text}</Text>
+          </View>
+        ) : (
+          <View key={i} className="max-w-[88%] self-start rounded-3xl rounded-bl-md border border-line bg-card px-4 py-3">
+            <Text className="font-body text-base leading-6 text-ink">{part.text}</Text>
+          </View>
+        );
+      }
+      if (part.type === "tool-suggestBreathing" && "output" in part && part.output) {
+        return <BreathingCard key={i} reason={(part.output as { reason?: string }).reason} />;
+      }
+      if (part.type === "tool-suggestAffirmation" && "output" in part && part.output) {
+        return <AffirmationCard key={i} affirmation={(part.output as { affirmation: string }).affirmation} />;
+      }
+      if (part.type === "tool-suggestReflection" && "output" in part && part.output) {
+        return <ReflectionCard key={i} prompt={(part.output as { prompt: string }).prompt} />;
+      }
+      if (part.type === "tool-showCrisisResources" && "output" in part && part.output) {
+        return <CrisisCard key={i} />;
+      }
+      return null;
+    })
+    .filter(Boolean);
+  if (!parts.length) return null;
+  return (
+    <View className="gap-2">
+      {parts.map((p, i) => (
+        <Fragment key={i}>{p}</Fragment>
+      ))}
+    </View>
+  );
+}

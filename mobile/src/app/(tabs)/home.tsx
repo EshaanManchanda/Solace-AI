@@ -1,15 +1,121 @@
-import { Text, View } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useFocusEffect, useRouter } from "expo-router";
+import { useCallback, useState } from "react";
+import { Pressable, ScrollView, Text, View } from "react-native";
+import Animated, { FadeInDown } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
+import { Button, tap } from "@/components/ui";
+import { api } from "@/lib/api";
+import { localDate } from "@/lib/date";
+import { K_ANSWERS } from "@/lib/session";
+
+type Stats = { xp: number; level: number; levelProgress: number; streak: number; checkedInToday: boolean };
+
+const AFFIRMATIONS = [
+  "I can take this one breath at a time.",
+  "My feelings are valid, and they will pass.",
+  "I am allowed to rest.",
+  "Small steps still move me forward.",
+  "I am doing the best I can today.",
+  "I deserve the same kindness I give others.",
+  "Showing up is enough for today.",
+];
+const affirmationOfDay = () => AFFIRMATIONS[Math.floor(Date.now() / 86400000) % AFFIRMATIONS.length];
+
+function greeting() {
+  const h = new Date().getHours();
+  return h < 5 ? "Still up" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+}
+
+function suggestion(h: number, checkedIn: boolean) {
+  if (!checkedIn) return { text: "Start with a quick check-in. It takes under a minute.", cta: "Check in", to: "/checkin" as const };
+  if (h >= 20) return { text: "Winding down? A few slow breaths can help you sleep.", cta: "Breathe", to: "/breathe" as const };
+  return { text: "Want to talk through your day with Sol?", cta: "Talk to Sol", to: "/(tabs)/sol" as const };
+}
 
 export default function Home() {
+  const router = useRouter();
+  const [name, setName] = useState("");
+  const [stats, setStats] = useState<Stats | null>(null);
+  const [offline, setOffline] = useState(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      AsyncStorage.getItem(K_ANSWERS).then((r) => r && setName(JSON.parse(r).name ?? "")).catch(() => {});
+      setOffline(false);
+      api<Stats>(`/stats?today=${localDate()}`)
+        .then(setStats)
+        .catch(() => setOffline(true));
+    }, []),
+  );
+
+  const s = stats ?? { xp: 0, level: 1, levelProgress: 0, streak: 0, checkedInToday: false };
+  const tip = suggestion(new Date().getHours(), s.checkedInToday);
+  const actions = [
+    { label: "Check in", glyph: "📝", to: "/checkin" as const },
+    { label: "Breathe", glyph: "🌬️", to: "/breathe" as const },
+    { label: "Talk to Sol", glyph: "💬", to: "/(tabs)/sol" as const },
+    { label: "Resources", glyph: "📚", to: "/(tabs)/me" as const },
+  ];
+
   return (
-    <SafeAreaView className="flex-1 bg-cream">
-      <View className="flex-1 items-center justify-center px-6">
-        <Sol size={140} level={1} />
-        <Text className="mt-6 font-heading text-3xl text-ink">Hello, friend</Text>
-        <Text className="mt-2 text-center font-body text-base text-muted">Your calm space starts here.</Text>
-      </View>
+    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+      <ScrollView contentContainerClassName="px-5 pb-8 pt-4" showsVerticalScrollIndicator={false}>
+        <Text className="font-heading text-3xl text-ink">
+          {greeting()}
+          {name ? `, ${name}` : ""}
+        </Text>
+        <Text className="mt-1 font-body text-base text-muted">
+          {s.checkedInToday ? "You’ve checked in today. Lovely." : "How is your heart today?"}
+        </Text>
+
+        <Animated.View entering={FadeInDown.duration(400)} className="mt-5 flex-row items-center gap-4 rounded-sheet bg-card p-5">
+          <Sol size={104} level={s.level} />
+          <View className="flex-1">
+            <Text className="font-bold text-sm text-sage-dark">SELF-LOVE LEVEL {s.level}</Text>
+            <View className="mt-2 h-2.5 overflow-hidden rounded-full bg-sage-soft" accessibilityLabel={`${s.xp} experience points`}>
+              <View style={{ width: `${Math.max(s.levelProgress, 0.04) * 100}%` }} className="h-full rounded-full bg-sage" />
+            </View>
+            <Text className="mt-2 font-body text-sm text-muted">{s.xp} XP</Text>
+            <Text className="mt-1 font-medium text-base text-ink">
+              🔥 {s.streak} day{s.streak === 1 ? "" : "s"} streak
+            </Text>
+          </View>
+        </Animated.View>
+
+        {offline && (
+          <Text accessibilityRole="alert" className="mt-3 text-center font-body text-sm text-muted">
+            Sol is waking up. Your progress will appear in a moment.
+          </Text>
+        )}
+
+        <View className="mt-5 rounded-sheet bg-peach-soft p-5">
+          <Text className="font-bold text-xs tracking-widest text-muted">SOL SUGGESTS</Text>
+          <Text className="mt-2 font-body text-lg leading-7 text-ink">{tip.text}</Text>
+          <View className="mt-3 self-start"><Button label={tip.cta} onPress={() => router.push(tip.to)} /></View>
+        </View>
+
+        <View className="mt-5 flex-row flex-wrap justify-between gap-y-3">
+          {actions.map((a) => (
+            <Pressable
+              key={a.label}
+              accessibilityRole="button"
+              accessibilityLabel={a.label}
+              onPress={() => { tap(); router.push(a.to); }}
+              className="min-h-[88px] w-[48.5%] items-center justify-center rounded-card border border-line bg-card active:opacity-70"
+            >
+              <Text className="text-2xl">{a.glyph}</Text>
+              <Text className="mt-1 font-medium text-base text-ink">{a.label}</Text>
+            </Pressable>
+          ))}
+        </View>
+
+        <View className="mt-5 rounded-sheet border border-line bg-card p-5">
+          <Text className="font-bold text-xs tracking-widest text-muted">TODAY’S AFFIRMATION</Text>
+          <Text className="mt-2 font-heading text-2xl leading-8 text-ink">“{affirmationOfDay()}”</Text>
+        </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
