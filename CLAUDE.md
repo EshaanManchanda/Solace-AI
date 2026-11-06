@@ -10,7 +10,8 @@ Hackathon entry (deadline **Tue 10 Nov 2026, 11:59 AM**): a calm AI wellness com
 
 ## Commands
 - Server tests: `cd server && node --test` (must stay green).
-- Server dev: `cd server && npm run dev` or `docker compose up` from the root.
+- Local backend: `node scripts/gen-keys.mjs` once, then `docker compose up -d --build` (project `solace`: db, auth, rest, gateway :8000, schema job, api :4000). Real Postgres + RLS, so use it to test API changes end to end. `docker compose down -v` resets data.
+- Server only (cloud Supabase): `cd server && npm run dev`.
 - Mobile: `cd mobile && npx expo start` (Expo Go on Android and iPhone).
 - Mobile checks: `npx tsc --noEmit`, and `CI=1 npx expo export -p android --output-dir $TEMP/x` to prove it bundles.
 - APK: `cd mobile && npx eas-cli build -p android --profile preview` (the user logs in to EAS themselves).

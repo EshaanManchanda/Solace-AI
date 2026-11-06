@@ -1,19 +1,118 @@
-# Local dev: API with hot reload. Talks to your cloud Supabase via server/.env.
-# Mobile app runs on the host: cd mobile && npx expo start
+# Solace: the whole backend in one Compose project ("solace").
+#   node scripts/gen-keys.mjs     # once: creates .env with secrets
+#   docker compose up -d --build  # db + auth + rest + gateway + schema + api
+# Local Supabase = Postgres (supabase/postgres) + GoTrue (auth) + PostgREST (REST) behind an nginx gateway on :8000.
+# The mobile app runs on the host: cd mobile && npx expo start
+name: solace
+
+x-pg: &pg postgres://postgres:${POSTGRES_PASSWORD}@db:5432/postgres
+
 services:
+  db:
+    image: supabase/postgres:15.8.1.060
+    container_name: solace-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run node scripts/gen-keys.mjs first}
+      POSTGRES_DB: postgres
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXP: "3600"
+    ports:
+      - "54322:5432" # psql access: postgres://postgres:<pw>@localhost:54322/postgres
+    volumes:
+      - solace_db:/var/lib/postgresql/data
+      - ./docker/roles.sql:/docker-entrypoint-initdb.d/init-scripts/99-roles.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -h localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  auth:
+    image: supabase/gotrue:v2.176.1
+    container_name: solace-auth
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: "9999"
+      API_EXTERNAL_URL: http://${LAN_IP:-localhost}:8000
+      GOTRUE_SITE_URL: solace://
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${POSTGRES_PASSWORD}@db:5432/postgres
+      GOTRUE_JWT_SECRET: ${JWT_SECRET}
+      GOTRUE_JWT_EXP: "3600"
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      GOTRUE_DISABLE_SIGNUP: "false"
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_MAILER_AUTOCONFIRM: "true" # no "Confirm email" step
+      GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED: "true" # guest + demo sign-in
+
+  rest:
+    image: postgrest/postgrest:v12.2.12
+    container_name: solace-rest
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${POSTGRES_PASSWORD}@db:5432/postgres
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${JWT_SECRET}
+      PGRST_DB_USE_LEGACY_GUCS: "false"
+
+  gateway:
+    image: nginx:1.27-alpine
+    container_name: solace-gateway
+    restart: unless-stopped
+    depends_on: [auth, rest]
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+  # One-shot: waits for GoTrue to create auth.users, applies supabase/schema.sql, reloads PostgREST's schema cache.
+  schema:
+    image: supabase/postgres:15.8.1.060
+    container_name: solace-schema
+    restart: "no"
+    depends_on:
+      db: { condition: service_healthy }
+      auth: { condition: service_started }
+    environment:
+      DB_URL: *pg
+    volumes:
+      - ./supabase/schema.sql:/schema.sql:ro
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        until psql "$$DB_URL" -tAc "select to_regclass('auth.users')" | grep -q users; do echo "waiting for auth schema..."; sleep 2; done
+        psql "$$DB_URL" -v ON_ERROR_STOP=1 -q -f /schema.sql
+        psql "$$DB_URL" -q -c "NOTIFY pgrst, 'reload schema'"
+        echo "solace schema ready"
+
   api:
-    image: node:24-alpine
-    working_dir: /app
-    command: sh -c "npm install --no-audit --no-fund && node --watch src/server.js"
-    env_file:
-      - path: server/.env
-        required: false
+    build: ./server
+    container_name: solace-api
+    restart: unless-stopped
+    depends_on:
+      gateway: { condition: service_started }
+      schema: { condition: service_completed_successfully }
     environment:
       PORT: "4000"
+      SUPABASE_URL: http://gateway:8000
+      SUPABASE_ANON_KEY: ${ANON_KEY}
+      SUPABASE_SERVICE_ROLE_KEY: ${SERVICE_ROLE_KEY}
+      SUPABASE_JWT_SECRET: ${JWT_SECRET}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     ports:
       - "4000:4000"
     volumes:
-      - ./server:/app
-      - api_node_modules:/app/node_modules
+      - ./server/src:/app/src # edit code, then: docker compose restart api
+    command: ["node", "--watch", "src/server.js"]
+
 volumes:
-  api_node_modules:
+  solace_db:

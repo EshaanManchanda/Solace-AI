@@ -25,9 +25,9 @@ Built for the Humanity Founders Solace AI hackathon. See `HACKATHON_SUMMARY.md` 
 ## Quick start
 See **SETUP.md** for accounts, keys and deploy. In short:
 ```bash
-cp server/.env.example server/.env     # fill in keys
+# local: no accounts needed. cloud: cp server/.env.example server/.env and fill in keys
 cp mobile/.env.example mobile/.env     # fill in keys
-docker compose up                      # API on :4000 (or: cd server && npm i && npm run dev)
+node scripts/gen-keys.mjs && docker compose up -d --build   # local Supabase + API, project "solace"
 cd mobile && npm install && npx expo start   # scan the QR with Expo Go
 ```
 Everything boots without keys. Screens show a "Setup needed" note until `.env` is filled in.

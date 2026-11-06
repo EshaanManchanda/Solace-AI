@@ -1,6 +1,31 @@
 # Setup
 
-Do these once. Never commit real keys: `.env` files are gitignored.
+Never commit real keys: `.env` files are gitignored.
+
+## Option A: everything local in Docker (fastest, no accounts)
+One Compose project named **solace** runs Supabase (Postgres + auth + REST behind a gateway) and the API:
+
+| Container | Role | Port |
+|---|---|---|
+| `solace-db` | Postgres (Supabase image) | 54322 |
+| `solace-auth` | GoTrue (email + anonymous sign-in, no email confirmation) | via gateway |
+| `solace-rest` | PostgREST | via gateway |
+| `solace-gateway` | nginx, the single "Supabase URL" | 8000 |
+| `solace-schema` | one-shot: applies `supabase/schema.sql` | n/a |
+| `solace-api` | our Express API (hot reload from `server/src`) | 4000 |
+
+```bash
+node scripts/gen-keys.mjs        # creates ./.env with generated secrets, prints the mobile/.env values
+# add GEMINI_API_KEY to ./.env
+docker compose up -d --build
+curl localhost:4000/health       # {"ok":true,"configured":{"supabase":true,...}}
+```
+Paste the printed `EXPO_PUBLIC_*` lines into `mobile/.env` (the phone must be on the same Wi-Fi; allow ports 4000 and 8000 in Windows Firewall).
+Reset everything: `docker compose down -v`. Data lives in the `solace_solace_db` volume. Inspect data with `psql postgres://postgres:<POSTGRES_PASSWORD>@localhost:54322/postgres`.
+
+Local Docker is for development. For the APK you submit, use Option B so judges' phones can reach it.
+
+## Option B: cloud (needed for the APK)
 
 ## 1. Supabase (database + auth)
 1. Create a project at supabase.com.
