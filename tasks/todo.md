@@ -35,7 +35,7 @@ Deadline: Tue 10 Nov 11:59 AM. Feature freeze: Mon 2 PM.
 - [x] H1 Home structure + honest states (skeleton, retry, no fake zeros, streak first)
 - [~] H2 Sound system (code done and bundles; needs a listen on a phone; web Switch thumb color is H4)
 - [x] H3 Motion effects (flame, count-up, confetti, orb) gated by reduced motion
-- [ ] H4 Me states + switch thumb + reminders label
+- [x] H4 Me states + switch thumb + reminders label
 - [ ] H5 Verify (tsc, tests, export, design-is rerun, device pass)
 
 ## Mood orb + cheer messages (done 2026-11-06)
@@ -70,6 +70,6 @@ Bucket A, before the freeze (Mon 9 Nov 2 PM):
 - [x] R2 Mood-matched affirmations ("Another one", "Keep this" into the vault)
 - [x] R3 Calm hub + nature sounds (= C1-C2)
 - [x] R4 Meditation timer (= C3; cut first)
-- [ ] R5 Native multicolour icon/splash, H4 polish, cloud schema re-run, real-phone pass, APK
+- [~] R5 Icons + splash multicolour DONE (scripts/gen-icons.mjs); H4 Me polish DONE. STILL YOURS: re-run supabase/schema.sql in the cloud SQL editor; fill the REPLACE-ME values in mobile/eas.json (API URL, Supabase URL, anon key); real-phone pass; APK build (you log in to EAS)
 Bucket B, after the hackathon:
 - [ ] R6 Hindi  - [ ] R7 On-device mood insights  - [ ] R8 Weekly opt-in AI reflection  - [ ] R9 App lock  - [ ] R10 Data export

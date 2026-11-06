@@ -1,6 +1,6 @@
 import * as Haptics from "expo-haptics";
 import { type ReactNode, useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, Text, View, Switch } from "react-native";
 import Animated, { Easing, FadeInDown, Keyframe, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSpring, withTiming } from "react-native-reanimated";
 import { colors } from "@/theme/tokens";
 import { api } from "@/lib/api";
@@ -175,4 +175,10 @@ export function Confetti() {
       ))}
     </View>
   );
+}
+
+/** The app's switch. activeThumbColor is what react-native-web reads (it ignores thumbColor when on), so both are set. */
+export function Toggle({ label, value, onChange, disabled }: { label: string; value: boolean; onChange: (v: boolean) => void; disabled?: boolean }) {
+  const thumb = { thumbColor: colors.card, activeThumbColor: colors.card } as object;
+  return <Switch accessibilityLabel={label} value={value} onValueChange={onChange} disabled={disabled} trackColor={{ true: colors.sage, false: colors.line }} {...thumb} />;
 }

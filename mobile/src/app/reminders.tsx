@@ -1,9 +1,9 @@
 import { Icon, type IconName } from "@/components/icons";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { Alert, Pressable, ScrollView, Switch, Text, TextInput, View } from "react-native";
+import { Alert, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Button, tap } from "@/components/ui";
+import { Button, Toggle, tap } from "@/components/ui";
 import { applyPrefs, DEFAULT_PREFS, loadPrefs, openSettings, sendTestNudge, type Prefs } from "@/lib/notifications";
 import { colors } from "@/theme/tokens";
 
@@ -70,12 +70,7 @@ export default function Reminders() {
             >
               <Text className="font-bold text-sm text-sage-dark">{prefs[r.key].time}</Text>
             </Pressable>
-            <Switch
-              accessibilityLabel={`${r.title} reminder`}
-              value={prefs[r.key].on}
-              onValueChange={(on) => update({ ...prefs, [r.key]: { ...prefs[r.key], on } })}
-              trackColor={{ true: colors.sage, false: colors.line }}
-            />
+            <Toggle label={`${r.title} reminder`} value={prefs[r.key].on} onChange={(on) => update({ ...prefs, [r.key]: { ...prefs[r.key], on } })} />
           </View>
         ))}
 
@@ -121,7 +116,7 @@ export default function Reminders() {
         <View className="mt-4 rounded-sheet bg-peach-soft p-5">
           <Text className="font-heading text-xl text-ink">Preview notification delivery</Text>
           <Text className="mt-1 font-body text-sm text-ink">Sends a sample reminder in 5 seconds. Close the app, then tap it to jump to your check-in.</Text>
-          <View className="mt-3"><Button label="Send 5-second preview notification" onPress={nudge} /></View>
+          <View className="mt-3"><Button label="Send a preview" onPress={nudge} /></View>
         </View>
         {!!msg && <Text accessibilityLiveRegion="polite" className="text-center font-body text-sm text-muted">{msg}</Text>}
       </ScrollView>

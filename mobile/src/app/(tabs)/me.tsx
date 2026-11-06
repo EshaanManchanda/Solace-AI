@@ -2,14 +2,14 @@ import { Icon, type IconName } from "@/components/icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { Alert, Pressable, ScrollView, Switch, Text, View } from "react-native";
+import { Alert, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
 import { api } from "@/lib/api";
 import { K_ANSWERS, useSession } from "@/lib/session";
 import { getSoundOn, setSoundOn } from "@/lib/sound";
 import { supabase } from "@/lib/supabase";
-import { tap } from "@/components/ui";
+import { Toggle, tap } from "@/components/ui";
 import { colors } from "@/theme/tokens";
 
 function Row({ glyph, title, sub, onPress }: { glyph: IconName; title: string; sub: string; onPress: () => void }) {
@@ -29,14 +29,21 @@ export default function Me() {
   const router = useRouter();
   const { session } = useSession();
   const [name, setName] = useState("");
-  const [memory, setMemory] = useState(true);
+  const [memory, setMemory] = useState<boolean | null>(null); // null until the server answers, so the switch never shows a guess
+  const [memoryFailed, setMemoryFailed] = useState(false);
   const [sound, setSound] = useState(true);
 
   useEffect(() => {
     getSoundOn().then(setSound);
     AsyncStorage.getItem(K_ANSWERS).then((r) => r && setName(JSON.parse(r).name ?? "")).catch(() => {});
-    api<{ memory_consent?: boolean }>("/profile").then((p) => typeof p.memory_consent === "boolean" && setMemory(p.memory_consent)).catch(() => {});
+    loadMemory();
   }, []);
+
+  const loadMemory = () => {
+    setMemoryFailed(false);
+    // memory_consent defaults to on for a profile that has never saved a choice
+    api<{ memory_consent?: boolean }>("/profile").then((p) => setMemory(p.memory_consent !== false)).catch(() => setMemoryFailed(true));
+  };
 
   const toggleSound = (v: boolean) => {
     setSound(v);
@@ -45,7 +52,7 @@ export default function Me() {
 
   const toggleMemory = (v: boolean) => {
     setMemory(v);
-    api("/profile", { method: "PUT", body: { memory_consent: v } }).catch(() => setMemory(!v));
+    api("/profile", { method: "PUT", body: { memory_consent: v } }).catch(() => { setMemory(!v); Alert.alert("Couldn’t save that", "Please try again."); });
   };
 
   const signOut = () =>
@@ -70,9 +77,15 @@ export default function Me() {
         <View className="min-h-[76px] flex-row items-center rounded-card border border-line bg-card px-4">
           <View className="flex-1 py-3 pr-3">
             <Text className="font-medium text-base text-ink">Let Sol remember my check-ins</Text>
-            <Text className="font-body text-sm text-muted">Sol uses your recent moods to reply more personally. You’re in control.</Text>
+            {memoryFailed ? (
+              <Pressable accessibilityRole="button" accessibilityLabel="Retry loading this setting" onPress={loadMemory} className="min-h-[44px] justify-center">
+                <Text className="font-body text-sm text-danger">Couldn’t load this setting. Tap to retry.</Text>
+              </Pressable>
+            ) : (
+              <Text className="font-body text-sm text-muted">{memory === null ? "Loading…" : "Sol uses your recent moods to reply more personally. You’re in control."}</Text>
+            )}
           </View>
-          <Switch accessibilityLabel="Let Sol remember my check-ins" value={memory} onValueChange={toggleMemory} trackColor={{ true: colors.sage, false: colors.line }} />
+          <Toggle label="Let Sol remember my check-ins" value={memory ?? false} onChange={toggleMemory} disabled={memory === null} />
         </View>
 
         <View className="min-h-[68px] flex-row items-center rounded-card border border-line bg-card px-4">
@@ -80,7 +93,7 @@ export default function Me() {
             <Text className="font-medium text-base text-ink">Sounds</Text>
             <Text className="font-body text-sm text-muted">Soft chimes for check-ins and breathing. Silent when your phone is.</Text>
           </View>
-          <Switch accessibilityLabel="Sounds" value={sound} onValueChange={toggleSound} trackColor={{ true: colors.sage, false: colors.line }} thumbColor={colors.card} />
+          <Toggle label="Sounds" value={sound} onChange={toggleSound} />
         </View>
 
         {supabase && <Row glyph="logout" title="Sign out" sub="" onPress={signOut} />}
