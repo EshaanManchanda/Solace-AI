@@ -1,7 +1,31 @@
 import cors from "cors";
 import express from "express";
+import { z } from "zod";
 import { requireAuth } from "./auth.js";
 import { isGeminiConfigured, isSupabaseConfigured } from "./config.js";
+import { buildDemoSeed } from "./seed.js";
+import { computeStats, XP } from "./stats.js";
+import { userClient } from "./supabase.js";
+
+const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const schemas = {
+  profile: z.object({
+    name: z.string().max(60).optional(),
+    goals: z.array(z.string().max(40)).max(10).optional(),
+    answers: z.record(z.any()).optional(),
+    memory_consent: z.boolean().optional(),
+  }),
+  checkin: z.object({
+    mood: z.number().int().min(1).max(5),
+    emotions: z.array(z.string().max(30)).max(8).default([]),
+    note: z.string().max(1000).optional(),
+    local_date: date,
+  }),
+  activity: z.object({ type: z.enum(["breathe", "affirmation", "reflection"]), local_date: date }),
+};
+
+const bad = (res, e) => res.status(400).json({ error: "invalid_request", details: e.issues?.map((i) => i.path.join(".")) });
+const fail = (res, error) => (error ? (console.error(error.message), res.status(500).json({ error: "server_error" })) : null);
 
 export function createApp({ verify } = {}) {
   const app = express();
@@ -15,6 +39,97 @@ export function createApp({ verify } = {}) {
 
   const auth = requireAuth(verify);
   app.get("/me", auth, (req, res) => res.json({ id: req.user.id, isAnonymous: req.user.isAnonymous }));
+
+  // Request-scoped client: Postgres RLS enforces that users only touch their own rows.
+  const db = (req) => userClient(req.token);
+
+  app.put("/profile", auth, async (req, res) => {
+    const p = schemas.profile.safeParse(req.body);
+    if (!p.success) return bad(res, p.error);
+    const { error } = await db(req).from("profiles").upsert({ user_id: req.user.id, ...p.data }, { onConflict: "user_id" });
+    fail(res, error) ?? res.json({ ok: true });
+  });
+
+  app.get("/profile", auth, async (req, res) => {
+    const { data, error } = await db(req).from("profiles").select("*").eq("user_id", req.user.id).maybeSingle();
+    fail(res, error) ?? res.json(data ?? {});
+  });
+
+  app.post("/checkins", auth, async (req, res) => {
+    const p = schemas.checkin.safeParse(req.body);
+    if (!p.success) return bad(res, p.error);
+    const { data, error } = await db(req)
+      .from("mood_checkins")
+      .upsert({ user_id: req.user.id, ...p.data }, { onConflict: "user_id,local_date" })
+      .select()
+      .single();
+    fail(res, error) ?? res.json(data);
+  });
+
+  app.get("/checkins", auth, async (req, res) => {
+    const days = Math.min(Number(req.query.days) || 7, 60);
+    const { data, error } = await db(req)
+      .from("mood_checkins")
+      .select("mood,emotions,note,local_date")
+      .order("local_date", { ascending: false })
+      .limit(days);
+    fail(res, error) ?? res.json(data);
+  });
+
+  app.post("/activities", auth, async (req, res) => {
+    const p = schemas.activity.safeParse(req.body);
+    if (!p.success) return bad(res, p.error);
+    const { data, error } = await db(req)
+      .from("activities")
+      .insert({ user_id: req.user.id, ...p.data, xp: XP[p.data.type] })
+      .select()
+      .single();
+    fail(res, error) ?? res.json(data);
+  });
+
+  app.get("/stats", auth, async (req, res) => {
+    const today = date.safeParse(req.query.today);
+    if (!today.success) return bad(res, today.error);
+    const [c, a] = await Promise.all([
+      db(req).from("mood_checkins").select("local_date"),
+      db(req).from("activities").select("type,xp,local_date"),
+    ]);
+    fail(res, c.error || a.error) ?? res.json(computeStats(c.data, a.data, today.data));
+  });
+
+  // Judge-friendly sandbox: only seeds a user that has no history yet.
+  app.post("/seed-demo", auth, async (req, res) => {
+    const today = date.safeParse(req.body?.today ?? req.query.today);
+    if (!today.success) return bad(res, today.error);
+    const sb = db(req);
+    const existing = await sb.from("mood_checkins").select("id", { head: true, count: "exact" });
+    if (existing.error) return fail(res, existing.error);
+    if ((existing.count ?? 0) > 0) return res.json({ ok: true, seeded: false });
+
+    const seed = buildDemoSeed(req.user.id, today.data);
+    const steps = [
+      sb.from("profiles").upsert({ user_id: req.user.id, name: "Friend", is_demo: true }, { onConflict: "user_id", ignoreDuplicates: true }),
+      sb.from("mood_checkins").insert(seed.checkins),
+      sb.from("activities").insert(seed.activities),
+    ];
+    for (const r of await Promise.all(steps)) if (r.error) return fail(res, r.error);
+
+    for (const [i, c] of seed.conversations.entries()) {
+      const stamp = new Date(Date.now() - (i + 1) * 86400000).toISOString();
+      const conv = await sb.from("conversations").insert({ user_id: req.user.id, title: c.title, updated_at: stamp }).select("id").single();
+      if (conv.error) return fail(res, conv.error);
+      const rows = c.messages.map(([role, text], k) => ({
+        conversation_id: conv.data.id,
+        user_id: req.user.id,
+        role,
+        parts: [{ type: "text", text }],
+        created_at: new Date(Date.parse(stamp) + k * 1000).toISOString(),
+      }));
+      const m = await sb.from("messages").insert(rows);
+      if (m.error) return fail(res, m.error);
+    }
+    res.json({ ok: true, seeded: true });
+  });
 
   return app;
 }

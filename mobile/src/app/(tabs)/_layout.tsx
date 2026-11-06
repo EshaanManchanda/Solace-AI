@@ -17,7 +17,7 @@ export default function TabsLayout() {
         tabBarLabelStyle: { fontFamily: "Inter_500Medium", fontSize: 12, paddingBottom: 6 },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: "Home", tabBarIcon: icon("🏡"), tabBarAccessibilityLabel: "Home" }} />
+      <Tabs.Screen name="home" options={{ title: "Home", tabBarIcon: icon("🏡"), tabBarAccessibilityLabel: "Home" }} />
       <Tabs.Screen name="sol" options={{ title: "Sol", tabBarIcon: icon("💬"), tabBarAccessibilityLabel: "Talk to Sol" }} />
       <Tabs.Screen name="journey" options={{ title: "Journey", tabBarIcon: icon("🌱"), tabBarAccessibilityLabel: "Journey" }} />
       <Tabs.Screen name="me" options={{ title: "Me", tabBarIcon: icon("🤍"), tabBarAccessibilityLabel: "Me" }} />

@@ -8,6 +8,7 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
+import { SessionProvider } from "@/lib/session";
 
 export { ErrorBoundary } from "expo-router";
 
@@ -23,9 +24,15 @@ export default function Layout() {
   return (
     <>
       <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "#FBF7F2" } }}>
-        <Stack.Screen name="(tabs)" />
-      </Stack>
+      <SessionProvider>
+        <Stack screenOptions={{ headerShown: false, animation: "fade", contentStyle: { backgroundColor: "#FBF7F2" } }}>
+          <Stack.Screen name="index" />
+          <Stack.Screen name="intro" />
+          <Stack.Screen name="questions" />
+          <Stack.Screen name="sign-in" />
+          <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
+        </Stack>
+      </SessionProvider>
     </>
   );
 }
