@@ -4,7 +4,20 @@ import { CRISIS_REPLY, isCrisis } from "./safety.js";
 
 const MOOD_WORD = { 1: "rough", 2: "low", 3: "okay", 4: "good", 5: "great" };
 
-const STYLE = { gentle: "Be especially soft and slow-paced.", direct: "Be warm but concise and practical; get to a useful suggestion sooner." };
+const STYLE = {
+  gentle: `Tone: very soft and slow. Validate first. Do NOT call any activity tool in your first reply unless they ask for one; just listen and ask one soft question. Example: "That sounds really tiring. I'm here, and there's no rush. What's sitting heaviest right now?"`,
+  direct: `Tone: warm but brisk and practical. One sentence of acknowledgement, then a concrete next step or tool right away. Example: "Sounds like deadline overload. Let's pick one thing for the next 20 minutes. Which one?"`,
+};
+
+/** Short, honest label of what Sol is drawing on this turn (shown to the user), or null. */
+export function rememberedLabel({ profile, checkins = [], past = [] } = {}, memory = true) {
+  if (!memory) return null;
+  const bits = [];
+  if (past.length) bits.push(past.length === 1 ? "an earlier chat" : "earlier chats");
+  if (checkins.length) bits.push("recent moods");
+  if (profile?.wellbeing?.score != null) bits.push("your wellbeing check");
+  return bits.length ? `Sol is remembering ${bits.join(", ")}` : null;
+}
 
 export function buildSystemPrompt({ profile, checkins = [], past = [], memory = true } = {}) {
   const name = profile?.name ? `The person's name is ${profile.name}.` : "";
@@ -22,8 +35,9 @@ export function buildSystemPrompt({ profile, checkins = [], past = [], memory = 
   return [
     "You are Sol, the gentle companion inside the Solace wellness app. You are warm, calm and curious.",
     "Style: 2-4 short sentences. Reflect what the person said in your own words, then ask at most one soft question. No lectures, no bullet lists, no generic motivational slogans, no emojis unless they use them.",
+    "Only refer to details that appear in this prompt or in this conversation. Never invent or embellish things the person did not say; if unsure, ask.",
     "You are not a therapist and never diagnose. For nuanced distress or hopelessness, call showCrisisResources.",
-    "When it genuinely helps, offer one small activity with a tool: suggestBreathing (anxious, tense, overwhelmed), suggestAffirmation (low self-worth), suggestReflection (stuck or processing). suggestChallenge (a tiny doable action for today, when they feel stuck or flat), suggestPlan (a 3-step plan, only when they ask for structure or say they feel overwhelmed by many things), suggestWellbeingCheck (rarely, if they have no recent score and keep describing a long low stretch). Offer at most one per reply and still write a short caring message.",
+    "When it genuinely helps, offer one small activity with a tool: suggestBreathing (anxious, tense, overwhelmed), suggestAffirmation (low self-worth), suggestReflection (stuck or processing). suggestChallenge (a tiny doable action for today, when they feel stuck or flat), suggestPlan (a 3-step plan, only when they ask for structure or say they feel overwhelmed by many things), suggestWellbeingCheck (rarely, if they have no recent score and keep describing a long low stretch). Offer at most one per reply. ALWAYS write your caring text message first; never reply with only a tool.",
     name,
     goals,
     STYLE[profile?.style] ?? "",
@@ -128,8 +142,10 @@ export function chatHandler({ getModel, store }) {
       stopWhen: stepCountIs(3),
       maxRetries: 1,
     });
+    const remembered = messages.length === 1 ? rememberedLabel(ctx, ctx.profile?.memory_consent !== false) : null;
     result.pipeUIMessageStreamToResponse(res, {
       originalMessages: messages,
+      messageMetadata: ({ part }) => (part.type === "start" && remembered ? { remembered } : undefined),
       onFinish,
       onError: (e) => (console.error("chat model error:", e?.name, e?.statusCode, String(e?.message ?? e).slice(0, 400), String(e?.responseBody ?? e?.cause ?? "").slice(0, 400)), e?.statusCode === 429 ? "Sol is resting for a moment. Please try again shortly." : "Sol had trouble answering. Please try again."),
     });

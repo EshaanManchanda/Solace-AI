@@ -164,8 +164,15 @@ function Message({ message, live }: { message: UIMessage; live: boolean }) {
     })
     .filter(Boolean);
   if (!parts.length) return null;
+  const remembered = !isUser ? (message.metadata as { remembered?: string } | undefined)?.remembered : undefined;
   return (
     <View accessibilityLiveRegion={live ? "polite" : "none"} className="gap-2">
+      {!!remembered && (
+        <View className="flex-row items-center gap-2 self-start rounded-full bg-sage-soft px-3 py-1">
+          <Icon name="heart" color={colors.sageDark} size={14} />
+          <Text className="font-body text-xs text-sage-dark">{remembered}</Text>
+        </View>
+      )}
       {parts.map((p, i) => (
         <Fragment key={i}>{p}</Fragment>
       ))}

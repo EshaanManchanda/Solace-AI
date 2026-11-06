@@ -149,6 +149,14 @@ test("prompt uses earlier chats, wellbeing and style only with memory on", async
   const on = buildSystemPrompt({ profile, past });
   assert.match(on, /exam is on Friday/);
   assert.match(on, /WHO-5/);
-  assert.match(on, /concise and practical/);
+  assert.match(on, /brisk and practical/);
   assert.doesNotMatch(buildSystemPrompt({ profile, past, memory: false }), /exam is on Friday|WHO-5/);
+});
+
+test("rememberedLabel names only what is actually used, and nothing when memory is off", async () => {
+  const { rememberedLabel } = await import("../src/chat.js");
+  const ctx = { profile: { wellbeing: { score: 40, date: "d" } }, checkins: [{}], past: [{}, {}] };
+  assert.equal(rememberedLabel(ctx), "Sol is remembering earlier chats, recent moods, your wellbeing check");
+  assert.equal(rememberedLabel({ checkins: [], past: [] }), null);
+  assert.equal(rememberedLabel(ctx, false), null);
 });
