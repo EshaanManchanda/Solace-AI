@@ -3,7 +3,7 @@ Deadline: Tue 10 Nov 11:59 AM. Feature freeze: Mon 2 PM.
 
 ## Phase 0: Foundation (Fri)
 - [x] T1 Scaffold Expo app (with-router-ai), tokens/fonts, 4-tab shell, Sol mascot
-- [ ] T2 Express server + Supabase schema (local_date), jose auth, /health, deploy to Render; disable Confirm Email, enable Anonymous sign-ins
+- [x] T2 (code done; needs your keys, schema run, Render deploy) Express server + Supabase schema (local_date), jose auth, /health, deploy to Render; disable Confirm Email, enable Anonymous sign-ins
 - [ ] T2.5 First EAS preview APK; verify solace:// deep link + 5 s test notification
 - [ ] Checkpoint A
 
