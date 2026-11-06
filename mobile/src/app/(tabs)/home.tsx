@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { Icon, type IconName } from "@/components/icons";
 import { Sol } from "@/components/sol";
 import { Button, PressScale, rise, tap } from "@/components/ui";
 import { api } from "@/lib/api";
@@ -72,10 +73,10 @@ export default function Home() {
   const s = stats ?? { xp: 0, level: 1, levelProgress: 0, streak: 0, checkedInToday: false };
   const tip = suggestion(new Date().getHours(), s.checkedInToday);
   const actions = [
-    { label: "Check in", glyph: "📝", to: "/checkin" as const },
-    { label: "Breathe", glyph: "🌬️", to: "/breathe" as const },
-    { label: "Talk to Sol", glyph: "💬", to: "chat" as const },
-    { label: "Resources", glyph: "📚", to: "/(tabs)/me" as const },
+    { label: "Check in", glyph: "edit" as IconName, to: "/checkin" as const },
+    { label: "Breathe", glyph: "wind" as IconName, to: "/breathe" as const },
+    { label: "Talk to Sol", glyph: "chat" as IconName, to: "chat" as const },
+    { label: "Resources", glyph: "book" as IconName, to: "/(tabs)/me" as const },
   ];
 
   return (
@@ -95,9 +96,12 @@ export default function Home() {
             <Text className="font-bold text-sm text-sage-dark">SELF-LOVE LEVEL {s.level}</Text>
             <XpBar progress={s.levelProgress} label={`${s.xp} experience points`} />
             <Text className="mt-2 font-body text-sm text-muted">{s.xp} XP</Text>
-            <Text className="mt-1 font-medium text-base text-ink">
-              🔥 {s.streak} day{s.streak === 1 ? "" : "s"} streak
-            </Text>
+            <View className="mt-1 flex-row items-center gap-1.5">
+              <Icon name="flame" color="#E58E78" size={18} filled />
+              <Text className="font-medium text-base text-ink">
+                {s.streak} day{s.streak === 1 ? "" : "s"} streak
+              </Text>
+            </View>
           </View>
         </Animated.View>
 
@@ -121,7 +125,7 @@ export default function Home() {
               onPress={() => { tap(); if (a.to === "chat") startChat(router); else router.push(a.to); }}
               className="min-h-[88px] w-[48.5%] rounded-card border border-line bg-card"
             >
-              <Text className="text-2xl">{a.glyph}</Text>
+              <Icon name={a.glyph} color="#5E8470" size={26} />
               <Text className="mt-1 font-medium text-base text-ink">{a.label}</Text>
             </PressScale>
           ))}

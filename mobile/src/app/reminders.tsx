@@ -1,3 +1,4 @@
+import { Icon, type IconName } from "@/components/icons";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { Alert, Pressable, ScrollView, Switch, Text, TextInput, View } from "react-native";
@@ -89,7 +90,7 @@ export default function Reminders() {
               <Text className="font-bold text-sm text-sage-dark">{c.time}</Text>
             </Pressable>
             <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${c.label}`} onPress={() => update({ ...prefs, custom: prefs.custom.filter((x) => x.id !== c.id) })} className="h-11 w-11 items-center justify-center">
-              <Text className="text-lg text-muted">✕</Text>
+              <Icon name="close" color="#8A958F" size={20} />
             </Pressable>
           </View>
         ))}

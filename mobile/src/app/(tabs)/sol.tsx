@@ -3,6 +3,7 @@ import { useCallback, useState } from "react";
 import { Alert, FlatList, Pressable, Text, View } from "react-native";
 import Animated from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { Icon, type IconName } from "@/components/icons";
 import { Sol } from "@/components/sol";
 import { Button, PressScale, Skeleton, rise, tap } from "@/components/ui";
 import { api } from "@/lib/api";
@@ -81,7 +82,7 @@ export default function SolTab() {
                   <Text className="mt-0.5 font-body text-sm text-muted">{when(item.updated_at)}</Text>
                 </View>
                 <Pressable accessibilityRole="button" accessibilityLabel={`Delete ${item.title}`} onPress={() => remove(item)} className="h-11 w-11 items-center justify-center">
-                  <Text className="text-lg text-muted">🗑</Text>
+                  <Icon name="trash" color="#8A958F" size={20} />
                 </Pressable>
               </PressScale>
             </Animated.View>

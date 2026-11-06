@@ -1,3 +1,4 @@
+import { Icon, type IconName } from "@/components/icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
@@ -9,10 +10,10 @@ import { K_ANSWERS, useSession } from "@/lib/session";
 import { supabase } from "@/lib/supabase";
 import { tap } from "@/components/ui";
 
-function Row({ glyph, title, sub, onPress }: { glyph: string; title: string; sub: string; onPress: () => void }) {
+function Row({ glyph, title, sub, onPress }: { glyph: IconName; title: string; sub: string; onPress: () => void }) {
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={title} onPress={() => { tap(); onPress(); }} className="min-h-[68px] flex-row items-center gap-4 rounded-card border border-line bg-card px-4 active:opacity-70">
-      <Text className="text-2xl">{glyph}</Text>
+      <Icon name={glyph} color="#5E8470" size={24} />
       <View className="flex-1 py-3">
         <Text className="font-medium text-base text-ink">{title}</Text>
         <Text className="font-body text-sm text-muted">{sub}</Text>
@@ -53,8 +54,8 @@ export default function Me() {
           <Text className="font-body text-sm text-muted">{session?.user.is_anonymous ? "Guest" : session?.user.email ?? ""}</Text>
         </View>
 
-        <Row glyph="🔔" title="Reminders" sub="Check-ins, affirmations, breathing" onPress={() => router.push("/reminders")} />
-        <Row glyph="📚" title="Resources" sub="Helplines, calming tools, find a therapist" onPress={() => router.push("/resources")} />
+        <Row glyph="bell" title="Reminders" sub="Check-ins, affirmations, breathing" onPress={() => router.push("/reminders")} />
+        <Row glyph="book" title="Resources" sub="Helplines, calming tools, find a therapist" onPress={() => router.push("/resources")} />
 
         <View className="min-h-[76px] flex-row items-center rounded-card border border-line bg-card px-4">
           <View className="flex-1 py-3 pr-3">
@@ -64,7 +65,7 @@ export default function Me() {
           <Switch accessibilityLabel="Let Sol remember my check-ins" value={memory} onValueChange={toggleMemory} trackColor={{ true: "#7FA38B", false: "#EAE3DA" }} />
         </View>
 
-        {supabase && <Row glyph="🚪" title="Sign out" sub="" onPress={signOut} />}
+        {supabase && <Row glyph="logout" title="Sign out" sub="" onPress={signOut} />}
         <Text className="mt-2 text-center font-body text-xs text-muted">Solace · a calm companion, not a substitute for professional care.</Text>
       </ScrollView>
     </SafeAreaView>

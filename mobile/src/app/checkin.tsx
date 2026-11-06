@@ -1,3 +1,4 @@
+import { Icon, type IconName } from "@/components/icons";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { KeyboardAvoidingView, Pressable, ScrollView, Text, TextInput, View } from "react-native";
@@ -54,7 +55,7 @@ export default function CheckIn() {
       <KeyboardAvoidingView behavior="padding" className="flex-1">
         <View className="flex-row justify-end px-4 pt-1">
           <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={() => router.back()} className="h-11 w-11 items-center justify-center">
-            <Text className="text-2xl text-muted">✕</Text>
+            <Icon name="close" color="#8A958F" size={22} />
           </Pressable>
         </View>
         <ScrollView contentContainerClassName="px-6 pb-4" keyboardShouldPersistTaps="handled">

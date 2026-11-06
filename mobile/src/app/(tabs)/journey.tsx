@@ -3,6 +3,7 @@ import { useCallback, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import Animated from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { Icon, type IconName } from "@/components/icons";
 import { Sol } from "@/components/sol";
 import { Button, Skeleton, rise } from "@/components/ui";
 import { api } from "@/lib/api";
@@ -39,10 +40,10 @@ export default function Journey() {
   const noted = (checkins ?? []).filter((c) => c.note).slice(0, 3);
 
   const badges = [
-    { title: "First check-in", got: (checkins?.length ?? 0) > 0, glyph: "🌱" },
-    { title: "3-day streak", got: (stats?.streak ?? 0) >= 3, glyph: "🔥" },
-    { title: "7-day streak", got: (stats?.streak ?? 0) >= 7, glyph: "🌟" },
-    { title: "Level 2", got: (stats?.level ?? 1) >= 2, glyph: "🌸" },
+    { title: "First check-in", got: (checkins?.length ?? 0) > 0, glyph: "sprout" as IconName },
+    { title: "3-day streak", got: (stats?.streak ?? 0) >= 3, glyph: "flame" as IconName },
+    { title: "7-day streak", got: (stats?.streak ?? 0) >= 7, glyph: "star" as IconName },
+    { title: "Level 2", got: (stats?.level ?? 1) >= 2, glyph: "heart" as IconName },
   ];
 
   return (
@@ -109,7 +110,7 @@ export default function Journey() {
             <Animated.View entering={rise(2)} className="flex-row flex-wrap justify-between gap-y-3">
               {badges.map((b) => (
                 <View key={b.title} accessible accessibilityLabel={`${b.title}, ${b.got ? "earned" : "locked"}`} className={`w-[48.5%] flex-row items-center gap-3 rounded-card border p-3 ${b.got ? "border-sage/40 bg-sage-soft" : "border-line bg-card"}`}>
-                  <Text className={`text-2xl ${b.got ? "" : "opacity-30"}`}>{b.glyph}</Text>
+                  <View className={b.got ? "" : "opacity-30"}><Icon name={b.glyph} color={b.got ? "#5E8470" : "#8A958F"} size={26} filled={b.got} /></View>
                   <Text className={`flex-1 font-medium text-sm ${b.got ? "text-ink" : "text-muted"}`}>{b.title}</Text>
                 </View>
               ))}
