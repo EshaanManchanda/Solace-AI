@@ -79,6 +79,7 @@ function useCountUp(target: number) {
 const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T12:00:00`) - Date.parse(`${a}T12:00:00`)) / 86400000);
 
 const enter = rise;
+const K_WB_SNOOZE = "solace.wellbeingSnoozed";
 
 export default function Home() {
   const router = useRouter();
@@ -89,6 +90,7 @@ export default function Home() {
   const [week, setWeek] = useState<Record<string, Entry>>({});
   const [open, setOpen] = useState<string | null>(null);
   const [cheer, setCheer] = useState<Cheer | null>(null);
+  const [wbDue, setWbDue] = useState(false);
   const cheerMood = useRef<number | null>(null); // the mood the current line was picked for
 
   const load = useCallback(() => {
@@ -115,6 +117,13 @@ export default function Home() {
           setCheer((prev) => pick(lines, prev?.text));
         })
         .catch(() => {});
+      // Offer the WHO-5 check when there is no score, or it is 14+ days old, unless snoozed in the last 7 days.
+      Promise.all([api<{ wellbeing?: { date: string } }>("/profile"), AsyncStorage.getItem(K_WB_SNOOZE).catch(() => null)])
+        .then(([p, snoozed]) => {
+          const old = !p.wellbeing || daysBetween(p.wellbeing.date, localDate()) >= 14;
+          setWbDue(old && !(snoozed && daysBetween(snoozed, localDate()) < 7));
+        })
+        .catch(() => setWbDue(false));
       load();
     }, [load]),
   );
@@ -246,8 +255,19 @@ export default function Home() {
           ))}
         </Animated.View>
 
+        {wbDue && !offline && stats && (
+          <Animated.View entering={enter(4)} className="mt-5 rounded-card border border-line bg-card p-4">
+            <Text className="font-medium text-base text-ink">How have the last two weeks been?</Text>
+            <Text className="mt-1 font-body text-sm text-muted">A 1-minute check helps Sol support you better.</Text>
+            <View className="mt-3 flex-row gap-2">
+              <Chip label="Take the check" selected={false} onPress={() => router.push("/wellbeing")} />
+              <Chip label="Not now" selected={false} onPress={() => { setWbDue(false); AsyncStorage.setItem(K_WB_SNOOZE, localDate()).catch(() => {}); }} />
+            </View>
+          </Animated.View>
+        )}
+
         {vaultSupported && (
-          <Animated.View entering={enter(4)} className="mt-5">
+          <Animated.View entering={enter(5)} className="mt-5">
             <PressScale accessibilityLabel="Evening chat. Tell Sol about your day, privately" onPress={() => { tap(); router.push("/friend"); }} className="min-h-[72px] rounded-card border border-line bg-card" inner="flex-1 flex-row items-center gap-3 px-4">
               <Icon name="lock" color={colors.sageDark} size={22} />
               <View className="flex-1">

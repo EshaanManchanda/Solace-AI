@@ -52,32 +52,32 @@ export function buildSystemPrompt({ profile, checkins = [], past = [], memory = 
 export const tools = {
   suggestBreathing: tool({
     description: "Offer a guided breathing exercise.",
-    inputSchema: z.object({ reason: z.string().max(120).describe("Why breathing may help right now") }),
+    inputSchema: z.object({ reason: z.string().max(400).describe("Why breathing may help right now") }),
     execute: async ({ reason }) => ({ reason, cycles: 4 }),
   }),
   suggestAffirmation: tool({
     description: "Offer a short personal affirmation the user can save.",
-    inputSchema: z.object({ affirmation: z.string().max(140).describe("One kind, specific sentence in first person") }),
+    inputSchema: z.object({ affirmation: z.string().max(400).describe("One kind, specific sentence in first person") }),
     execute: async ({ affirmation }) => ({ affirmation }),
   }),
   suggestReflection: tool({
     description: "Offer a gentle journaling/reflection prompt.",
-    inputSchema: z.object({ prompt: z.string().max(160) }),
+    inputSchema: z.object({ prompt: z.string().max(400) }),
     execute: async ({ prompt }) => ({ prompt }),
   }),
   suggestChallenge: tool({
     description: "Offer one tiny challenge for today that takes under 5 minutes and earns XP when done.",
-    inputSchema: z.object({ title: z.string().max(60), detail: z.string().max(140).describe("What exactly to do, concrete and small") }),
+    inputSchema: z.object({ title: z.string().max(200), detail: z.string().max(400).describe("What exactly to do, concrete and small") }),
     execute: async (c) => c,
   }),
   suggestPlan: tool({
     description: "Offer a short gentle 3-step plan for the next day or two.",
-    inputSchema: z.object({ title: z.string().max(60), steps: z.array(z.string().max(100)).min(2).max(4) }),
+    inputSchema: z.object({ title: z.string().max(200), steps: z.array(z.string().max(300)).min(2).max(4) }),
     execute: async (p) => p,
   }),
   suggestWellbeingCheck: tool({
     description: "Invite the person to take the 1-minute WHO-5 wellbeing check.",
-    inputSchema: z.object({ reason: z.string().max(120) }),
+    inputSchema: z.object({ reason: z.string().max(400) }),
     execute: async ({ reason }) => ({ reason }),
   }),
   showCrisisResources: tool({

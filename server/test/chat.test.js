@@ -160,3 +160,11 @@ test("rememberedLabel names only what is actually used, and nothing when memory 
   assert.equal(rememberedLabel({ checkins: [], past: [] }), null);
   assert.equal(rememberedLabel(ctx, false), null);
 });
+
+test("tool schemas accept a model line well past the old 120-char limit", async () => {
+  const { tools } = await import("../src/chat.js");
+  const long = "x".repeat(200);
+  for (const [name, input] of [["suggestBreathing", { reason: long }], ["suggestAffirmation", { affirmation: long }], ["suggestReflection", { prompt: long }], ["suggestChallenge", { title: long.slice(0, 100), detail: long }], ["suggestPlan", { title: "t", steps: [long, long] }], ["suggestWellbeingCheck", { reason: long }]]) {
+    assert.ok(tools[name].inputSchema.safeParse(input).success, name);
+  }
+});
