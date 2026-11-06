@@ -106,7 +106,7 @@ export default function SignIn() {
               <Pressable accessibilityRole="button" accessibilityLabel={show ? "Hide password" : "Show password"} onPress={() => setShow(!show)} className="min-h-[44px] justify-center px-3"><Text className="font-body text-sm text-muted">{show ? "Hide" : "Show"}</Text></Pressable>
             </View>
           </View>
-          {!valid && (email || password) && !error &&<Text className="mt-3 font-body text-sm text-muted">Enter a valid email and a password of 6+ characters.</Text>}
+          {!valid && !!(email || password) && !error && <Text className="mt-3 font-body text-sm text-muted">Enter a valid email and a password of 6+ characters.</Text>}
           {!!info && <Text accessibilityRole="alert" className="mt-3 font-body text-sm text-sage-dark">{info}</Text>}
           {!!error && <Text accessibilityRole="alert" className="mt-3 font-body text-sm text-danger">{error}</Text>}
 
