@@ -5,3 +5,6 @@ node_modules/
 dist/
 *.apk
 .DS_Store
+
+# regenerable with: node scripts/record-demo.mjs
+demo-video/clips/
