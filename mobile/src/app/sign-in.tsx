@@ -1,7 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
-import { useState } from "react";
-import { KeyboardAvoidingView, ScrollView, Text, TextInput, View } from "react-native";
+import { useRef, useState } from "react";
+import { KeyboardAvoidingView, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
 import { Button } from "@/components/ui";
@@ -21,6 +21,13 @@ async function saveProfile() {
   }
 }
 
+function friendly(m: string) {
+  if (/invalid login/i.test(m)) return "That email and password don’t match. Try again, or create an account.";
+  if (/already registered/i.test(m)) return "That email already has an account. Try signing in instead.";
+  if (/network|fetch/i.test(m)) return "Can’t reach Sol right now. Check your connection and try again.";
+  return m;
+}
+
 export default function SignIn() {
   const router = useRouter();
   const { startPreview } = useSession();
@@ -29,6 +36,8 @@ export default function SignIn() {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState<"email" | "guest" | "demo" | null>(null);
   const [error, setError] = useState("");
+  const [show, setShow] = useState(false);
+  const pwRef = useRef<TextInput>(null);
   const configured = isSupabaseConfigured();
 
   const enter = async (demo = false) => {
@@ -42,7 +51,7 @@ export default function SignIn() {
     setError("");
     const { error: e, data } = await fn();
     if (e || (data && !data.session)) {
-      setError(e ? e.message : "Check your email to confirm your account, then sign in.");
+      setError(e ? friendly(e.message) : "Check your email to confirm your account, then sign in.");
       if (!e) setMode("in");
       setBusy(null);
       return;
@@ -79,9 +88,13 @@ export default function SignIn() {
           </View>
 
           <View className="gap-3">
-            <TextInput accessibilityLabel="Email" value={email} onChangeText={setEmail} placeholder="Email" placeholderTextColor={colors.muted} autoCapitalize="none" keyboardType="email-address" autoComplete="email" className="min-h-[56px] rounded-card border border-line bg-card px-4 font-body text-base text-ink" />
-            <TextInput accessibilityLabel="Password" value={password} onChangeText={setPassword} placeholder="Password (6+ characters)" placeholderTextColor={colors.muted} secureTextEntry autoComplete="password" className="min-h-[56px] rounded-card border border-line bg-card px-4 font-body text-base text-ink" />
+            <TextInput accessibilityLabel="Email" value={email} onChangeText={setEmail} placeholder="Email" placeholderTextColor={colors.muted} autoCapitalize="none" keyboardType="email-address" autoComplete="email" textContentType="emailAddress" returnKeyType="next" onSubmitEditing={() => pwRef.current?.focus()} className="min-h-[56px] rounded-card border border-line bg-card px-4 font-body text-base text-ink" />
+            <View className="min-h-[56px] flex-row items-center rounded-card border border-line bg-card pr-1">
+              <TextInput ref={pwRef} accessibilityLabel="Password" value={password} onChangeText={setPassword} placeholder="Password (6+ characters)" placeholderTextColor={colors.muted} secureTextEntry={!show} autoCapitalize="none" autoComplete={mode === "up" ? "new-password" : "current-password"} textContentType={mode === "up" ? "newPassword" : "password"} returnKeyType="go" onSubmitEditing={() => valid && configured && submit()} className="min-h-[56px] flex-1 px-4 font-body text-base text-ink" />
+              <Pressable accessibilityRole="button" accessibilityLabel={show ? "Hide password" : "Show password"} onPress={() => setShow(!show)} className="min-h-[44px] justify-center px-3"><Text className="font-body text-sm text-muted">{show ? "Hide" : "Show"}</Text></Pressable>
+            </View>
           </View>
+          {!valid && (email || password) && !error && <Text className="mt-3 font-body text-sm text-muted">Enter a valid email and a password of 6+ characters.</Text>}
           {!!error && <Text accessibilityRole="alert" className="mt-3 font-body text-sm text-danger">{error}</Text>}
 
           <View className="mt-5 gap-3">
