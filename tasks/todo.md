@@ -43,3 +43,11 @@ Deadline: Tue 10 Nov 11:59 AM. Feature freeze: Mon 2 PM.
 - [x] `cheer_messages` table (bucket + emotion tags + RLS) with 21 preset lines; GET /cheers?mood=&emotions= ranks by tag; Gemini writes tagged lines once a day after 7+ check-ins (consent + crisis gated)
 - [ ] **Before the cloud build: re-run supabase/schema.sql in the Supabase SQL editor** (adds cheer_messages and the preset rows; it is idempotent)
 - [ ] Device check: orb colours/faces on a phone; splash colour cycle
+
+## Calm toolkit (details in tasks/plan-calm.md) - after step 4 polish, before the freeze if time allows
+- [ ] C1 Calm hub + Home tile
+- [ ] C2 Nature sounds (6 synthesized loops, picker, volume, sleep timer)
+- [ ] C3 Meditation timer
+- [ ] C4 Stopwatch
+- [ ] C5 Mini games (memory pairs, glow sequence)
+- [ ] C6 Verify
