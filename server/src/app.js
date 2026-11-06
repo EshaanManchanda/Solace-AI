@@ -3,6 +3,7 @@ import express from "express";
 import { z } from "zod";
 import { requireAuth } from "./auth.js";
 import { chatHandler } from "./chat.js";
+import { cheersHandler } from "./cheers.js";
 import { buildModel } from "./model.js";
 import { config, isGeminiConfigured, isSupabaseConfigured } from "./config.js";
 import { buildDemoSeed } from "./seed.js";
@@ -117,6 +118,7 @@ export function createApp({ verify, getModel = defaultModel, store = supabaseSto
   });
 
   app.post("/chat", auth, chatHandler({ getModel, store }));
+  app.get("/cheers", auth, cheersHandler({ getModel, store }));
 
   app.post("/conversations", auth, async (req, res) => {
     const { data, error } = await db(req).from("conversations").insert({ user_id: req.user.id }).select("id,title,updated_at").single();

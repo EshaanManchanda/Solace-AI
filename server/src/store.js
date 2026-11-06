@@ -2,11 +2,11 @@ import { userClient } from "./supabase.js";
 
 /** Supabase-backed persistence for chat. All queries run as the user (RLS). */
 export const supabaseStore = {
-  async context(req) {
+  async context(req, limit = 7) {
     const sb = userClient(req.token);
     const [p, c] = await Promise.all([
       sb.from("profiles").select("name,goals,memory_consent").eq("user_id", req.user.id).maybeSingle(),
-      sb.from("mood_checkins").select("mood,emotions,note,local_date").order("local_date", { ascending: false }).limit(7),
+      sb.from("mood_checkins").select("mood,emotions,note,local_date").order("local_date", { ascending: false }).limit(limit),
     ]);
     return { profile: p.data ?? null, checkins: c.data ?? [] };
   },
