@@ -2,6 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Notifications from "expo-notifications";
 import { Linking, Platform } from "react-native";
 import { api } from "./api";
+import { colors } from "@/theme/tokens";
 
 export const CHANNEL = "solace-reminders";
 const K_PREFS = "solace.reminders";
@@ -36,7 +37,7 @@ export async function ensureNotificationsReady(): Promise<boolean> {
     await Notifications.setNotificationChannelAsync(CHANNEL, {
       name: "Gentle reminders",
       importance: Notifications.AndroidImportance.MAX,
-      lightColor: "#7FA38B",
+      lightColor: colors.sage,
     });
   }
   let { status } = await Notifications.getPermissionsAsync();

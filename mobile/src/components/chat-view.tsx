@@ -7,6 +7,7 @@ import { Sol } from "./sol";
 import { AffirmationCard, BreathingCard, CrisisCard, ReflectionCard } from "./tool-cards";
 import { tap } from "./ui";
 import { API_URL, authHeaders } from "@/lib/api";
+import { colors } from "@/theme/tokens";
 
 const STARTERS = ["I’m feeling anxious", "I’m a bit low today", "I just want to talk", "Help me wind down"];
 
@@ -55,7 +56,7 @@ export function ChatView({ id, initial }: { id: string; initial: UIMessage[] }) 
         ))}
         {status === "submitted" && <Typing />}
         {error && (
-          <Text accessibilityRole="alert" className="text-center font-body text-sm text-[#B4533A]">
+          <Text accessibilityRole="alert" className="text-center font-body text-sm text-danger">
             {error.message?.includes("not_configured") ? "Setup needed: add the server keys." : "Sol had trouble answering. Try again in a moment."}
           </Text>
         )}
@@ -67,7 +68,7 @@ export function ChatView({ id, initial }: { id: string; initial: UIMessage[] }) 
           value={input}
           onChangeText={setInput}
           placeholder="Tell Sol how you feel…"
-          placeholderTextColor="#9AA5A0"
+          placeholderTextColor={colors.muted}
           multiline
           className="max-h-32 min-h-[48px] flex-1 rounded-3xl border border-line bg-card px-4 py-3 font-body text-base text-ink"
         />

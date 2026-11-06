@@ -11,6 +11,7 @@ import { api } from "@/lib/api";
 import { startChat } from "@/lib/chat";
 import { localDate } from "@/lib/date";
 import { K_ANSWERS } from "@/lib/session";
+import { colors } from "@/theme/tokens";
 
 type Stats = { xp: number; level: number; levelProgress: number; streak: number; checkedInToday: boolean };
 
@@ -97,7 +98,7 @@ export default function Home() {
             <XpBar progress={s.levelProgress} label={`${s.xp} experience points`} />
             <Text className="mt-2 font-body text-sm text-muted">{s.xp} XP</Text>
             <View className="mt-1 flex-row items-center gap-1.5">
-              <Icon name="flame" color="#E58E78" size={18} filled />
+              <Icon name="flame" color={colors.blush} size={18} filled />
               <Text className="font-medium text-base text-ink">
                 {s.streak} day{s.streak === 1 ? "" : "s"} streak
               </Text>
@@ -125,7 +126,7 @@ export default function Home() {
               onPress={() => { tap(); if (a.to === "chat") startChat(router); else router.push(a.to); }}
               className="min-h-[88px] w-[48.5%] rounded-card border border-line bg-card"
             >
-              <Icon name={a.glyph} color="#5E8470" size={26} />
+              <Icon name={a.glyph} color={colors.sageDark} size={26} />
               <Text className="mt-1 font-medium text-base text-ink">{a.label}</Text>
             </PressScale>
           ))}

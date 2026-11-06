@@ -9,6 +9,7 @@ import { Button, Skeleton, rise } from "@/components/ui";
 import { api } from "@/lib/api";
 import { localDate } from "@/lib/date";
 import { MOODS } from "@/lib/moods";
+import { colors } from "@/theme/tokens";
 
 type Checkin = { mood: number; emotions: string[]; note: string | null; local_date: string };
 type Stats = { xp: number; level: number; streak: number };
@@ -110,7 +111,7 @@ export default function Journey() {
             <Animated.View entering={rise(2)} className="flex-row flex-wrap justify-between gap-y-3">
               {badges.map((b) => (
                 <View key={b.title} accessible accessibilityLabel={`${b.title}, ${b.got ? "earned" : "locked"}`} className={`w-[48.5%] flex-row items-center gap-3 rounded-card border p-3 ${b.got ? "border-sage/40 bg-sage-soft" : "border-line bg-card"}`}>
-                  <View className={b.got ? "" : "opacity-30"}><Icon name={b.glyph} color={b.got ? "#5E8470" : "#8A958F"} size={26} filled={b.got} /></View>
+                  <View className={b.got ? "" : "opacity-30"}><Icon name={b.glyph} color={b.got ? colors.sageDark : colors.muted} size={26} filled={b.got} /></View>
                   <Text className={`flex-1 font-medium text-sm ${b.got ? "text-ink" : "text-muted"}`}>{b.title}</Text>
                 </View>
               ))}

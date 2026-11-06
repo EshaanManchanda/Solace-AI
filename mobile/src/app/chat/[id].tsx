@@ -6,6 +6,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { ChatView } from "@/components/chat-view";
 import { Button } from "@/components/ui";
 import { api } from "@/lib/api";
+import { colors } from "@/theme/tokens";
 
 type Row = { id: string; role: UIMessage["role"]; parts: UIMessage["parts"] };
 
@@ -37,7 +38,7 @@ export default function ChatScreen() {
           <Button variant="soft" label="Try again" onPress={load} />
         </View>
       ) : initial === null ? (
-        <View className="flex-1 items-center justify-center"><ActivityIndicator color="#5E8470" /></View>
+        <View className="flex-1 items-center justify-center"><ActivityIndicator color={colors.sageDark} /></View>
       ) : (
         <ChatView id={id} initial={initial} />
       )}

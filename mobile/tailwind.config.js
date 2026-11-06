@@ -8,11 +8,12 @@ module.exports = {
       colors: {
         cream: "#FBF7F2",
         card: "#FFFFFF",
-        sage: { DEFAULT: "#7FA38B", dark: "#5E8470", soft: "#E3EEE7" },
+        sage: { DEFAULT: "#3D6B52", dark: "#2F5641", soft: "#E4EFE8" },
         peach: { DEFAULT: "#F2B8A0", soft: "#FBE6DC" },
-        ink: "#2E3A35",
-        muted: "#6F7B75",
-        line: "#EAE3DA",
+        ink: "#1F2924",
+        muted: "#526059",
+        line: "#E2DCD3",
+        danger: "#B43C2F",
       },
       fontFamily: {
         heading: ["Fraunces_600SemiBold"],

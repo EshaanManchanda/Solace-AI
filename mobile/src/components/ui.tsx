@@ -2,6 +2,7 @@ import * as Haptics from "expo-haptics";
 import { type ReactNode, useEffect } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import Animated, { FadeInDown, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSpring, withTiming } from "react-native-reanimated";
+import { colors } from "@/theme/tokens";
 
 export const tap = () => Haptics.selectionAsync().catch(() => {});
 export const success = () => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
@@ -71,7 +72,7 @@ export function Button({ label, onPress, variant = "primary", loading, disabled 
       }}
       className={`min-h-[52px] rounded-full px-6 ${styles} ${disabled ? "opacity-50" : ""}`}
     >
-      {loading ? <ActivityIndicator color={variant === "primary" ? "#fff" : "#5E8470"} /> : <Text className={`font-bold text-base ${text}`}>{label}</Text>}
+      {loading ? <ActivityIndicator color={variant === "primary" ? colors.card : colors.sageDark} /> : <Text className={`font-bold text-base ${text}`}>{label}</Text>}
     </PressScale>
   );
 }

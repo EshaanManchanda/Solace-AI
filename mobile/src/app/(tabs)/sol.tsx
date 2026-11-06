@@ -7,6 +7,7 @@ import { Icon, type IconName } from "@/components/icons";
 import { Sol } from "@/components/sol";
 import { Button, PressScale, Skeleton, rise, tap } from "@/components/ui";
 import { api } from "@/lib/api";
+import { colors } from "@/theme/tokens";
 
 type Conv = { id: string; title: string; updated_at: string };
 
@@ -82,7 +83,7 @@ export default function SolTab() {
                   <Text className="mt-0.5 font-body text-sm text-muted">{when(item.updated_at)}</Text>
                 </View>
                 <Pressable accessibilityRole="button" accessibilityLabel={`Delete ${item.title}`} onPress={() => remove(item)} className="h-11 w-11 items-center justify-center">
-                  <Icon name="trash" color="#8A958F" size={20} />
+                  <Icon name="trash" color={colors.muted} size={20} />
                 </Pressable>
               </PressScale>
             </Animated.View>

@@ -6,6 +6,7 @@ import { Sol } from "@/components/sol";
 import { Button, Chip, Dots, tap } from "@/components/ui";
 import { MOODS } from "@/lib/moods";
 import { useSession } from "@/lib/session";
+import { colors } from "@/theme/tokens";
 
 const GOALS = ["Less stress", "Calm anxiety", "Better sleep", "Focus", "Feeling low", "Self-love", "Just curious"];
 const TIMES = [
@@ -54,7 +55,7 @@ export default function Questions() {
               value={name}
               onChangeText={setName}
               placeholder="Your first name"
-              placeholderTextColor="#9AA5A0"
+              placeholderTextColor={colors.muted}
               autoFocus
               returnKeyType="next"
               onSubmitEditing={() => can && next()}

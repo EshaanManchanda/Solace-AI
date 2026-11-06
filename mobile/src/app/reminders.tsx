@@ -5,6 +5,7 @@ import { Alert, Pressable, ScrollView, Switch, Text, TextInput, View } from "rea
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Button, tap } from "@/components/ui";
 import { applyPrefs, DEFAULT_PREFS, loadPrefs, openSettings, sendTestNudge, type Prefs } from "@/lib/notifications";
+import { colors } from "@/theme/tokens";
 
 const ROWS = [
   { key: "checkin", title: "Mood check-in", sub: "A nudge to log how you feel" },
@@ -72,7 +73,7 @@ export default function Reminders() {
               accessibilityLabel={`${r.title} reminder`}
               value={prefs[r.key].on}
               onValueChange={(on) => update({ ...prefs, [r.key]: { ...prefs[r.key], on } })}
-              trackColor={{ true: "#7FA38B", false: "#EAE3DA" }}
+              trackColor={{ true: colors.sage, false: colors.line }}
             />
           </View>
         ))}
@@ -90,7 +91,7 @@ export default function Reminders() {
               <Text className="font-bold text-sm text-sage-dark">{c.time}</Text>
             </Pressable>
             <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${c.label}`} onPress={() => update({ ...prefs, custom: prefs.custom.filter((x) => x.id !== c.id) })} className="h-11 w-11 items-center justify-center">
-              <Icon name="close" color="#8A958F" size={20} />
+              <Icon name="close" color={colors.muted} size={20} />
             </Pressable>
           </View>
         ))}
@@ -100,7 +101,7 @@ export default function Reminders() {
             value={label}
             onChangeText={setLabel}
             placeholder="e.g. Call a friend"
-            placeholderTextColor="#9AA5A0"
+            placeholderTextColor={colors.muted}
             maxLength={60}
             className="min-h-[48px] flex-1 rounded-card border border-line bg-card px-4 font-body text-base text-ink"
           />

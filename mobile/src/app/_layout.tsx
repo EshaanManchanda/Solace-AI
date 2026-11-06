@@ -10,6 +10,7 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { SessionProvider, useSession } from "@/lib/session";
 import { useNotificationLinks } from "@/lib/use-notification-links";
+import { colors } from "@/theme/tokens";
 
 export { ErrorBoundary } from "expo-router";
 
@@ -19,7 +20,7 @@ function Routes() {
   const { ready, onboarded } = useSession();
   useNotificationLinks(ready && onboarded);
   return (
-    <Stack screenOptions={{ headerShown: false, animation: "fade", contentStyle: { backgroundColor: "#FBF7F2" } }}>
+    <Stack screenOptions={{ headerShown: false, animation: "fade", contentStyle: { backgroundColor: colors.cream } }}>
       <Stack.Screen name="index" />
       <Stack.Screen name="intro" />
       <Stack.Screen name="questions" />

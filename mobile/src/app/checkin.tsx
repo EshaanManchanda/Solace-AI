@@ -10,6 +10,7 @@ import { api } from "@/lib/api";
 import { startChat } from "@/lib/chat";
 import { localDate } from "@/lib/date";
 import { MOODS } from "@/lib/moods";
+import { colors } from "@/theme/tokens";
 
 const EMOTIONS = ["calm", "grateful", "hopeful", "tired", "stressed", "anxious", "sad", "lonely", "irritable", "overwhelmed"];
 
@@ -55,7 +56,7 @@ export default function CheckIn() {
       <KeyboardAvoidingView behavior="padding" className="flex-1">
         <View className="flex-row justify-end px-4 pt-1">
           <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={() => router.back()} className="h-11 w-11 items-center justify-center">
-            <Icon name="close" color="#8A958F" size={22} />
+            <Icon name="close" color={colors.muted} size={22} />
           </Pressable>
         </View>
         <ScrollView contentContainerClassName="px-6 pb-4" keyboardShouldPersistTaps="handled">
@@ -89,7 +90,7 @@ export default function CheckIn() {
                 value={note}
                 onChangeText={setNote}
                 placeholder="Anything you want to remember? (optional)"
-                placeholderTextColor="#9AA5A0"
+                placeholderTextColor={colors.muted}
                 multiline
                 maxLength={500}
                 className="mt-6 min-h-[96px] rounded-card border border-line bg-card px-4 py-3 font-body text-base text-ink"
@@ -97,7 +98,7 @@ export default function CheckIn() {
               />
             </Animated.View>
           )}
-          {error && <Text accessibilityRole="alert" className="mt-3 font-body text-sm text-[#B4533A]">Couldn’t save. The server may be waking up, so please try again.</Text>}
+          {error && <Text accessibilityRole="alert" className="mt-3 font-body text-sm text-danger">Couldn’t save. The server may be waking up, so please try again.</Text>}
         </ScrollView>
         <View className="px-6 pb-6">
           <Button label="Save check-in" onPress={save} disabled={mood === null} loading={state === "saving"} />

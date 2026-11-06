@@ -9,6 +9,7 @@ import { api } from "@/lib/api";
 import { localDate } from "@/lib/date";
 import { K_ANSWERS, useSession } from "@/lib/session";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import { colors } from "@/theme/tokens";
 
 async function saveProfile() {
   try {
@@ -73,10 +74,10 @@ export default function SignIn() {
           )}
 
           <View className="mt-6 gap-3">
-            <TextInput accessibilityLabel="Email" value={email} onChangeText={setEmail} placeholder="Email" placeholderTextColor="#9AA5A0" autoCapitalize="none" keyboardType="email-address" autoComplete="email" className="min-h-[56px] rounded-card border border-line bg-card px-4 font-body text-base text-ink" />
-            <TextInput accessibilityLabel="Password" value={password} onChangeText={setPassword} placeholder="Password (6+ characters)" placeholderTextColor="#9AA5A0" secureTextEntry autoComplete="password" className="min-h-[56px] rounded-card border border-line bg-card px-4 font-body text-base text-ink" />
+            <TextInput accessibilityLabel="Email" value={email} onChangeText={setEmail} placeholder="Email" placeholderTextColor={colors.muted} autoCapitalize="none" keyboardType="email-address" autoComplete="email" className="min-h-[56px] rounded-card border border-line bg-card px-4 font-body text-base text-ink" />
+            <TextInput accessibilityLabel="Password" value={password} onChangeText={setPassword} placeholder="Password (6+ characters)" placeholderTextColor={colors.muted} secureTextEntry autoComplete="password" className="min-h-[56px] rounded-card border border-line bg-card px-4 font-body text-base text-ink" />
           </View>
-          {!!error && <Text accessibilityRole="alert" className="mt-3 font-body text-sm text-[#B4533A]">{error}</Text>}
+          {!!error && <Text accessibilityRole="alert" className="mt-3 font-body text-sm text-danger">{error}</Text>}
 
           <View className="mt-5 gap-3">
             <Button label={mode === "up" ? "Create account" : "Sign in"} onPress={submit} loading={busy === "email"} disabled={!configured || !valid} />

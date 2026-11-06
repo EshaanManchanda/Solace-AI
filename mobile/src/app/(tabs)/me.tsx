@@ -9,11 +9,12 @@ import { api } from "@/lib/api";
 import { K_ANSWERS, useSession } from "@/lib/session";
 import { supabase } from "@/lib/supabase";
 import { tap } from "@/components/ui";
+import { colors } from "@/theme/tokens";
 
 function Row({ glyph, title, sub, onPress }: { glyph: IconName; title: string; sub: string; onPress: () => void }) {
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={title} onPress={() => { tap(); onPress(); }} className="min-h-[68px] flex-row items-center gap-4 rounded-card border border-line bg-card px-4 active:opacity-70">
-      <Icon name={glyph} color="#5E8470" size={24} />
+      <Icon name={glyph} color={colors.sageDark} size={24} />
       <View className="flex-1 py-3">
         <Text className="font-medium text-base text-ink">{title}</Text>
         <Text className="font-body text-sm text-muted">{sub}</Text>
@@ -62,7 +63,7 @@ export default function Me() {
             <Text className="font-medium text-base text-ink">Let Sol remember my check-ins</Text>
             <Text className="font-body text-sm text-muted">Sol uses your recent moods to reply more personally. You’re in control.</Text>
           </View>
-          <Switch accessibilityLabel="Let Sol remember my check-ins" value={memory} onValueChange={toggleMemory} trackColor={{ true: "#7FA38B", false: "#EAE3DA" }} />
+          <Switch accessibilityLabel="Let Sol remember my check-ins" value={memory} onValueChange={toggleMemory} trackColor={{ true: colors.sage, false: colors.line }} />
         </View>
 
         {supabase && <Row glyph="logout" title="Sign out" sub="" onPress={signOut} />}
