@@ -12,7 +12,7 @@ Home (greeting, streak card, week strip, cheer, affirmation), Journey (week + st
 - [x] P3 Sol tab empty state: bare line of text plus a large blank area. Add a gentle prompt row ("Rough day?", "Can't sleep?") that opens a chat.
 - [x] P4 Breathe "Ready?": flat circles. Let the orb breathe slowly while idle (gate on reduced motion).
 - [ ] P5 Calm hub: cards are plain. Small icon tint per card (sage/peach) would add warmth; low priority.
-- [x] P6 Haptics sweep: Buttons, Chips and rows all buzz; added tap on reminder Remove. Error states: Home ok; Journey fixed (was showing fake zeros, no retry). Sol tab ok. Other 7 screens checked, no gaps. Still unchecked: intro, questions, sign-in, chat history, meditate, memory, stopwatch.
+- [x] P6 Haptics sweep: Buttons, Chips and rows all buzz; added tap on reminder Remove. Error states: Home ok; Journey fixed (was showing fake zeros, no retry). Sol tab ok. Other 7 screens checked, no gaps. Intro, questions, sign-in checked, fine. Still unchecked: chat history list, meditate, memory, stopwatch. 7 Nov: server 41/41, android export ok.
 
 ## Not a bug (found while auditing)
 The API container was stale (older than the badge commit), so badges showed all locked. `docker compose restart api` fixed it. After editing server code, restart the API before recording.
