@@ -5,9 +5,12 @@ import Animated from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Icon, type IconName } from "@/components/icons";
 import { Sol } from "@/components/sol";
-import { Button, PressScale, Skeleton, rise, tap } from "@/components/ui";
+import { Button, Chip, PressScale, Skeleton, rise, tap } from "@/components/ui";
 import { api } from "@/lib/api";
+import { startChatWith } from "@/lib/share-with-sol";
 import { colors } from "@/theme/tokens";
+
+const STARTERS = ["I’m having a rough day", "I can’t sleep", "I feel anxious", "I just need to talk", "I’m feeling okay today"];
 
 type Conv = { id: string; title: string; updated_at: string };
 
@@ -69,7 +72,16 @@ export default function SolTab() {
           keyExtractor={(c) => c.id}
           contentContainerClassName="gap-2 px-4 pb-6"
           ListHeaderComponent={convs.length ? <Text className="px-2 pb-1 font-bold text-sm text-muted">RECENT</Text> : null}
-          ListEmptyComponent={!error ? <Text className="px-6 pt-6 text-center font-body text-base text-muted">No conversations yet. Say hello to Sol.</Text> : null}
+          ListEmptyComponent={!error ? (
+            <View className="items-center px-2 pt-4">
+              <Text className="font-body text-base text-muted">Not sure where to start? Try one:</Text>
+              <View className="mt-3 flex-row flex-wrap justify-center gap-2">
+                {STARTERS.map((s) => (
+                  <Chip key={s} label={s} selected={false} onPress={() => startChatWith(s, router)} />
+                ))}
+              </View>
+            </View>
+          ) : null}
           renderItem={({ item, index }) => (
             // The delete button is a sibling of the row button, not a child: nested <button>s are invalid HTML on web.
             <Animated.View entering={rise(Math.min(index, 6))} className="min-h-[64px] flex-row items-center rounded-card border border-line bg-card pr-1">

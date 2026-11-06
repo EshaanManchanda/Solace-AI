@@ -10,6 +10,12 @@ export const takeSeed = () => {
   return t;
 };
 
+/** Opens a new chat whose first message is a canned starter line the app wrote (nothing private, so no warning). */
+export function startChatWith(text: string, router: { push: (href: any) => void }) {
+  pending = text;
+  return startChat(router);
+}
+
 export function askSolAbout(text: string, router: { push: (href: any) => void }) {
   Alert.alert(
     "Ask Sol about this?",
