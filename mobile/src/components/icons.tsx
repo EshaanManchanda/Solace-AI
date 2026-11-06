@@ -11,7 +11,7 @@ export type IconName = keyof typeof PATHS;
 
 export function Icon({ name, color, size = 24, filled = false }: { name: IconName; color: string; size?: number; filled?: boolean }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" accessibilityElementsHidden importantForAccessibility="no">
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>
       {PATHS[name].map((d) => (
         <Path key={d} d={d} stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" fill={filled && name !== "sprout" ? color : "none"} fillOpacity={0.18} />
       ))}
