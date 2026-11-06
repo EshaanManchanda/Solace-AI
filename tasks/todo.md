@@ -63,3 +63,13 @@ Deadline: Tue 10 Nov 11:59 AM. Feature freeze: Mon 2 PM.
 
 ## Strategy
 - [x] COMPETITORS.md: competitor profiles, feature matrix, our edge, gaps, roadmap (competitor prices and some matrix cells unverified; re-check before pitching)
+
+## Roadmap (details in tasks/plan-roadmap.md)
+Bucket A, before the freeze (Mon 9 Nov 2 PM):
+- [ ] R1 Private friend chat (= V3-V5 above)
+- [ ] R2 Mood-matched affirmations ("Another one", "Keep this" into the vault)
+- [ ] R3 Calm hub + nature sounds (= C1-C2)
+- [ ] R4 Meditation timer (= C3; cut first)
+- [ ] R5 Native multicolour icon/splash, H4 polish, cloud schema re-run, real-phone pass, APK
+Bucket B, after the hackathon:
+- [ ] R6 Hindi  - [ ] R7 On-device mood insights  - [ ] R8 Weekly opt-in AI reflection  - [ ] R9 App lock  - [ ] R10 Data export
