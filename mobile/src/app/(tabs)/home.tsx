@@ -2,10 +2,10 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
-import Animated, { FadeInDown, useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
+import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
-import { Button, PressScale, tap } from "@/components/ui";
+import { Button, PressScale, rise, tap } from "@/components/ui";
 import { api } from "@/lib/api";
 import { startChat } from "@/lib/chat";
 import { localDate } from "@/lib/date";
@@ -50,7 +50,7 @@ function XpBar({ progress, label }: { progress: number; label: string }) {
   );
 }
 
-const enter = (i: number) => FadeInDown.delay(i * 80).springify().stiffness(200).damping(24);
+const enter = rise;
 
 export default function Home() {
   const router = useRouter();

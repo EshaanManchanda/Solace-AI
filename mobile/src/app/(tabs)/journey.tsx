@@ -1,9 +1,10 @@
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
-import { ActivityIndicator, ScrollView, Text, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
+import Animated from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
-import { Button } from "@/components/ui";
+import { Button, Skeleton, rise } from "@/components/ui";
 import { api } from "@/lib/api";
 import { localDate } from "@/lib/date";
 import { MOODS } from "@/lib/moods";
@@ -51,7 +52,11 @@ export default function Journey() {
         <Text className="mt-1 font-body text-base text-muted">Small moments, noticed.</Text>
 
         {checkins === null ? (
-          <View className="items-center pt-16"><ActivityIndicator color="#5E8470" /></View>
+          <View accessibilityLabel="Loading your journey" className="gap-4 pt-5">
+            <Skeleton className="h-36" />
+            <View className="flex-row gap-3"><Skeleton className="h-20 flex-1" /><Skeleton className="h-20 flex-1" /><Skeleton className="h-20 flex-1" /></View>
+            <Skeleton className="h-24" />
+          </View>
         ) : (
           <>
             {error && (
@@ -60,7 +65,7 @@ export default function Journey() {
               </Text>
             )}
 
-            <View className="mt-5 rounded-sheet bg-card p-5">
+            <Animated.View entering={rise(0)} className="mt-5 rounded-sheet bg-card p-5">
               <Text className="font-bold text-xs tracking-widest text-muted">THIS WEEK</Text>
               <View className="mt-4 flex-row justify-between">
                 {week.map((d) => {
@@ -77,9 +82,9 @@ export default function Journey() {
                   );
                 })}
               </View>
-            </View>
+            </Animated.View>
 
-            <View className="mt-4 flex-row gap-3">
+            <Animated.View entering={rise(1)} className="mt-4 flex-row gap-3">
               {[
                 { v: stats?.streak ?? 0, l: "day streak" },
                 { v: stats?.level ?? 1, l: "level" },
@@ -90,7 +95,7 @@ export default function Journey() {
                   <Text className="font-body text-sm text-muted">{s.l}</Text>
                 </View>
               ))}
-            </View>
+            </Animated.View>
 
             {(checkins?.length ?? 0) === 0 && !error && (
               <View className="mt-6 items-center rounded-sheet bg-peach-soft p-6">
@@ -101,14 +106,14 @@ export default function Journey() {
             )}
 
             <Text className="mb-2 mt-6 font-heading text-xl text-ink">Milestones</Text>
-            <View className="flex-row flex-wrap justify-between gap-y-3">
+            <Animated.View entering={rise(2)} className="flex-row flex-wrap justify-between gap-y-3">
               {badges.map((b) => (
                 <View key={b.title} accessible accessibilityLabel={`${b.title}, ${b.got ? "earned" : "locked"}`} className={`w-[48.5%] flex-row items-center gap-3 rounded-card border p-3 ${b.got ? "border-sage/40 bg-sage-soft" : "border-line bg-card"}`}>
                   <Text className={`text-2xl ${b.got ? "" : "opacity-30"}`}>{b.glyph}</Text>
                   <Text className={`flex-1 font-medium text-sm ${b.got ? "text-ink" : "text-muted"}`}>{b.title}</Text>
                 </View>
               ))}
-            </View>
+            </Animated.View>
 
             {noted.length > 0 && (
               <>

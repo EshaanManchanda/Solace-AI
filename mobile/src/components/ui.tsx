@@ -1,7 +1,7 @@
 import * as Haptics from "expo-haptics";
 import { type ReactNode, useEffect } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from "react-native-reanimated";
+import Animated, { FadeInDown, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSpring, withTiming } from "react-native-reanimated";
 
 export const tap = () => Haptics.selectionAsync().catch(() => {});
 export const success = () => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
@@ -109,4 +109,18 @@ export function Dots({ count, index }: { count: number; index: number }) {
       ))}
     </View>
   );
+}
+
+/** Shared staggered entrance: spring, y 16 -> 0, 80ms apart. */
+export const rise = (i = 0) => FadeInDown.delay(i * 80).springify().stiffness(200).damping(24);
+
+/** Pulsing placeholder block for loading states (opacity only; static under reduced motion). */
+export function Skeleton({ className = "" }: { className?: string }) {
+  const reduce = useReducedMotion();
+  const o = useSharedValue(0.5);
+  useEffect(() => {
+    if (!reduce) o.value = withRepeat(withTiming(1, { duration: 900 }), -1, true);
+  }, [reduce, o]);
+  const style = useAnimatedStyle(() => ({ opacity: o.value }));
+  return <Animated.View style={style} className={`rounded-card bg-sage-soft ${className}`} />;
 }

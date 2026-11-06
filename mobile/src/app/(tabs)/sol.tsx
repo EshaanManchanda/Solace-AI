@@ -1,9 +1,10 @@
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
-import { ActivityIndicator, Alert, FlatList, Pressable, Text, View } from "react-native";
+import { Alert, FlatList, Pressable, Text, View } from "react-native";
+import Animated from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
-import { Button, tap } from "@/components/ui";
+import { Button, PressScale, Skeleton, rise, tap } from "@/components/ui";
 import { api } from "@/lib/api";
 
 type Conv = { id: string; title: string; updated_at: string };
@@ -59,7 +60,7 @@ export default function SolTab() {
         </Text>
       )}
       {convs === null ? (
-        <View className="flex-1 items-center pt-8"><ActivityIndicator color="#5E8470" /></View>
+        <View accessibilityLabel="Loading conversations" className="gap-2 px-4"><Skeleton className="h-16" /><Skeleton className="h-16" /><Skeleton className="h-16" /></View>
       ) : (
         <FlatList
           data={convs}
@@ -67,21 +68,23 @@ export default function SolTab() {
           contentContainerClassName="gap-2 px-4 pb-6"
           ListHeaderComponent={convs.length ? <Text className="px-2 pb-1 font-bold text-sm text-muted">RECENT</Text> : null}
           ListEmptyComponent={!error ? <Text className="px-6 pt-6 text-center font-body text-base text-muted">No conversations yet. Say hello to Sol.</Text> : null}
-          renderItem={({ item }) => (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={`${item.title}, ${when(item.updated_at)}`}
-              onPress={() => { tap(); router.push(`/chat/${item.id}`); }}
-              className="min-h-[64px] flex-row items-center rounded-card border border-line bg-card px-4 active:opacity-70"
-            >
-              <View className="flex-1 py-3">
-                <Text numberOfLines={1} className="font-medium text-base text-ink">{item.title}</Text>
-                <Text className="mt-0.5 font-body text-sm text-muted">{when(item.updated_at)}</Text>
-              </View>
-              <Pressable accessibilityRole="button" accessibilityLabel={`Delete ${item.title}`} onPress={() => remove(item)} className="h-11 w-11 items-center justify-center">
-                <Text className="text-lg text-muted">🗑</Text>
-              </Pressable>
-            </Pressable>
+          renderItem={({ item, index }) => (
+            <Animated.View entering={rise(Math.min(index, 6))}>
+              <PressScale
+                accessibilityLabel={`${item.title}, ${when(item.updated_at)}`}
+                onPress={() => { tap(); router.push(`/chat/${item.id}`); }}
+                className="min-h-[64px] rounded-card border border-line bg-card"
+                inner="min-h-[64px] flex-row items-center px-4"
+              >
+                <View className="flex-1 py-3">
+                  <Text numberOfLines={1} className="font-medium text-base text-ink">{item.title}</Text>
+                  <Text className="mt-0.5 font-body text-sm text-muted">{when(item.updated_at)}</Text>
+                </View>
+                <Pressable accessibilityRole="button" accessibilityLabel={`Delete ${item.title}`} onPress={() => remove(item)} className="h-11 w-11 items-center justify-center">
+                  <Text className="text-lg text-muted">🗑</Text>
+                </Pressable>
+              </PressScale>
+            </Animated.View>
           )}
         />
       )}
