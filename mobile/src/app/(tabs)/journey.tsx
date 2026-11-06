@@ -64,11 +64,14 @@ export default function Journey() {
         ) : (
           <>
             {error && (
-              <Text accessibilityRole="alert" className="mt-3 font-body text-sm text-muted">
-                Can’t reach Sol right now. If the server is waking up, pull back to this tab in a few seconds.
-              </Text>
+              <View className="mt-5 items-center rounded-sheet bg-card p-6">
+                <Sol size={90} level={1} />
+                <Text accessibilityRole="alert" className="mt-3 text-center font-body text-base text-muted">Can’t load your journey right now. Sol may be waking up.</Text>
+                <View className="mt-4 self-stretch"><Button variant="soft" label="Try again" onPress={() => { setCheckins(null); load(); }} /></View>
+              </View>
             )}
 
+            {!error && <>
             <Animated.View entering={rise(0)} className="mt-5 rounded-sheet bg-card p-5">
               <Text className="font-bold text-xs tracking-widest text-muted">THIS WEEK</Text>
               <View className="mt-4 flex-row justify-between">
@@ -116,7 +119,7 @@ export default function Journey() {
               </ScrollView>
             </Animated.View>
 
-            {(checkins?.length ?? 0) === 0 && !error && (
+            {(checkins?.length ?? 0) === 0 && (
               <View className="mt-6 items-center rounded-sheet bg-peach-soft p-6">
                 <Sol size={90} level={1} />
                 <Text className="mt-3 text-center font-heading text-xl text-ink">Your story starts with one check-in</Text>
@@ -137,6 +140,7 @@ export default function Journey() {
                 </View>
               </>
             )}
+            </>}
           </>
         )}
       </ScrollView>

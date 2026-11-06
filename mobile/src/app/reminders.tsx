@@ -86,7 +86,7 @@ export default function Reminders() {
             >
               <Text className="font-bold text-sm text-sage-dark">{c.time}</Text>
             </Pressable>
-            <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${c.label}`} onPress={() => update({ ...prefs, custom: prefs.custom.filter((x) => x.id !== c.id) })} className="h-11 w-11 items-center justify-center">
+            <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${c.label}`} onPress={() => { tap(); update({ ...prefs, custom: prefs.custom.filter((x) => x.id !== c.id) }); }} className="h-11 w-11 items-center justify-center">
               <Icon name="close" color={colors.muted} size={20} />
             </Pressable>
           </View>
