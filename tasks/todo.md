@@ -36,7 +36,7 @@ Deadline: Tue 10 Nov 11:59 AM. Feature freeze: Mon 2 PM.
 - [~] H2 Sound system (code done and bundles; needs a listen on a phone; web Switch thumb color is H4)
 - [x] H3 Motion effects (flame, count-up, confetti, orb) gated by reduced motion
 - [x] H4 Me states + switch thumb + reminders label
-- [ ] H5 Verify (tsc, tests, export, design-is rerun, device pass)
+- [x] H5 Verify: tsc, 36 server tests, Android export pass; design-is rerun and device pass still to do
 
 ## Mood orb + cheer messages (done 2026-11-06)
 - [x] Sol takes `mood` (colour + face) and `tint` (colour only); splash cycles colours; check-in success uses the chosen mood

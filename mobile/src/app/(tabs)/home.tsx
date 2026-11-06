@@ -224,7 +224,16 @@ export default function Home() {
           <View className="mt-3 self-start"><Button label={tip.cta} onPress={() => (tip.to === "chat" ? startChat(router) : router.push(tip.to))} /></View>
         </Animated.View>
 
-        <Animated.View entering={enter(2)} className="mt-5 flex-row flex-wrap justify-between gap-y-3">
+        <Animated.View entering={enter(2)} className="mt-5 rounded-sheet border border-line bg-card p-5">
+          <Text className="font-bold text-xs tracking-widest text-muted">TODAY’S AFFIRMATION</Text>
+          <Text accessibilityLiveRegion="polite" className="mt-2 font-heading text-2xl leading-8 text-ink">“{aff}”</Text>
+          <View className="mt-3 flex-row gap-2">
+            <Chip label="Another one" selected={false} onPress={() => { setPickedAff(another(affList, aff, Math.random)); }} />
+            {vaultSupported && <Chip label={kept === aff ? "Kept privately" : "Keep this"} selected={kept === aff} onPress={keepAff} />}
+          </View>
+        </Animated.View>
+
+        <Animated.View entering={enter(3)} className="mt-5 flex-row flex-wrap justify-between gap-y-3">
           {actions.map((a) => (
             <PressScale
               key={a.label}
@@ -239,7 +248,7 @@ export default function Home() {
         </Animated.View>
 
         {vaultSupported && (
-          <Animated.View entering={enter(3)} className="mt-5">
+          <Animated.View entering={enter(4)} className="mt-5">
             <PressScale accessibilityLabel="Evening chat. Tell Sol about your day, privately" onPress={() => { tap(); router.push("/friend"); }} className="min-h-[72px] rounded-card border border-line bg-card" inner="flex-1 flex-row items-center gap-3 px-4">
               <Icon name="lock" color={colors.sageDark} size={22} />
               <View className="flex-1">
@@ -251,14 +260,6 @@ export default function Home() {
           </Animated.View>
         )}
 
-        <Animated.View entering={enter(4)} className="mt-5 rounded-sheet border border-line bg-card p-5">
-          <Text className="font-bold text-xs tracking-widest text-muted">TODAY’S AFFIRMATION</Text>
-          <Text accessibilityLiveRegion="polite" className="mt-2 font-heading text-2xl leading-8 text-ink">“{aff}”</Text>
-          <View className="mt-3 flex-row gap-2">
-            <Chip label="Another one" selected={false} onPress={() => { setPickedAff(another(affList, aff, Math.random)); }} />
-            {vaultSupported && <Chip label={kept === aff ? "Kept privately" : "Keep this"} selected={kept === aff} onPress={keepAff} />}
-          </View>
-        </Animated.View>
       </ScrollView>
     </SafeAreaView>
   );
