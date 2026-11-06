@@ -1,10 +1,25 @@
 import { useRouter } from "expo-router";
-import { useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useEffect, useState } from "react";
 import { Linking, Pressable, Text, View } from "react-native";
 import Animated, { FadeInUp } from "react-native-reanimated";
 import { Button, success, tap } from "./ui";
 import { api } from "@/lib/api";
 import { localDate } from "@/lib/date";
+
+/** useState that survives reloads, keyed by the tool call id. ponytail: per-device only; move to the DB if cross-device matters. */
+function usePersisted<T>(key: string | undefined, initial: T) {
+  const [v, setV] = useState<T>(initial);
+  useEffect(() => {
+    if (!key) return;
+    AsyncStorage.getItem(`solace.card.${key}`).then((r) => r && setV(JSON.parse(r))).catch(() => {});
+  }, [key]);
+  const set = (next: T) => {
+    setV(next);
+    if (key) AsyncStorage.setItem(`solace.card.${key}`, JSON.stringify(next)).catch(() => {});
+  };
+  return [v, set] as const;
+}
 
 function Card({ tone = "sage", children }: { tone?: "sage" | "peach"; children: React.ReactNode }) {
   return (
@@ -48,13 +63,15 @@ export function ReflectionCard({ prompt }: { prompt: string }) {
   );
 }
 
-export function ChallengeCard({ title, detail }: { title: string; detail: string }) {
-  const [state, setState] = useState<"idle" | "saving" | "done" | "error">("idle");
+export function ChallengeCard({ id, title, detail }: { id?: string; title: string; detail: string }) {
+  const [saved, setSaved] = usePersisted(id, false);
+  const [busy, setBusy] = useState<"idle" | "saving" | "error">("idle");
+  const state = saved ? "done" : busy;
   const done = () => {
-    setState("saving");
+    setBusy("saving");
     api("/activities", { method: "POST", body: { type: "challenge", local_date: localDate() } })
-      .then(() => { success(); setState("done"); })
-      .catch(() => setState("error"));
+      .then(() => { success(); setSaved(true); })
+      .catch(() => setBusy("error"));
   };
   return (
     <Card>
@@ -72,8 +89,8 @@ export function ChallengeCard({ title, detail }: { title: string; detail: string
   );
 }
 
-export function PlanCard({ title, steps }: { title: string; steps: string[] }) {
-  const [ticked, setTicked] = useState<number[]>([]);
+export function PlanCard({ id, title, steps }: { id?: string; title: string; steps: string[] }) {
+  const [ticked, setTicked] = usePersisted<number[]>(id, []);
   return (
     <Card tone="peach">
       <Text className="font-body text-xs uppercase tracking-widest text-muted">A gentle plan</Text>
@@ -86,7 +103,7 @@ export function PlanCard({ title, steps }: { title: string; steps: string[] }) {
             accessibilityRole="checkbox"
             accessibilityState={{ checked: on }}
             accessibilityLabel={st}
-            onPress={() => { tap(); setTicked((t) => (on ? t.filter((x) => x !== i) : [...t, i])); }}
+            onPress={() => { tap(); setTicked(on ? ticked.filter((x) => x !== i) : [...ticked, i]); }}
             className="min-h-[44px] flex-row items-center gap-3"
           >
             <View className={`h-6 w-6 items-center justify-center rounded-full border ${on ? "border-sage-dark bg-sage-dark" : "border-line bg-card"}`}>

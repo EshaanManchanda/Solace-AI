@@ -148,11 +148,11 @@ function Message({ message, live }: { message: UIMessage; live: boolean }) {
       }
       if (part.type === "tool-suggestChallenge" && "output" in part && part.output) {
         const o = part.output as { title: string; detail: string };
-        return <ChallengeCard key={i} title={o.title} detail={o.detail} />;
+        return <ChallengeCard key={i} id={"toolCallId" in part ? part.toolCallId : undefined} title={o.title} detail={o.detail} />;
       }
       if (part.type === "tool-suggestPlan" && "output" in part && part.output) {
         const o = part.output as { title: string; steps: string[] };
-        return <PlanCard key={i} title={o.title} steps={o.steps} />;
+        return <PlanCard key={i} id={"toolCallId" in part ? part.toolCallId : undefined} title={o.title} steps={o.steps} />;
       }
       if (part.type === "tool-suggestWellbeingCheck" && "output" in part && part.output) {
         return <WellbeingCard key={i} reason={(part.output as { reason?: string }).reason} />;
