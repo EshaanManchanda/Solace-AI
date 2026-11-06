@@ -62,7 +62,20 @@ export default function Calm() {
           </Text>
         </View>
 
-        <Text className="font-heading text-xl text-ink">Nature sounds</Text>
+        <PressScale
+          accessibilityLabel="Meditation timer. A quiet timed sit"
+          onPress={() => router.push("/meditate")}
+          className="min-h-[64px] rounded-card border border-line bg-card"
+          inner="flex-1 flex-row items-center gap-3 px-4"
+        >
+          <View className="flex-1">
+            <Text className="font-medium text-base text-ink">Meditation timer</Text>
+            <Text className="font-body text-sm text-muted">1 to 10 quiet minutes, with a soft chime</Text>
+          </View>
+          <Icon name="chevron" color={colors.muted} size={20} />
+        </PressScale>
+
+        <Text className="mt-1 font-heading text-xl text-ink">Nature sounds</Text>
         {SOUNDS.map((s, i) => {
           const on = playing === s.id;
           return (
