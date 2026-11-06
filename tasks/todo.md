@@ -18,7 +18,7 @@ Deadline: Tue 10 Nov 11:59 AM. Feature freeze: Mon 2 PM.
 - [x] T7 Breathe (4 cycles, haptics, XP)
 - [x] T6 Home dashboard (/stats: level, XP, streak)
 - [x] T9 Chat history (view/continue/new/delete)
-- [~] T10 (cards + crisis done; quick-reply chips are starters only) Tool cards + two-layer safety
+- [x] T10 Tool cards + two-layer safety (verified live with Gemini; crisis path verified)
 - [ ] Checkpoint C
 
 ## Phase 3: Retention + ship (Mon)

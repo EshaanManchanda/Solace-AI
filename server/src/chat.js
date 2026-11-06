@@ -65,6 +65,16 @@ function crisisStream(originalMessages, onFinish) {
   });
 }
 
+const WINDOW_MS = 60_000;
+const MAX_PER_WINDOW = 20; // protects the free Gemini quota from loops/abuse; plenty for a human
+const hits = new Map();
+export function tooMany(userId, now = Date.now()) {
+  const recent = (hits.get(userId) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(userId, recent);
+  return recent.length > MAX_PER_WINDOW;
+}
+
 /** store: { context(req) -> {profile, checkins}, save(req, conversationId, messages) } */
 export function chatHandler({ getModel, store }) {
   return async (req, res) => {
@@ -72,6 +82,7 @@ export function chatHandler({ getModel, store }) {
     const body = schema.safeParse(req.body);
     if (!body.success) return res.status(400).json({ error: "invalid_request" });
     const { id, messages } = body.data;
+    if (tooMany(req.user.id)) return res.status(429).json({ error: "slow_down" });
     const onFinish = ({ messages: all }) => store.save(req, id, all).catch((e) => console.error("save failed:", e.message));
     res.setHeader("X-Accel-Buffering", "no");
     res.setHeader("Cache-Control", "no-cache, no-transform");
@@ -95,7 +106,7 @@ export function chatHandler({ getModel, store }) {
     result.pipeUIMessageStreamToResponse(res, {
       originalMessages: messages,
       onFinish,
-      onError: (e) => (e?.statusCode === 429 ? "Sol is resting for a moment. Please try again shortly." : "Sol had trouble answering. Please try again."),
+      onError: (e) => (console.error("chat model error:", e?.name, e?.statusCode, String(e?.message ?? e).slice(0, 400), String(e?.responseBody ?? e?.cause ?? "").slice(0, 400)), e?.statusCode === 429 ? "Sol is resting for a moment. Please try again shortly." : "Sol had trouble answering. Please try again."),
     });
   };
 }

@@ -1,9 +1,9 @@
 import cors from "cors";
 import express from "express";
 import { z } from "zod";
-import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { requireAuth } from "./auth.js";
 import { chatHandler } from "./chat.js";
+import { buildModel } from "./model.js";
 import { config, isGeminiConfigured, isSupabaseConfigured } from "./config.js";
 import { buildDemoSeed } from "./seed.js";
 import { computeStats, XP } from "./stats.js";
@@ -30,7 +30,7 @@ const schemas = {
 const bad = (res, e) => res.status(400).json({ error: "invalid_request", details: e.issues?.map((i) => i.path.join(".")) });
 const fail = (res, error) => (error ? (console.error(error.message), res.status(500).json({ error: "server_error" })) : null);
 
-const defaultModel = () => (isGeminiConfigured() ? createGoogleGenerativeAI({ apiKey: config().geminiKey })("gemini-2.5-flash") : null);
+const defaultModel = () => buildModel(config());
 
 export function createApp({ verify, getModel = defaultModel, store = supabaseStore } = {}) {
   const app = express();

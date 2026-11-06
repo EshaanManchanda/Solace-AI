@@ -98,3 +98,45 @@ test("503 when the model isn't configured", async () => {
     process.env = saveEnv;
   }
 });
+
+test("withFallback uses the next model when the first fails before streaming", async () => {
+  const { withFallback } = await import("../src/model.js");
+  const { streamText } = await import("ai");
+  const down = new MockLanguageModelV3({ modelId: "down", doStream: async () => { throw Object.assign(new Error("high demand"), { statusCode: 503 }); } });
+  const calls = { n: 0 };
+  const result = streamText({ model: withFallback([down, fakeModel(calls)]), prompt: "hi", maxRetries: 0 });
+  assert.match(await result.text, /breathe together/);
+  assert.equal(calls.n, 1);
+});
+
+test("withFallback abandons a model that hangs before responding", async () => {
+  const { withFallback } = await import("../src/model.js");
+  const { streamText } = await import("ai");
+  const hang = new MockLanguageModelV3({
+    modelId: "hang",
+    doStream: ({ abortSignal }) => new Promise((_, reject) => abortSignal.addEventListener("abort", () => reject(new Error("aborted")))),
+  });
+  const calls = { n: 0 };
+  const t0 = Date.now();
+  const result = streamText({ model: withFallback([hang, fakeModel(calls)], 150), prompt: "hi", maxRetries: 0 });
+  assert.match(await result.text, /breathe together/);
+  assert.ok(Date.now() - t0 < 2000);
+});
+
+test("withFallback skips a model that just failed (cooldown)", async () => {
+  const { withFallback } = await import("../src/model.js");
+  const { streamText } = await import("ai");
+  const bad = { n: 0 };
+  const down = new MockLanguageModelV3({ modelId: "down2", doStream: async () => { bad.n++; throw new Error("quota"); } });
+  const model = withFallback([down, fakeModel({ n: 0 })], 1000, 60_000);
+  for (let i = 0; i < 3; i++) await streamText({ model, prompt: "hi", maxRetries: 0 }).text;
+  assert.equal(bad.n, 1);
+});
+
+test("rate limit: the 21st message in a minute is refused", async () => {
+  const { tooMany } = await import("../src/chat.js");
+  const t = Date.now();
+  for (let i = 0; i < 20; i++) assert.equal(tooMany("rl-user", t + i), false);
+  assert.equal(tooMany("rl-user", t + 21), true);
+  assert.equal(tooMany("rl-user", t + 61_000), false); // window slides
+});
