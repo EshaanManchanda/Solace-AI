@@ -7,6 +7,7 @@ import { Sol } from "@/components/sol";
 import { CrisisCard } from "@/components/tool-cards";
 import { Button, Skeleton } from "@/components/ui";
 import { isCrisis } from "@/lib/crisis";
+import { askSolAbout } from "@/lib/share-with-sol";
 import { vault, vaultInsecureDev, vaultSupported } from "@/lib/vault";
 import type { Entry } from "@/lib/vault-core";
 import { colors } from "@/theme/tokens";
@@ -141,6 +142,9 @@ export default function PrivateSpace() {
                     </Pressable>
                   </View>
                   <Text className="font-body text-base leading-6 text-ink">{e.text}</Text>
+                  <Pressable accessibilityRole="button" accessibilityLabel="Ask Sol about this note" onPress={() => askSolAbout(e.text, router)} className="mt-2 min-h-[44px] self-start justify-center">
+                    <Text className="font-medium text-sm text-sage-dark">Ask Sol about this</Text>
+                  </Pressable>
                 </View>
               ))
             )}

@@ -55,10 +55,10 @@ Deadline: Tue 10 Nov 11:59 AM. Feature freeze: Mon 2 PM.
 ## Private friend (details in tasks/plan-vault.md) - BUILD FIRST (user decision)
 - [x] V1 Crypto + vault core (tests first)
 - [x] V2 Private space screen
-- [ ] V3 Daily "how was your day" friend chat (local)
-- [ ] V4 Opt-in "Ask Sol about this" (warned)
-- [ ] V5 Evening reminder
-- [ ] V6 Privacy verification (no network carries vault text)
+- [x] V3 Daily "how was your day" friend chat (local)
+- [x] V4 Opt-in "Ask Sol about this" (warned)
+- [x] V5 Evening reminder
+- [ ] V6 Privacy verification (browser run for /friend passed; real-phone SecureStore + optional app lock still open)
 - Note: V2 checked in a browser via a dev-only insecure stand-in (private.tsx shows a red warning there); still needs a real-phone check of SecureStore. Privacy e2e (no network carries the note, storage is ciphertext, survives reload) passed in the browser run.
 
 ## Strategy
@@ -66,7 +66,7 @@ Deadline: Tue 10 Nov 11:59 AM. Feature freeze: Mon 2 PM.
 
 ## Roadmap (details in tasks/plan-roadmap.md)
 Bucket A, before the freeze (Mon 9 Nov 2 PM):
-- [ ] R1 Private friend chat (= V3-V5 above)
+- [x] R1 Private friend chat (= V3-V5 above)
 - [ ] R2 Mood-matched affirmations ("Another one", "Keep this" into the vault)
 - [ ] R3 Calm hub + nature sounds (= C1-C2)
 - [ ] R4 Meditation timer (= C3; cut first)

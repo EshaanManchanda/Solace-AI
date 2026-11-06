@@ -12,6 +12,7 @@ import { startChat } from "@/lib/chat";
 import { type Cheer, isLow, loadCheers, pick } from "@/lib/cheers";
 import { localDate } from "@/lib/date";
 import { K_ANSWERS } from "@/lib/session";
+import { vaultSupported } from "@/lib/vault";
 import { colors } from "@/theme/tokens";
 
 type Stats = { xp: number; level: number; levelProgress: number; streak: number; checkedInToday: boolean };
@@ -189,7 +190,20 @@ export default function Home() {
           ))}
         </Animated.View>
 
-        <Animated.View entering={enter(3)} className="mt-5 rounded-sheet border border-line bg-card p-5">
+        {vaultSupported && (
+          <Animated.View entering={enter(3)} className="mt-5">
+            <PressScale accessibilityLabel="Evening chat. Tell Sol about your day, privately" onPress={() => { tap(); router.push("/friend"); }} className="min-h-[72px] flex-row items-center gap-3 rounded-card border border-line bg-card px-4">
+              <Icon name="lock" color={colors.sageDark} size={22} />
+              <View className="flex-1">
+                <Text className="font-medium text-base text-ink">How was your day?</Text>
+                <Text className="font-body text-sm text-muted">Tell Sol. It stays on this phone.</Text>
+              </View>
+              <Icon name="chevron" color={colors.muted} size={20} />
+            </PressScale>
+          </Animated.View>
+        )}
+
+        <Animated.View entering={enter(4)} className="mt-5 rounded-sheet border border-line bg-card p-5">
           <Text className="font-bold text-xs tracking-widest text-muted">TODAY’S AFFIRMATION</Text>
           <Text className="mt-2 font-heading text-2xl leading-8 text-ink">“{affirmationOfDay()}”</Text>
         </Animated.View>

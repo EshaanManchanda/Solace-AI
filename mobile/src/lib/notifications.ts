@@ -9,13 +9,14 @@ const K_PREFS = "solace.reminders";
 
 export type Slot = { on: boolean; time: string }; // "HH:MM"
 export type Custom = { id: string; label: string; time: string };
-export type Prefs = { checkin: Slot; affirmation: Slot; breathe: Slot; selfcare: Slot; custom: Custom[] };
+export type Prefs = { checkin: Slot; affirmation: Slot; breathe: Slot; selfcare: Slot; evening: Slot; custom: Custom[] };
 
 export const DEFAULT_PREFS: Prefs = {
   checkin: { on: false, time: "09:00" },
   affirmation: { on: false, time: "08:00" },
   breathe: { on: false, time: "15:00" },
   selfcare: { on: false, time: "20:00" },
+  evening: { on: false, time: "20:00" },
   custom: [],
 };
 
@@ -25,6 +26,7 @@ const COPY = {
   affirmation: { title: "A little note from Sol", body: "Your affirmation for today is ready.", url: "/(tabs)/home" },
   breathe: { title: "Time for a slow breath", body: "Four gentle cycles. You’ve earned the pause.", url: "/breathe" },
   selfcare: { title: "Be kind to yourself tonight", body: "Water, stretch, or a few words with Sol.", url: "/(tabs)/sol" },
+  evening: { title: "How was your day?", body: "A few private words with Sol. They stay on this phone.", url: "/friend" },
 } as const;
 
 Notifications.setNotificationHandler({
@@ -65,13 +67,13 @@ const hm = (t: string) => {
 export async function applyPrefs(prefs: Prefs): Promise<boolean> {
   await AsyncStorage.setItem(K_PREFS, JSON.stringify(prefs)).catch(() => {});
   api("/reminders", { method: "PUT", body: prefs }).catch(() => {}); // best-effort sync
-  const anyOn = (["checkin", "affirmation", "breathe", "selfcare"] as const).some((k) => prefs[k].on) || prefs.custom.length > 0;
+  const anyOn = (["checkin", "affirmation", "breathe", "selfcare", "evening"] as const).some((k) => prefs[k].on) || prefs.custom.length > 0;
   await Notifications.cancelAllScheduledNotificationsAsync();
   if (!anyOn) return true;
   if (!(await ensureNotificationsReady())) return false;
 
   const daily = (time: string) => ({ type: Notifications.SchedulableTriggerInputTypes.DAILY, ...hm(time), channelId: CHANNEL }) as const;
-  for (const k of ["checkin", "affirmation", "breathe", "selfcare"] as const) {
+  for (const k of ["checkin", "affirmation", "breathe", "selfcare", "evening"] as const) {
     if (!prefs[k].on) continue;
     const c = COPY[k];
     await Notifications.scheduleNotificationAsync({ content: { title: c.title, body: c.body, data: { url: c.url } }, trigger: daily(prefs[k].time) });

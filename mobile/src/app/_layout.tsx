@@ -28,6 +28,8 @@ function Routes() {
       <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
       <Stack.Screen name="chat/[id]" options={{ animation: "slide_from_right" }} />
       <Stack.Screen name="reminders" options={{ animation: "slide_from_right" }} />
+      <Stack.Screen name="private" options={{ animation: "slide_from_right" }} />
+      <Stack.Screen name="friend" options={{ animation: "slide_from_right" }} />
       <Stack.Screen name="resources" options={{ animation: "slide_from_right" }} />
       <Stack.Screen name="checkin" options={{ presentation: "modal", animation: "slide_from_bottom" }} />
       <Stack.Screen name="breathe" options={{ presentation: "modal", animation: "slide_from_bottom" }} />

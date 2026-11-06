@@ -12,7 +12,7 @@ import { Icon } from "./icons";
 
 const STARTERS = ["I’m feeling anxious", "I’m a bit low today", "I just want to talk", "Help me wind down"];
 
-export function ChatView({ id, initial }: { id: string; initial: UIMessage[] }) {
+export function ChatView({ id, initial, seed }: { id: string; initial: UIMessage[]; seed?: string | null }) {
   const [input, setInput] = useState("");
   const scroller = useRef<ScrollView>(null);
 
@@ -22,6 +22,10 @@ export function ChatView({ id, initial }: { id: string; initial: UIMessage[] }) 
   );
   const { messages, sendMessage, status, error, clearError } = useChat({ id, messages: initial, transport });
   const busy = status === "submitted" || status === "streaming";
+  const seeded = useRef(false);
+  useEffect(() => {
+    if (seed && !seeded.current && messages.length === 0) { seeded.current = true; sendMessage({ text: seed }); }
+  }, [seed, messages.length, sendMessage]);
 
   useEffect(() => {
     scroller.current?.scrollToEnd({ animated: true });

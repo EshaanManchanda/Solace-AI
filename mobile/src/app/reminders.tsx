@@ -12,6 +12,7 @@ const ROWS = [
   { key: "affirmation", title: "Daily affirmation", sub: "A kind note from Sol" },
   { key: "breathe", title: "Breathing break", sub: "Four slow cycles" },
   { key: "selfcare", title: "Self-care", sub: "Water, stretch, wind down" },
+  { key: "evening", title: "Evening chat", sub: "“How was your day?” Stays on this phone" },
 ] as const;
 
 const HOURS = ["07:00", "08:00", "09:00", "12:00", "15:00", "18:00", "20:00", "22:00"];

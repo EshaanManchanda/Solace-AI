@@ -1,11 +1,12 @@
 import type { UIMessage } from "ai";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ChatView } from "@/components/chat-view";
 import { Button } from "@/components/ui";
 import { api } from "@/lib/api";
+import { takeSeed } from "@/lib/share-with-sol";
 import { colors } from "@/theme/tokens";
 import { Icon } from "@/components/icons";
 
@@ -16,6 +17,7 @@ export default function ChatScreen() {
   const router = useRouter();
   const [initial, setInitial] = useState<UIMessage[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const seed = useRef(takeSeed()).current;
 
   const load = () => {
     setFailed(false);
@@ -41,7 +43,7 @@ export default function ChatScreen() {
       ) : initial === null ? (
         <View className="flex-1 items-center justify-center"><ActivityIndicator color={colors.sageDark} /></View>
       ) : (
-        <ChatView id={id} initial={initial} />
+        <ChatView id={id} initial={initial} seed={seed} />
       )}
     </SafeAreaView>
   );
