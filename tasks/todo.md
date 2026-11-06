@@ -79,3 +79,4 @@ Bucket B, after the hackathon:
 - [x] A2 Tools + cards: daily challenge (+15 XP), 3-step plan, wellbeing check invite
 - [x] A3 WHO-5 wellbeing screen (/wellbeing) + "How Sol talks" on Me
 - [ ] **Re-run supabase/schema.sql** (adds challenge type, profiles.style, profiles.wellbeing)
+- [x] A4 Sol remembers label, Gentle/Direct tones, persisted plan/challenge state, Home wellbeing prompt (14-day, snoozable), Clear what Sol remembers, challenge count on Home

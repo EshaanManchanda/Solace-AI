@@ -22,6 +22,8 @@ export function computeStats(checkins, activities, today) {
     level: Math.floor(xp / LEVEL_XP) + 1,
     levelProgress: (xp % LEVEL_XP) / LEVEL_XP,
     streak,
+    challenges: activities.filter((a) => a.type === "challenge").length,
+    challengesToday: activities.filter((a) => a.type === "challenge" && a.local_date === today).length,
     checkedInToday: checkins.some((c) => c.local_date === today),
   };
 }

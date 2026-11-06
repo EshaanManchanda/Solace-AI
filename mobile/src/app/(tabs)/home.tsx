@@ -18,7 +18,7 @@ import { vault, vaultSupported } from "@/lib/vault";
 import { colors } from "@/theme/tokens";
 
 type Entry = { mood: number; emotions: string[]; note?: string | null; local_date: string };
-type Stats = { xp: number; level: number; levelProgress: number; streak: number; checkedInToday: boolean };
+type Stats = { xp: number; level: number; levelProgress: number; streak: number; checkedInToday: boolean; challenges?: number; challengesToday?: number };
 
 
 function greeting() {
@@ -189,6 +189,11 @@ export default function Home() {
               </View>
               <XpBar progress={stats.levelProgress} label={`${stats.xp} experience points`} />
               <Text className="mt-2 font-body text-sm text-muted">Level {stats.level} · {xpN} XP</Text>
+              {!!stats.challenges && (
+                <Text accessibilityLabel={`${stats.challengesToday ?? 0} challenges done today, ${stats.challenges} in total`} className="mt-1 font-body text-sm text-sage-dark">
+                  ✓ {stats.challengesToday ? `${stats.challengesToday} challenge${stats.challengesToday > 1 ? "s" : ""} done today` : "No challenge yet today"} · {stats.challenges} total
+                </Text>
+              )}
             </View>
           </Animated.View>
         )}

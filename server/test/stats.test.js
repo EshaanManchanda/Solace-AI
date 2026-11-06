@@ -30,3 +30,16 @@ test("checkedInToday flag", () => {
   assert.equal(computeStats(c("2026-11-06"), [], "2026-11-06").checkedInToday, true);
   assert.equal(computeStats(c("2026-11-05"), [], "2026-11-06").checkedInToday, false);
 });
+
+test("challenges are counted in total and for today (device-local date)", () => {
+  const acts = [
+    { type: "challenge", local_date: "2026-11-06" },
+    { type: "challenge", local_date: "2026-11-06" },
+    { type: "challenge", local_date: "2026-11-05" },
+    { type: "breathe", local_date: "2026-11-06" },
+  ];
+  const s = computeStats([], acts, "2026-11-06");
+  assert.equal(s.challenges, 3);
+  assert.equal(s.challengesToday, 2);
+  assert.equal(s.xp, 15 * 3 + 15);
+});
