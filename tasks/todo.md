@@ -60,3 +60,6 @@ Deadline: Tue 10 Nov 11:59 AM. Feature freeze: Mon 2 PM.
 - [ ] V5 Evening reminder
 - [ ] V6 Privacy verification (no network carries vault text)
 - Note: V2 checked in a browser via a dev-only insecure stand-in (private.tsx shows a red warning there); still needs a real-phone check of SecureStore. Privacy e2e (no network carries the note, storage is ciphertext, survives reload) passed in the browser run.
+
+## Strategy
+- [x] COMPETITORS.md: competitor profiles, feature matrix, our edge, gaps, roadmap (competitor prices and some matrix cells unverified; re-check before pitching)
