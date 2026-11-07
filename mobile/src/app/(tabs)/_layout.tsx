@@ -19,7 +19,7 @@ export default function TabsLayout() {
       screenListeners={{ tabPress: () => tap() }}
       screenOptions={{
         headerShown: false,
-        animation: "fade",
+        animation: "none", // tabs are peers used dozens of times a session: no transition
         tabBarActiveTintColor: colors.sageDark,
         tabBarInactiveTintColor: colors.muted,
         tabBarStyle: { backgroundColor: colors.cream, borderTopColor: colors.line, height: 60 + insets.bottom, paddingTop: 6, paddingBottom: Math.max(insets.bottom, 6) },
