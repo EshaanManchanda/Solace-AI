@@ -71,9 +71,11 @@ export default function Splash() {
         className="flex-1 items-center justify-center px-8"
       >
         <Animated.View entering={FadeIn.duration(900)} className="items-center justify-center">
-          <Animated.View
-            style={[{ position: "absolute", width: 270, height: 270, borderRadius: 135, backgroundColor: orb[tint as 1 | 2 | 3 | 4 | 5].light }, halo]}
-          />
+          <View pointerEvents="none" style={{ position: "absolute", width: 270, height: 270 }}>
+            <Animated.View style={halo}>
+              <View style={{ width: 270, height: 270, borderRadius: 135, backgroundColor: orb[tint as 1 | 2 | 3 | 4 | 5].light }} />
+            </Animated.View>
+          </View>
           <Animated.View style={pulse}>
             <Sol size={180} level={2} tint={tint} />
           </Animated.View>

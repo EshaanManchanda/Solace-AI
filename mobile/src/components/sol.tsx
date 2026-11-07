@@ -1,4 +1,5 @@
 import { useEffect, useId } from "react";
+import { View } from "react-native";
 import Animated, {
   Easing,
   useAnimatedProps,
@@ -67,7 +68,9 @@ export function Sol({ size = 120, level = 1, celebrate = false, mood = null, tin
       accessibilityLabel="Sol, your companion"
       style={{ width: size, height: size, alignItems: "center", justifyContent: "center" }}
     >
-      <Animated.View style={[{ position: "absolute", width: size, height: size }, glowStyle]}>
+      {/* static layout on a plain View, animation alone on the Animated.View: mixing them dropped the static part on the Android release build */}
+      <View pointerEvents="none" style={{ position: "absolute", width: size, height: size }}>
+       <Animated.View style={glowStyle}>
         <Svg width={size} height={size} viewBox="0 0 100 100">
           <Defs>
             <RadialGradient id={gid} cx="50%" cy="50%" r="50%">
@@ -77,7 +80,8 @@ export function Sol({ size = 120, level = 1, celebrate = false, mood = null, tin
           </Defs>
           <Circle cx="50" cy="50" r="50" fill={`url(#${gid})`} />
         </Svg>
-      </Animated.View>
+       </Animated.View>
+      </View>
       <Animated.View style={body}>
         <Svg width={size * 0.64} height={size * 0.64} viewBox="0 0 100 100">
           <Defs>

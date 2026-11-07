@@ -1,6 +1,6 @@
 import * as Haptics from "expo-haptics";
-import { type ReactNode, useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, Text, View, Switch } from "react-native";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { ActivityIndicator, Animated as RNAnimated, Pressable, Text, View, Switch } from "react-native";
 import Animated, { Easing, FadeInDown, Keyframe, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSpring, withTiming } from "react-native-reanimated";
 import { colors } from "@/theme/tokens";
 import { api } from "@/lib/api";
@@ -125,12 +125,19 @@ export const rise = (i = 0) => FadeInDown.delay(i * 80).springify().stiffness(20
 /** Pulsing placeholder block for loading states (opacity only; static under reduced motion). */
 export function Skeleton({ className = "" }: { className?: string }) {
   const reduce = useReducedMotion();
-  const o = useSharedValue(0.5);
+  const o = useRef(new RNAnimated.Value(0.5)).current;
   useEffect(() => {
-    if (!reduce) o.value = withRepeat(withTiming(1, { duration: 900 }), -1, true);
+    if (reduce) return;
+    const loop = RNAnimated.loop(RNAnimated.sequence([RNAnimated.timing(o, { toValue: 0, duration: 900, useNativeDriver: true }), RNAnimated.timing(o, { toValue: 0.5, duration: 900, useNativeDriver: true })]));
+    loop.start();
+    return () => loop.stop();
   }, [reduce, o]);
-  const style = useAnimatedStyle(() => ({ opacity: o.value }));
-  return <Animated.View style={style} className={`rounded-card bg-sage-soft ${className}`} />;
+  // wrapper carries the look; a cream overlay pulses over it (no Reanimated style mixing)
+  return (
+    <View className={`overflow-hidden rounded-card bg-sage-soft ${className}`}>
+      <RNAnimated.View style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, backgroundColor: colors.cream, opacity: o }} />
+    </View>
+  );
 }
 
 /** Shown only for the seeded demo account, so sample data is never mistaken for real history. */

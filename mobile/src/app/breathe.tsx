@@ -71,9 +71,13 @@ export default function Breathe() {
           <>
             <View style={{ width: box, height: box }} className="items-center justify-center">
              <View style={{ transform: [{ scale: box / 288 }] }} className="h-72 w-72 items-center justify-center">
-              <Animated.View style={ring} className="absolute h-60 w-60 rounded-full bg-peach" />
-              <Animated.View style={orb} className="h-44 w-44 items-center justify-center rounded-full bg-sage/60">
-                <View className="h-32 w-32 rounded-full bg-sage-soft" />
+              <View pointerEvents="none" className="absolute h-60 w-60">
+                <Animated.View style={ring}><View className="h-60 w-60 rounded-full bg-peach" /></Animated.View>
+              </View>
+              <Animated.View style={orb}>
+                <View className="h-44 w-44 items-center justify-center rounded-full bg-sage/60">
+                  <View className="h-32 w-32 rounded-full bg-sage-soft" />
+                </View>
               </Animated.View>
              </View>
             </View>
