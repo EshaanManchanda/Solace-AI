@@ -10,7 +10,8 @@
     "backgroundColor": "#FBF7F2",
     "ios": {
       "bundleIdentifier": "ai.solace.app",
-      "supportsTablet": false
+      "supportsTablet": false,
+      "buildNumber": "1"
     },
     "android": {
       "package": "ai.solace.app",
@@ -19,7 +20,8 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FBF7F2"
-      }
+      },
+      "versionCode": 1
     },
     "web": {
       "output": "single",

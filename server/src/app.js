@@ -8,6 +8,7 @@ import { buildModel } from "./model.js";
 import { config, isGeminiConfigured, isSupabaseConfigured } from "./config.js";
 import { buildDemoSeed } from "./seed.js";
 import { computeStats, XP } from "./stats.js";
+import { privacyHtml, termsHtml } from "./legal.js";
 import { supabaseStore } from "./store.js";
 import { adminClient, userClient } from "./supabase.js";
 
@@ -48,6 +49,9 @@ export function createApp({ verify, getModel = defaultModel, store = supabaseSto
   app.get("/health", (_req, res) =>
     res.json({ ok: true, configured: { supabase: isSupabaseConfigured(), gemini: isGeminiConfigured() } }),
   );
+
+  app.get("/privacy", (_req, res) => res.type("html").send(privacyHtml(process.env.CONTACT_EMAIL)));
+  app.get("/terms", (_req, res) => res.type("html").send(termsHtml(process.env.CONTACT_EMAIL)));
 
   const auth = requireAuth(verify);
   app.get("/me", auth, (req, res) => res.json({ id: req.user.id, isAnonymous: req.user.isAnonymous }));
