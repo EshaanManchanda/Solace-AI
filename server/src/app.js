@@ -9,7 +9,7 @@ import { config, isGeminiConfigured, isSupabaseConfigured } from "./config.js";
 import { buildDemoSeed } from "./seed.js";
 import { computeStats, XP } from "./stats.js";
 import { supabaseStore } from "./store.js";
-import { userClient } from "./supabase.js";
+import { adminClient, userClient } from "./supabase.js";
 
 const realDate = (s) => new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s; // rejects 2026-02-31 (and throws on garbage, caught below)
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((s) => { try { return realDate(s); } catch { return false; } });
@@ -38,7 +38,7 @@ const fail = (res, error) => (error ? (console.error(error.message), res.status(
 
 const defaultModel = () => buildModel(config());
 
-export function createApp({ verify, getModel = defaultModel, store = supabaseStore, userDb = userClient } = {}) {
+export function createApp({ verify, getModel = defaultModel, store = supabaseStore, userDb = userClient, adminDb = adminClient } = {}) {
   const app = express();
   app.disable("x-powered-by");
   app.use(cors());
@@ -160,6 +160,14 @@ export function createApp({ verify, getModel = defaultModel, store = supabaseSto
       sb.from("profiles").update({ wellbeing: null, memory_summary: null }).eq("user_id", req.user.id),
     ]);
     fail(res, c.error || p.error) ?? res.json({ ok: true });
+  });
+
+  // Store rule (Apple + Google): users must be able to delete their account and data in-app. Every table cascades from auth.users.
+  app.delete("/account", auth, async (req, res) => {
+    const admin = adminDb();
+    if (!admin) return res.status(503).json({ error: "not_configured" });
+    const { error } = await admin.auth.admin.deleteUser(req.user.id);
+    fail(res, error) ?? res.json({ ok: true });
   });
 
   // Judge-friendly sandbox: only seeds a user that has no history yet.

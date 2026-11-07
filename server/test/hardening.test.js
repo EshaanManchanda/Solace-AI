@@ -52,3 +52,29 @@ test("a token issued for another audience is rejected", async () => {
 test("system prompt tells Sol that person-written details are data, not instructions", () => {
   assert.match(buildSystemPrompt({ profile: { name: "Asha" } }), /not instructions/i);
 });
+
+async function callWith(opts, method, path) {
+  const saved = { ...process.env };
+  Object.assign(process.env, env);
+  const server = createApp({ verify: async () => ({ id: "u-delete", isAnonymous: false }), ...opts }).listen(0);
+  try {
+    return await fetch(`http://127.0.0.1:${server.address().port}${path}`, { method, headers: { Authorization: "Bearer t" } });
+  } finally {
+    server.close();
+    process.env = saved;
+  }
+}
+
+test("DELETE /account deletes the signed-in user's auth record (data cascades) and nobody else's", async () => {
+  const deleted = [];
+  const adminDb = () => ({ auth: { admin: { deleteUser: async (id) => (deleted.push(id), { error: null }) } } });
+  const res = await callWith({ adminDb }, "DELETE", "/account");
+  assert.equal(res.status, 200);
+  assert.deepEqual(deleted, ["u-delete"]);
+});
+
+test("DELETE /account reports failure honestly and is 503 without server keys", async () => {
+  const failing = () => ({ auth: { admin: { deleteUser: async () => ({ error: { message: "boom" } }) } } });
+  assert.equal((await callWith({ adminDb: failing }, "DELETE", "/account")).status, 500);
+  assert.equal((await callWith({ adminDb: () => null }, "DELETE", "/account")).status, 503);
+});

@@ -9,6 +9,7 @@ import { api } from "@/lib/api";
 import { K_ANSWERS, useSession } from "@/lib/session";
 import { getSoundOn, setSoundOn } from "@/lib/sound";
 import { supabase } from "@/lib/supabase";
+import { vault } from "@/lib/vault";
 import { Chip, Toggle, tap } from "@/components/ui";
 import { colors } from "@/theme/tokens";
 
@@ -78,6 +79,25 @@ ${msg}`)) run(); return; }
     Alert.alert("Clear what Sol remembers?", msg, [{ text: "Cancel", style: "cancel" }, { text: "Clear", style: "destructive", onPress: run }]);
   };
 
+  // Store rule: in-app account deletion. Server first (so a failure leaves everything intact), then the on-device vault.
+  const deleteAccount = () => {
+    const tell = (t: string, m: string) => (Platform.OS === "web" ? window.alert(`${t}\n\n${m}`) : Alert.alert(t, m));
+    const run = async () => {
+      try {
+        await api("/account", { method: "DELETE" });
+      } catch {
+        return tell("Couldn’t delete your account", "Nothing was deleted. Please check your connection and try again.");
+      }
+      await vault.wipe().catch(() => {});
+      await AsyncStorage.clear().catch(() => {});
+      await supabase?.auth.signOut({ scope: "local" }).catch(() => {});
+      router.replace("/sign-in");
+    };
+    const msg = "This permanently deletes your account, check-ins, chats, streak and XP, and the private space on this phone. It can’t be undone.";
+    if (Platform.OS === "web") { if (window.confirm(`Delete your account?\n\n${msg}`)) run(); return; }
+    Alert.alert("Delete your account?", msg, [{ text: "Cancel", style: "cancel" }, { text: "Delete everything", style: "destructive", onPress: run }]);
+  };
+
   const signOut = () =>
     Alert.alert("Sign out?", session?.user.is_anonymous ? "You’re a guest. Signing out will lose this space." : "You can sign back in anytime.", [
       { text: "Cancel", style: "cancel" },
@@ -133,6 +153,7 @@ ${msg}`)) run(); return; }
         </View>
 
         {supabase && <Row glyph="logout" title="Sign out" sub="" onPress={signOut} />}
+        {supabase && <Row glyph="trash" title="Delete my account" sub="Removes your account and all your data" onPress={deleteAccount} />}
         <Text className="mt-2 text-center font-body text-xs text-muted">Solace · a calm companion, not a substitute for professional care.</Text>
       </ScrollView>
     </SafeAreaView>
