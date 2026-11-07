@@ -13,7 +13,8 @@
         "EXPO_PUBLIC_API_URL": "https://solace-ai-typp.onrender.com",
         "EXPO_PUBLIC_SUPABASE_URL": "https://rozquupmzxdwrajqhvec.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_mxr3jPFC326NWqGabKKGOg_QDp2QGS5"
-      }
+      },
+      "channel": "preview"
     },
     "production": {
       "autoIncrement": true,
@@ -25,7 +26,8 @@
         "EXPO_PUBLIC_API_URL": "https://solace-ai-typp.onrender.com",
         "EXPO_PUBLIC_SUPABASE_URL": "https://rozquupmzxdwrajqhvec.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_mxr3jPFC326NWqGabKKGOg_QDp2QGS5"
-      }
+      },
+      "channel": "production"
     }
   },
   "submit": {

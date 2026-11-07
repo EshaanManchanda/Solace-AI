@@ -25,9 +25,6 @@
       "blockedPermissions": [
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE"
-      ],
-      "permissions": [
-        "android.permission.MODIFY_AUDIO_SETTINGS"
       ]
     },
     "web": {
@@ -73,6 +70,12 @@
         "projectId": "7fdb82ab-c4e3-4a27-a55d-e0317b229497"
       }
     },
-    "owner": "eshaanmanchanda"
+    "owner": "eshaanmanchanda",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/7fdb82ab-c4e3-4a27-a55d-e0317b229497"
+    }
   }
 }
