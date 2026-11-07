@@ -71,6 +71,12 @@ begin
   end loop;
 end $$;
 
+-- messages also need the conversation to be the caller's, or a user could write into someone else's chat by knowing its id.
+drop policy if exists "own rows" on public.messages;
+create policy "own rows" on public.messages for all
+  using (user_id = auth.uid())
+  with check (user_id = auth.uid() and exists (select 1 from public.conversations c where c.id = conversation_id and c.user_id = auth.uid()));
+
 -- Encouragement lines Sol shows on Home. user_id null = shared preset; otherwise a Gemini-written line for that user only.
 -- bucket follows the check-in mood (low = 1-2, mid = 3, high = 4-5); tags are check-in emotions (empty = suits any feeling).
 create table if not exists public.cheer_messages (

@@ -113,10 +113,8 @@ test("cheer_messages: B never sees A's own AI lines and cannot forge rows for A 
   denied(await rest(b, "POST", "cheer_messages", { user_id: null, bucket: "low", body: `shared ${b.id}`, source: "ai" }), "shared cheer");
 });
 
-// Known gap (reported by the security audit): the messages policy only checks user_id, not that the conversation is
-// the caller's. Exploiting it needs A's conversation UUID, so the risk is low. Fix: add an exists() check on
-// conversations to the policy in schema.sql, then remove `todo`.
-test("another user cannot add a message to A's conversation under their own user_id", { skip, todo: "messages policy does not check conversation ownership" }, async () => {
+// Regression: the messages policy used to check only user_id, so B could write into A's chat by knowing its UUID.
+test("another user cannot add a message to A's conversation under their own user_id", { skip }, async () => {
   await setup();
   denied(await rest(b, "POST", "messages", { conversation_id: convId, user_id: b.id, role: "user", parts: [{ type: "text", text: "injected" }] }), "message into A's chat");
 });
