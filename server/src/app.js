@@ -35,7 +35,7 @@ const fail = (res, error) => (error ? (console.error(error.message), res.status(
 
 const defaultModel = () => buildModel(config());
 
-export function createApp({ verify, getModel = defaultModel, store = supabaseStore } = {}) {
+export function createApp({ verify, getModel = defaultModel, store = supabaseStore, userDb = userClient } = {}) {
   const app = express();
   app.disable("x-powered-by");
   app.use(cors());
@@ -49,7 +49,7 @@ export function createApp({ verify, getModel = defaultModel, store = supabaseSto
   app.get("/me", auth, (req, res) => res.json({ id: req.user.id, isAnonymous: req.user.isAnonymous }));
 
   // Request-scoped client: Postgres RLS enforces that users only touch their own rows.
-  const db = (req) => userClient(req.token);
+  const db = (req) => userDb(req.token);
 
   app.put("/profile", auth, async (req, res) => {
     const p = schemas.profile.safeParse(req.body);
@@ -168,6 +168,13 @@ export function createApp({ verify, getModel = defaultModel, store = supabaseSto
     if (existing.error) return fail(res, existing.error);
     if ((existing.count ?? 0) > 0) return res.json({ ok: true, seeded: false });
 
+    // Guests start empty, so on failure wipe whatever landed (a retry would otherwise see check-ins and skip seeding).
+    // A unique violation means a parallel call is seeding: leave its rows alone.
+    const seedFail = async (e) => {
+      if (e.code === "23505") return res.json({ ok: true, seeded: false });
+      await Promise.all(["mood_checkins", "activities", "conversations"].map((t) => sb.from(t).delete().eq("user_id", req.user.id))).catch(() => {});
+      return fail(res, e);
+    };
     const seed = buildDemoSeed(req.user.id, today.data);
     const steps = [
       // sign-in saves the profile first, so merge only is_demo (ignoreDuplicates would leave it false)
@@ -175,12 +182,12 @@ export function createApp({ verify, getModel = defaultModel, store = supabaseSto
       sb.from("mood_checkins").insert(seed.checkins),
       sb.from("activities").insert(seed.activities),
     ];
-    for (const r of await Promise.all(steps)) if (r.error) return fail(res, r.error);
+    for (const r of await Promise.all(steps)) if (r.error) return seedFail(r.error);
 
     for (const [i, c] of seed.conversations.entries()) {
       const stamp = new Date(Date.now() - (i + 1) * 86400000).toISOString();
       const conv = await sb.from("conversations").insert({ user_id: req.user.id, title: c.title, updated_at: stamp }).select("id").single();
-      if (conv.error) return fail(res, conv.error);
+      if (conv.error) return seedFail(conv.error);
       const rows = c.messages.map(([role, text], k) => ({
         conversation_id: conv.data.id,
         user_id: req.user.id,
@@ -189,7 +196,7 @@ export function createApp({ verify, getModel = defaultModel, store = supabaseSto
         created_at: new Date(Date.parse(stamp) + k * 1000).toISOString(),
       }));
       const m = await sb.from("messages").insert(rows);
-      if (m.error) return fail(res, m.error);
+      if (m.error) return seedFail(m.error);
     }
     res.json({ ok: true, seeded: true });
   });

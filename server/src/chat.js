@@ -119,6 +119,14 @@ export function tooMany(userId, now = Date.now()) {
   return recent.length > MAX_PER_WINDOW;
 }
 
+const GLOBAL_MAX = 60; // all users combined; guest accounts are free, so a per-user cap alone can't protect the Gemini quota
+let globalHits = [];
+export function overCapacity(now = Date.now()) {
+  globalHits = globalHits.filter((t) => now - t < WINDOW_MS);
+  globalHits.push(now);
+  return globalHits.length > GLOBAL_MAX;
+}
+
 /** store: { context(req) -> {profile, checkins}, save(req, conversationId, messages) } */
 export function chatHandler({ getModel, store }) {
   return async (req, res) => {
@@ -134,7 +142,7 @@ export function chatHandler({ getModel, store }) {
       return pipeUIMessageStreamToResponse({ response: res, stream: crisisStream(messages, onFinish) });
     }
 
-    if (tooMany(req.user.id)) return res.status(429).json({ error: "slow_down" }); // after the crisis branch: that path never calls the model
+    if (tooMany(req.user.id) || overCapacity()) return res.status(429).json({ error: "slow_down" }); // after the crisis branch: that path never calls the model
     const model = getModel();
     if (!model) return res.status(503).json({ error: "not_configured" });
 

@@ -210,3 +210,11 @@ test("a non-UUID conversation id is a 400, not a database error", async () => {
     process.env = saveEnv;
   }
 });
+
+test("global ceiling: model calls across all users are capped per minute", async () => {
+  const { overCapacity } = await import("../src/chat.js");
+  const t = Date.now() + 10 * 60_000;
+  for (let i = 0; i < 60; i++) assert.equal(overCapacity(t + i), false);
+  assert.equal(overCapacity(t + 61), true);
+  assert.equal(overCapacity(t + 61_000 + 100), false); // window slides
+});
