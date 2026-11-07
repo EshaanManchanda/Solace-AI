@@ -25,6 +25,7 @@ async function saveProfile() {
 function friendly(m: string) {
   if (/invalid login/i.test(m)) return "That email and password don’t match. Try again, or create an account.";
   if (/already registered/i.test(m)) return "That email already has an account. Try signing in instead.";
+  if (/anonymous/i.test(m)) return "Guest mode isn’t available right now. Please create an account instead.";
   if (/network|fetch/i.test(m)) return "Can’t reach Sol right now. Check your connection and try again.";
   return m;
 }
@@ -102,7 +103,7 @@ export default function SignIn() {
           <View className="mt-6 gap-3">
             <TextInput accessibilityLabel="Email" value={email} onChangeText={setEmail} placeholder="Email" placeholderTextColor={colors.muted} autoCapitalize="none" keyboardType="email-address" autoComplete="email" textContentType="emailAddress" returnKeyType="next" onSubmitEditing={() => pwRef.current?.focus()} className="min-h-[56px] rounded-card border border-line bg-card px-4 font-body text-base text-ink" />
             <View className="min-h-[56px] flex-row items-center rounded-card border border-line bg-card pr-1">
-              <TextInput ref={pwRef} accessibilityLabel="Password" value={password} onChangeText={setPassword} placeholder="Password (6+ characters)" placeholderTextColor={colors.muted} secureTextEntry={!show} autoCapitalize="none" autoComplete={mode === "up" ? "new-password" : "current-password"} textContentType={mode === "up" ? "newPassword" : "password"} returnKeyType="go" onSubmitEditing={() => valid && configured && submit()} className="min-h-[56px] flex-1 px-4 font-body text-base text-ink" />
+              <TextInput ref={pwRef} accessibilityLabel="Password" value={password} onChangeText={setPassword} accessibilityHint="At least 6 characters" placeholder="Password" placeholderTextColor={colors.muted} secureTextEntry={!show} autoCapitalize="none" autoComplete={mode === "up" ? "new-password" : "current-password"} textContentType={mode === "up" ? "newPassword" : "password"} returnKeyType="go" onSubmitEditing={() => valid && configured && submit()} className="min-h-[56px] flex-1 px-4 font-body text-base text-ink" />
               <Pressable accessibilityRole="button" accessibilityLabel={show ? "Hide password" : "Show password"} onPress={() => setShow(!show)} className="min-h-[44px] justify-center px-3"><Text className="font-body text-sm text-muted">{show ? "Hide" : "Show"}</Text></Pressable>
             </View>
           </View>

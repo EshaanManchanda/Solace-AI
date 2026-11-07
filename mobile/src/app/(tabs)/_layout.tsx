@@ -1,5 +1,5 @@
 import { Tabs } from "expo-router";
-import type { ColorValue } from "react-native";
+import { type ColorValue, Text } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon, type IconName } from "@/components/icons";
 import { tap } from "@/components/ui";
@@ -8,6 +8,10 @@ import { colors } from "@/theme/tokens";
 const tab = (title: string, name: IconName) => ({
   title,
   tabBarAccessibilityLabel: title,
+  // five labels must fit the bar at any system font size, so this compact control opts out of scaling
+  tabBarLabel: ({ color }: { color: ColorValue }) => (
+    <Text allowFontScaling={false} numberOfLines={1} style={{ color, fontFamily: "Inter_500Medium", fontSize: 12 }}>{title}</Text>
+  ),
   tabBarIcon: ({ color, focused }: { color: ColorValue; focused: boolean }) => <Icon name={name} color={String(color)} filled={focused} />,
 });
 
@@ -23,7 +27,6 @@ export default function TabsLayout() {
         tabBarActiveTintColor: colors.sageDark,
         tabBarInactiveTintColor: colors.muted,
         tabBarStyle: { backgroundColor: colors.cream, borderTopColor: colors.line, height: 60 + insets.bottom, paddingTop: 6, paddingBottom: Math.max(insets.bottom, 6) },
-        tabBarLabelStyle: { fontFamily: "Inter_500Medium", fontSize: 12 },
       }}
     >
       <Tabs.Screen name="home" options={tab("Home", "home")} />

@@ -83,8 +83,8 @@ export default function Journey() {
                       <View className={`aspect-square w-[84%] max-w-[44px] items-center justify-center rounded-full ${m ? "bg-sage-soft" : "border border-dashed border-line"} ${d === today ? "border-2 border-sage" : ""}`}>
                         <Text className="text-xl">{m ? m.face : ""}</Text>
                       </View>
-                      <Text className="mt-1 font-body text-xs text-muted">{dow(d)}</Text>
-                      <Text className="font-body text-xs text-muted">{m ? m.label : "·"}</Text>
+                      <Text numberOfLines={1} maxFontSizeMultiplier={1.15} className="mt-1 font-body text-xs text-muted">{dow(d)}</Text>
+                      <Text numberOfLines={1} maxFontSizeMultiplier={1.15} className="font-body text-xs text-muted">{m ? m.label : "·"}</Text>
                     </View>
                   );
                 })}
