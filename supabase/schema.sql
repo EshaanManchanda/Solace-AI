@@ -77,6 +77,17 @@ create policy "own rows" on public.messages for all
   using (user_id = auth.uid())
   with check (user_id = auth.uid() and exists (select 1 from public.conversations c where c.id = conversation_id and c.user_id = auth.uid()));
 
+-- Direct PostgREST writes skip the Express validation, so cap the obvious cheats in the database too.
+-- NOT VALID: applies to new writes without rescanning (or failing on) existing rows.
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'activities_xp_range') then
+    alter table public.activities add constraint activities_xp_range check (xp between 0 and 50) not valid;
+  end if;
+  if not exists (select 1 from pg_constraint where conname = 'checkins_note_len') then
+    alter table public.mood_checkins add constraint checkins_note_len check (note is null or char_length(note) <= 1000) not valid;
+  end if;
+end $$;
+
 -- Encouragement lines Sol shows on Home. user_id null = shared preset; otherwise a Gemini-written line for that user only.
 -- bucket follows the check-in mood (low = 1-2, mid = 3, high = 4-5); tags are check-in emotions (empty = suits any feeling).
 create table if not exists public.cheer_messages (

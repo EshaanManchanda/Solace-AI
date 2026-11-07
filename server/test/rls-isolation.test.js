@@ -118,3 +118,9 @@ test("another user cannot add a message to A's conversation under their own user
   await setup();
   denied(await rest(b, "POST", "messages", { conversation_id: convId, user_id: b.id, role: "user", parts: [{ type: "text", text: "injected" }] }), "message into A's chat");
 });
+
+test("direct writes cannot award absurd XP or store oversized notes", { skip }, async () => {
+  await setup();
+  denied(await rest(a, "POST", "activities", { user_id: a.id, type: "breathe", xp: 99999, local_date: DAY }), "xp 99999");
+  denied(await rest(a, "POST", "mood_checkins", { user_id: a.id, mood: 3, local_date: "2026-11-05", note: "x".repeat(1001) }), "1001-char note");
+});

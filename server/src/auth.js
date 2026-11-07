@@ -16,6 +16,7 @@ export async function verifyToken(token, c = config()) {
   }
   if (!payload.sub) throw new Error("token has no sub");
   if (payload.role && payload.role !== "authenticated") throw new Error("not a user token");
+  if (payload.aud && ![].concat(payload.aud).includes("authenticated")) throw new Error("wrong audience");
   return { id: payload.sub, isAnonymous: !!payload.is_anonymous };
 }
 

@@ -49,3 +49,24 @@ test("badges are earned from the best streak, so they survive a broken streak", 
   assert.equal(s.streak, 0);
   assert.deepEqual(s.badges, ["first_checkin", "streak_3", "first_breath"]);
 });
+
+test("streak runs across a year boundary and a leap day", async () => {
+  const { computeStats } = await import("../src/stats.js");
+  const d = (...l) => l.map((local_date) => ({ local_date }));
+  assert.equal(computeStats(d("2026-12-30", "2026-12-31", "2027-01-01"), [], "2027-01-01").streak, 3);
+  assert.equal(computeStats(d("2028-02-28", "2028-02-29", "2028-03-01"), [], "2028-03-01").streak, 3);
+});
+
+test("empty history, future-dated rows and duplicate days are handled", async () => {
+  const { computeStats } = await import("../src/stats.js");
+  const empty = computeStats([], [], "2026-11-07");
+  assert.deepEqual([empty.streak, empty.xp, empty.level], [0, 0, 1]);
+  assert.equal(computeStats([{ local_date: "2026-11-09" }], [], "2026-11-07").streak, 0);
+  assert.equal(computeStats([{ local_date: "2026-11-07" }, { local_date: "2026-11-07" }], [], "2026-11-07").streak, 1);
+});
+
+test("level rises exactly at 100 XP", async () => {
+  const { computeStats } = await import("../src/stats.js");
+  const withXp = (xp) => computeStats([], [{ type: "breathe", xp, local_date: "2026-11-07" }], "2026-11-07").level;
+  assert.deepEqual([withXp(99), withXp(100), withXp(400)], [1, 2, 5]);
+});

@@ -11,12 +11,15 @@ import { computeStats, XP } from "./stats.js";
 import { supabaseStore } from "./store.js";
 import { userClient } from "./supabase.js";
 
-const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const realDate = (s) => new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s; // rejects 2026-02-31 (and throws on garbage, caught below)
+const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((s) => { try { return realDate(s); } catch { return false; } });
+// Device-local date can differ from the server's UTC day by at most a day; 3 days of slack still stops XP/streak farming with fake dates.
+const recentDate = date.refine((s) => Math.abs(Date.parse(`${s}T00:00:00Z`) - Date.now()) < 3 * 86400000);
 const schemas = {
   profile: z.object({
     name: z.string().max(60).optional(),
     goals: z.array(z.string().max(40)).max(10).optional(),
-    answers: z.record(z.any()).optional(),
+    answers: z.record(z.any()).refine((a) => JSON.stringify(a).length <= 5000).optional(),
     memory_consent: z.boolean().optional(),
     style: z.enum(["gentle", "direct"]).optional(),
     wellbeing: z.object({ score: z.number().int().min(0).max(100), date }).optional(),
@@ -25,9 +28,9 @@ const schemas = {
     mood: z.number().int().min(1).max(5),
     emotions: z.array(z.string().max(30)).max(8).default([]),
     note: z.string().max(1000).optional(),
-    local_date: date,
+    local_date: recentDate,
   }),
-  activity: z.object({ type: z.enum(["breathe", "affirmation", "reflection", "challenge"]), local_date: date }),
+  activity: z.object({ type: z.enum(["breathe", "affirmation", "reflection", "challenge"]), local_date: recentDate }),
 };
 
 const bad = (res, e) => res.status(400).json({ error: "invalid_request", details: e.issues?.map((i) => i.path.join(".")) });
@@ -39,6 +42,7 @@ export function createApp({ verify, getModel = defaultModel, store = supabaseSto
   const app = express();
   app.disable("x-powered-by");
   app.use(cors());
+  app.use((_req, res, next) => (res.set({ "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" }), next()));
   app.use(express.json({ limit: "1mb" }));
 
   app.get("/health", (_req, res) =>
