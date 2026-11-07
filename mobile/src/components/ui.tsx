@@ -19,7 +19,11 @@ export const success = (sound: SoundName = "chime") => {
 
 const SNAPPY = { stiffness: 400, damping: 30 };
 
-/** Pressable that springs to 0.97 on press. `className` styles the outer (scaling) box; `inner` the hit area. */
+/**
+ * Pressable that shrinks to 0.97 while pressed. `className` styles the Pressable itself (it IS the visible box and the
+ * touch target); `inner` lays out the content inside it. Deliberately no Reanimated here: on the Android release build
+ * shared-value transforms rendered buttons, chips and dots invisible.
+ */
 export function PressScale({
   className = "",
   inner = "flex-1 items-center justify-center",
@@ -36,23 +40,20 @@ export function PressScale({
   accessibilityLabel?: string;
   accessibilityState?: { selected?: boolean; disabled?: boolean };
 }) {
-  const reduce = useReducedMotion();
-  const s = useSharedValue(1);
-  const style = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
+  const [pressed, setPressed] = useState(false);
   return (
-    <Animated.View style={style} className={className}>
-      <Pressable
-        accessibilityRole="button"
-        {...a11y}
-        disabled={disabled}
-        onPressIn={() => !reduce && (s.value = withSpring(0.97, SNAPPY))}
-        onPressOut={() => (s.value = withSpring(1, SNAPPY))}
-        onPress={onPress}
-        className={inner}
-      >
-        {children}
-      </Pressable>
-    </Animated.View>
+    <Pressable
+      accessibilityRole="button"
+      {...a11y}
+      disabled={disabled}
+      onPressIn={() => setPressed(true)}
+      onPressOut={() => setPressed(false)}
+      onPress={onPress}
+      style={{ transform: [{ scale: pressed ? 0.97 : 1 }] }}
+      className={className}
+    >
+      <View className={inner}>{children}</View>
+    </Pressable>
   );
 }
 
@@ -105,12 +106,7 @@ export function Chip({ label, selected, onPress }: { label: string; selected: bo
 }
 
 function Dot({ active }: { active: boolean }) {
-  const s = useSharedValue(active ? 3 : 1);
-  useEffect(() => {
-    s.value = withSpring(active ? 3 : 1, { stiffness: 200, damping: 24 });
-  }, [active, s]);
-  const style = useAnimatedStyle(() => ({ transform: [{ scaleX: s.value }] }));
-  return <Animated.View style={style} className={`h-2 w-2 rounded-full ${active ? "bg-sage-dark" : "bg-line"}`} />;
+  return <View className={`h-2 rounded-full ${active ? "w-6 bg-sage-dark" : "w-2 bg-line"}`} />;
 }
 
 export function Dots({ count, index }: { count: number; index: number }) {
