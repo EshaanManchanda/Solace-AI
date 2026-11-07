@@ -1,5 +1,6 @@
 import { Tabs } from "expo-router";
 import type { ColorValue } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon, type IconName } from "@/components/icons";
 import { tap } from "@/components/ui";
 import { colors } from "@/theme/tokens";
@@ -11,6 +12,8 @@ const tab = (title: string, name: IconName) => ({
 });
 
 export default function TabsLayout() {
+  // Android is edge-to-edge: the tab bar adds the system nav-bar inset itself, so a fixed height squashes icon + label.
+  const insets = useSafeAreaInsets();
   return (
     <Tabs
       screenListeners={{ tabPress: () => tap() }}
@@ -19,8 +22,8 @@ export default function TabsLayout() {
         animation: "fade",
         tabBarActiveTintColor: colors.sageDark,
         tabBarInactiveTintColor: colors.muted,
-        tabBarStyle: { backgroundColor: colors.cream, borderTopColor: colors.line, height: 64, paddingTop: 6 },
-        tabBarLabelStyle: { fontFamily: "Inter_500Medium", fontSize: 12, paddingBottom: 6 },
+        tabBarStyle: { backgroundColor: colors.cream, borderTopColor: colors.line, height: 60 + insets.bottom, paddingTop: 6, paddingBottom: Math.max(insets.bottom, 6) },
+        tabBarLabelStyle: { fontFamily: "Inter_500Medium", fontSize: 12 },
       }}
     >
       <Tabs.Screen name="home" options={tab("Home", "home")} />

@@ -30,7 +30,7 @@ export default function Calm() {
   const aff = picked ?? ofDay(list, localDate());
   useFocusEffect(useCallback(() => { AsyncStorage.getItem(K_MOOD).then((v) => setMood(v ? Number(v) : null)).catch(() => {}); }, []));
   return (
-    <SafeAreaView className="flex-1 bg-cream">
+    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
       <Text accessibilityRole="header" className="px-5 pt-3 font-heading text-3xl text-ink">Calm</Text>
       <ScrollView contentContainerClassName="gap-3 px-5 pb-8 pt-2">
         <View className="items-center py-2">
