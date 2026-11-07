@@ -170,7 +170,7 @@ function Message({ message, live }: { message: UIMessage; live: boolean }) {
       {!!remembered && (
         <View className="flex-row items-center gap-2 self-start rounded-full bg-sage-soft px-3 py-1">
           <Icon name="heart" color={colors.sageDark} size={14} />
-          <Text className="font-body text-xs text-sage-dark">{remembered}</Text>
+          <Text className="shrink font-body text-xs text-sage-dark">{remembered}</Text>
         </View>
       )}
       {parts.map((p, i) => (

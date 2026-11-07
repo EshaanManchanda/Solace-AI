@@ -40,7 +40,7 @@ export default function Calm() {
         <View className="rounded-sheet border border-line bg-card p-5">
           <Text className="font-bold text-xs tracking-widest text-muted">TODAY’S AFFIRMATION</Text>
           <Text accessibilityLiveRegion="polite" className="mt-2 font-heading text-2xl leading-8 text-ink">“{aff}”</Text>
-          <View className="mt-3 flex-row gap-2">
+          <View className="mt-3 flex-row flex-wrap gap-2">
             <Chip label="Another one" selected={false} onPress={() => setPicked(another(list, aff, Math.random))} />
             {vaultSupported && <Chip label={kept === aff ? "Kept privately" : "Keep this"} selected={kept === aff} onPress={() => { vault.add(`Affirmation: ${aff}`).then(() => setKept(aff)).catch(() => {}); }} />}
           </View>

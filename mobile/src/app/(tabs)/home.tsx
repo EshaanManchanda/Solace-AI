@@ -160,7 +160,7 @@ export default function Home() {
             <View className="flex-1">
               <View className="flex-row items-center gap-1.5">
                 <Flame />
-                <Text accessibilityLabel={stats.streak === 0 ? "Start a streak today" : `${stats.streak}-day streak`} className="font-heading text-2xl text-ink">
+                <Text accessibilityLabel={stats.streak === 0 ? "Start a streak today" : `${stats.streak}-day streak`} className="shrink font-heading text-2xl text-ink">
                   {stats.streak === 0 ? "Start a streak today" : `${streakN}-day streak`}
                 </Text>
               </View>
@@ -169,7 +169,7 @@ export default function Home() {
         )}
 
         {stats && !offline && (
-          <Animated.View entering={enter(0)} className="mt-3 flex-row justify-between rounded-card border border-line bg-card px-4 py-3" accessibilityLabel="Your last 7 days">
+          <Animated.View entering={enter(0)} className="mt-3 flex-row rounded-card border border-line bg-card px-4 py-3" accessibilityLabel="Your last 7 days">
             {Array.from({ length: 7 }, (_, i) => {
               const d = new Date();
               d.setDate(d.getDate() - (6 - i));
@@ -180,7 +180,7 @@ export default function Home() {
               const day = d.toLocaleDateString(undefined, { weekday: "long" });
               const press = m ? () => { tap(); setOpen(open === key ? null : key); } : isToday ? () => { tap(); router.push("/checkin"); } : undefined;
               return (
-                <PressScale key={i} disabled={!press} onPress={press ?? (() => {})} accessibilityLabel={`${day}: ${m?.label ?? (isToday ? "no check-in yet. Check in now" : "no check-in")}`} className="min-h-[44px] items-center gap-1 px-0.5" inner="items-center gap-1">
+                <PressScale key={i} disabled={!press} onPress={press ?? (() => {})} accessibilityLabel={`${day}: ${m?.label ?? (isToday ? "no check-in yet. Check in now" : "no check-in")}`} className="min-h-[44px] flex-1 items-center gap-1 px-0.5" inner="items-center gap-1">
                   <Text className="font-body text-xs text-muted">{d.toLocaleDateString(undefined, { weekday: "narrow" })}</Text>
                   <View className={`h-9 w-9 items-center justify-center rounded-full ${m ? (open === key ? "bg-peach" : "bg-peach-soft") : isToday ? "border border-dashed border-sage" : "border border-dashed border-line"}`}>
                     {m ? <Text className="text-lg">{m.face}</Text> : isToday ? <Text className="font-medium text-lg text-sage">+</Text> : null}
@@ -225,7 +225,7 @@ export default function Home() {
           <Animated.View entering={enter(4)} className="mt-5 rounded-card border border-line bg-card p-4">
             <Text className="font-medium text-base text-ink">How have the last two weeks been?</Text>
             <Text className="mt-1 font-body text-sm text-muted">A 1-minute check helps Sol support you better.</Text>
-            <View className="mt-3 flex-row gap-2">
+            <View className="mt-3 flex-row flex-wrap gap-2">
               <Chip label="Take the check" selected={false} onPress={() => router.push("/wellbeing")} />
               <Chip label="Not now" selected={false} onPress={() => { setWbDue(false); AsyncStorage.setItem(K_WB_SNOOZE, localDate()).catch(() => {}); }} />
             </View>

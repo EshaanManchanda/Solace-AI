@@ -83,7 +83,7 @@ export function Button({ label, onPress, variant = "primary", loading, disabled 
       }}
       className={`min-h-[52px] rounded-full px-6 ${styles} ${disabled ? "opacity-50" : ""}`}
     >
-      {loading ? <ActivityIndicator color={variant === "primary" ? colors.card : colors.sageDark} /> : <Text className={`font-bold text-base ${text}`}>{label}</Text>}
+      {loading ? <ActivityIndicator color={variant === "primary" ? colors.card : colors.sageDark} /> : <Text className={`text-center font-bold text-base ${text}`}>{label}</Text>}
     </PressScale>
   );
 }

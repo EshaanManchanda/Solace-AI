@@ -71,7 +71,7 @@ export default function Questions() {
             </View>
           )}
           {step === 2 && (
-            <View className="mt-8 flex-row justify-between">
+            <View className="mt-8 flex-row gap-2">
               {MOODS.map((m) => (
                 <Pressable
                   key={m.value}
@@ -79,10 +79,10 @@ export default function Questions() {
                   accessibilityLabel={m.label}
                   accessibilityState={{ selected: mood === m.value }}
                   onPress={() => { tap(); setMood(m.value); }}
-                  className={`h-[84px] w-[62px] items-center justify-center rounded-card border ${mood === m.value ? "border-sage-dark bg-sage-soft" : "border-line bg-card"}`}
+                  className={`min-h-[84px] flex-1 items-center justify-center rounded-card border px-1 ${mood === m.value ? "border-sage-dark bg-sage-soft" : "border-line bg-card"}`}
                 >
                   <Text className="text-3xl">{m.face}</Text>
-                  <Text className="mt-1 font-medium text-xs text-ink">{m.label}</Text>
+                  <Text className="mt-1 text-center font-medium text-xs text-ink">{m.label}</Text>
                 </Pressable>
               ))}
             </View>

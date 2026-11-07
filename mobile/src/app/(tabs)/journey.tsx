@@ -74,13 +74,13 @@ export default function Journey() {
             {!error && <>
             <Animated.View entering={rise(0)} className="mt-5 rounded-sheet bg-card p-5">
               <Text className="font-bold text-xs tracking-widest text-muted">THIS WEEK</Text>
-              <View className="mt-4 flex-row justify-between">
+              <View className="mt-4 flex-row">
                 {week.map((d) => {
                   const c = byDate.get(d);
                   const m = c && MOODS.find((x) => x.value === c.mood);
                   return (
-                    <View key={d} className="items-center" accessible accessibilityLabel={`${d}: ${m ? m.label : "no check-in"}`}>
-                      <View className={`h-11 w-11 items-center justify-center rounded-full ${m ? "bg-sage-soft" : "border border-dashed border-line"} ${d === today ? "border-2 border-sage" : ""}`}>
+                    <View key={d} className="flex-1 items-center" accessible accessibilityLabel={`${d}: ${m ? m.label : "no check-in"}`}>
+                      <View className={`aspect-square w-full max-w-[44px] items-center justify-center rounded-full ${m ? "bg-sage-soft" : "border border-dashed border-line"} ${d === today ? "border-2 border-sage" : ""}`}>
                         <Text className="text-xl">{m ? m.face : ""}</Text>
                       </View>
                       <Text className="mt-1 font-body text-xs text-muted">{dow(d)}</Text>

@@ -64,17 +64,17 @@ export default function CheckIn() {
           <View className="items-center"><Sol size={128} mood={mood} /></View>
           <Text accessibilityRole="header" className="mt-2 text-center font-heading text-3xl leading-10 text-ink">How are you feeling right now?</Text>
           <Text className="mt-1 text-center font-body text-base text-muted">{mood === null ? "Tap the face that fits. There’s no wrong answer." : "Thanks for telling me."}</Text>
-          <View className="mt-6 flex-row justify-between">
+          <View className="mt-6 flex-row gap-2">
             {MOODS.map((m) => (
               <PressScale
                 key={m.value}
                 accessibilityLabel={m.label}
                 accessibilityState={{ selected: mood === m.value }}
                 onPress={() => { tap(); setMood(m.value); }}
-                className={`h-[88px] w-[62px] rounded-card border ${mood === m.value ? "border-sage-dark bg-sage-soft" : "border-line bg-card"}`}
+                className={`min-h-[88px] flex-1 rounded-card border ${mood === m.value ? "border-sage-dark bg-sage-soft" : "border-line bg-card"}`}
               >
                 <Text className="text-3xl">{m.face}</Text>
-                <Text className="mt-1 font-medium text-xs text-ink">{m.label}</Text>
+                <Text className="mt-1 text-center font-medium text-xs text-ink">{m.label}</Text>
               </PressScale>
             ))}
           </View>
