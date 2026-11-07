@@ -4,6 +4,8 @@ Code side is done: in-app account deletion, `/privacy` and `/terms` pages, `prod
 These steps need your accounts, so only you can do them. Do them in this order.
 
 ## 1. Backend on real hosting
+Step-by-step: **`docs/DEPLOY.md`** (Supabase cloud + Render). The list below is the short version.
+
 - [ ] **Supabase (cloud):** run the current `supabase/schema.sql` in the SQL editor (new `messages` policy + xp/note constraints). Enable **Anonymous sign-ins**. Auth > URL config: set your site URL.
 - [ ] **Render:** deploy `server/` (Dockerfile). Env: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET` (if HS256), `GEMINI_API_KEY`, `CONTACT_EMAIL`, `NODE_ENV=production`.
   - Free tier sleeps after idle, so the first request takes ~30 s. Use a paid instance for public use.
