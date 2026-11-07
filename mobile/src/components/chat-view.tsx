@@ -126,14 +126,15 @@ function Message({ message, live }: { message: UIMessage; live: boolean }) {
   const parts = message.parts
     .map((part, i) => {
       if (part.type === "text") {
-        if (!part.text) return null;
+        const text = part.text?.trim();
+        if (!text) return null;
         return isUser ? (
           <View key={i} className="max-w-[85%] self-end rounded-3xl rounded-br-md bg-sage-soft px-4 py-3">
-            <Text className="font-body text-base leading-6 text-ink">{part.text}</Text>
+            <Text className="font-body text-base leading-6 text-ink">{text}</Text>
           </View>
         ) : (
           <View key={i} className="max-w-[88%] self-start rounded-3xl rounded-bl-md border border-line bg-card px-4 py-3">
-            <Text className="font-body text-base leading-6 text-ink">{part.text}</Text>
+            <Text className="font-body text-base leading-6 text-ink">{text}</Text>
           </View>
         );
       }

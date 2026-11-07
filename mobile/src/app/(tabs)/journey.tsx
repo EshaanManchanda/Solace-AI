@@ -79,8 +79,8 @@ export default function Journey() {
                   const c = byDate.get(d);
                   const m = c && MOODS.find((x) => x.value === c.mood);
                   return (
-                    <View key={d} className="flex-1 items-center" accessible accessibilityLabel={`${d}: ${m ? m.label : "no check-in"}`}>
-                      <View className={`aspect-square w-full max-w-[44px] items-center justify-center rounded-full ${m ? "bg-sage-soft" : "border border-dashed border-line"} ${d === today ? "border-2 border-sage" : ""}`}>
+                    <View key={d} className="flex-1 items-center px-0.5" accessible accessibilityLabel={`${d}: ${m ? m.label : "no check-in"}`}>
+                      <View className={`aspect-square w-[84%] max-w-[44px] items-center justify-center rounded-full ${m ? "bg-sage-soft" : "border border-dashed border-line"} ${d === today ? "border-2 border-sage" : ""}`}>
                         <Text className="text-xl">{m ? m.face : ""}</Text>
                       </View>
                       <Text className="mt-1 font-body text-xs text-muted">{dow(d)}</Text>

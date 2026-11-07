@@ -47,9 +47,11 @@ export default function Intro() {
             <ScrollView style={{ width }} contentContainerClassName="flex-grow items-center justify-center px-8 py-4" showsVerticalScrollIndicator={false}>
               <Sol size={solSize} level={item.level} />
               {/* keyed on active so the text rises in each time its slide settles */}
-              <Animated.View key={active ? "on" : "off"} entering={active ? rise(1) : undefined} style={{ opacity: active ? 1 : 0 }} className="items-center">
-                <Text className="mt-10 text-center font-heading text-3xl text-ink">{item.title}</Text>
-                <Text className="mt-4 text-center font-body text-lg leading-7 text-muted">{item.body}</Text>
+              <Animated.View key={active ? "on" : "off"} entering={active ? rise(1) : undefined}>
+                <View style={{ opacity: active ? 1 : 0 }} className="items-center">
+                  <Text className="mt-10 text-center font-heading text-3xl text-ink">{item.title}</Text>
+                  <Text className="mt-4 text-center font-body text-lg leading-7 text-muted">{item.body}</Text>
+                </View>
               </Animated.View>
             </ScrollView>
           );
