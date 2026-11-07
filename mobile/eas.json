@@ -10,9 +10,9 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://REPLACE-ME.onrender.com",
-        "EXPO_PUBLIC_SUPABASE_URL": "https://REPLACE-ME.supabase.co",
-        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "REPLACE-ME"
+        "EXPO_PUBLIC_API_URL": "https://solace-ai-typp.onrender.com",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://rozquupmzxdwrajqhvec.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_mxr3jPFC326NWqGabKKGOg_QDp2QGS5"
       }
     },
     "production": {
@@ -22,9 +22,9 @@
       },
       "ios": {},
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://REPLACE-ME.onrender.com",
-        "EXPO_PUBLIC_SUPABASE_URL": "https://REPLACE-ME.supabase.co",
-        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "REPLACE-ME"
+        "EXPO_PUBLIC_API_URL": "https://solace-ai-typp.onrender.com",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://rozquupmzxdwrajqhvec.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_mxr3jPFC326NWqGabKKGOg_QDp2QGS5"
       }
     }
   },
