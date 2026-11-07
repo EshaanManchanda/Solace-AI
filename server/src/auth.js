@@ -12,9 +12,10 @@ export async function verifyToken(token, c = config()) {
     ({ payload } = await jwtVerify(token, new TextEncoder().encode(c.jwtSecret), { algorithms: ["HS256"] }));
   } else {
     jwks ??= createRemoteJWKSet(new URL(`${c.supabaseUrl}/auth/v1/.well-known/jwks.json`));
-    ({ payload } = await jwtVerify(token, jwks, { algorithms: [alg] }));
+    ({ payload } = await jwtVerify(token, jwks, { algorithms: ["ES256", "RS256"] }));
   }
   if (!payload.sub) throw new Error("token has no sub");
+  if (payload.role && payload.role !== "authenticated") throw new Error("not a user token");
   return { id: payload.sub, isAnonymous: !!payload.is_anonymous };
 }
 

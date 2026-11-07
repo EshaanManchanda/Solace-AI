@@ -58,6 +58,8 @@ export function createApp({ verify, getModel = defaultModel, store = supabaseSto
     fail(res, error) ?? res.json({ ok: true });
   });
 
+  app.param("id", (req, res, next, v) => (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v) ? next() : res.status(400).json({ error: "invalid_request" })));
+
   app.get("/profile", auth, async (req, res) => {
     const { data, error } = await db(req).from("profiles").select("*").eq("user_id", req.user.id).maybeSingle();
     fail(res, error) ?? res.json(data ?? {});
@@ -75,7 +77,7 @@ export function createApp({ verify, getModel = defaultModel, store = supabaseSto
   });
 
   app.get("/checkins", auth, async (req, res) => {
-    const days = Math.min(Number(req.query.days) || 7, 60);
+    const days = Math.min(Math.max(Number(req.query.days) || 7, 1), 60);
     const { data, error } = await db(req)
       .from("mood_checkins")
       .select("mood,emotions,note,local_date")

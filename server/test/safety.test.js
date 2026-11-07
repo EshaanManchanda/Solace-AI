@@ -27,3 +27,8 @@ test("does not flag everyday idioms", () => {
   ])
     assert.equal(isCrisis(t), false, t);
 });
+
+test("flags casual and abbreviated self-harm phrasings", () => {
+  for (const t of ["I wanna die", "I just want to die", "I want to just die", "i wish to die", "kms", "I don't want to wake up"])
+    assert.equal(isCrisis(t), true, t);
+});

@@ -33,7 +33,7 @@ export function computeStats(checkins, activities, today) {
   return {
     badges,
     xp,
-    level: Math.floor(xp / LEVEL_XP) + 1,
+    level,
     levelProgress: (xp % LEVEL_XP) / LEVEL_XP,
     streak,
     challenges: activities.filter((a) => a.type === "challenge").length,

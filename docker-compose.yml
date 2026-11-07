@@ -18,7 +18,7 @@ services:
       JWT_SECRET: ${JWT_SECRET}
       JWT_EXP: "3600"
     ports:
-      - "54322:5432" # psql access: postgres://postgres:<pw>@localhost:54322/postgres
+      - "127.0.0.1:54322:5432" # psql access: postgres://postgres:<pw>@localhost:54322/postgres
     volumes:
       - solace_db:/var/lib/postgresql/data
       - ./docker/roles.sql:/docker-entrypoint-initdb.d/init-scripts/99-roles.sql:ro

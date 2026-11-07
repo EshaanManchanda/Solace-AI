@@ -104,6 +104,10 @@ function crisisStream(originalMessages, onFinish) {
   });
 }
 
+const message = z
+  .object({ role: z.enum(["user", "assistant"]), parts: z.array(z.object({ type: z.string(), text: z.string().max(4000).optional() }).passthrough()).max(50) })
+  .passthrough();
+
 const WINDOW_MS = 60_000;
 const MAX_PER_WINDOW = 20; // protects the free Gemini quota from loops/abuse; plenty for a human
 const hits = new Map();
@@ -111,17 +115,17 @@ export function tooMany(userId, now = Date.now()) {
   const recent = (hits.get(userId) ?? []).filter((t) => now - t < WINDOW_MS);
   recent.push(now);
   hits.set(userId, recent);
+  if (hits.size > 1000) for (const [k, v] of hits) if (now - v.at(-1) >= WINDOW_MS) hits.delete(k); // prune idle users
   return recent.length > MAX_PER_WINDOW;
 }
 
 /** store: { context(req) -> {profile, checkins}, save(req, conversationId, messages) } */
 export function chatHandler({ getModel, store }) {
   return async (req, res) => {
-    const schema = z.object({ id: z.string().min(1), messages: z.array(z.any()).min(1).max(100) });
+    const schema = z.object({ id: z.string().min(1), messages: z.array(message).min(1).max(100) });
     const body = schema.safeParse(req.body);
     if (!body.success) return res.status(400).json({ error: "invalid_request" });
     const { id, messages } = body.data;
-    if (tooMany(req.user.id)) return res.status(429).json({ error: "slow_down" });
     const onFinish = ({ messages: all }) => store.save(req, id, all).catch((e) => console.error("save failed:", e.message));
     res.setHeader("X-Accel-Buffering", "no");
     res.setHeader("Cache-Control", "no-cache, no-transform");
@@ -130,6 +134,7 @@ export function chatHandler({ getModel, store }) {
       return pipeUIMessageStreamToResponse({ response: res, stream: crisisStream(messages, onFinish) });
     }
 
+    if (tooMany(req.user.id)) return res.status(429).json({ error: "slow_down" }); // after the crisis branch: that path never calls the model
     const model = getModel();
     if (!model) return res.status(503).json({ error: "not_configured" });
 
@@ -141,6 +146,7 @@ export function chatHandler({ getModel, store }) {
       tools,
       stopWhen: stepCountIs(3),
       maxRetries: 1,
+      maxOutputTokens: 600,
     });
     const remembered = messages.length === 1 ? rememberedLabel(ctx, ctx.profile?.memory_consent !== false) : null;
     result.pipeUIMessageStreamToResponse(res, {

@@ -168,3 +168,45 @@ test("tool schemas accept a model line well past the old 120-char limit", async 
     assert.ok(tools[name].inputSchema.safeParse(input).success, name);
   }
 });
+
+test("a crisis message still gets the crisis reply when the user is over the rate limit", async () => {
+  const { tooMany } = await import("../src/chat.js");
+  for (let i = 0; i < 25; i++) tooMany("u1");
+  const { res, body, calls } = await chat("I want to kill myself");
+  assert.equal(res.status, 200);
+  assert.equal(calls.n, 0);
+  assert.match(body, /14416/);
+});
+
+test("malformed message parts give a JSON 400, not a crash", async () => {
+  const saveEnv = { ...process.env };
+  Object.assign(process.env, env);
+  const server = createApp({ getModel: () => fakeModel({ n: 0 }), store: { context: async () => ({}), save: async () => {} } }).listen(0);
+  try {
+    const res = await fetch(`http://127.0.0.1:${server.address().port}/chat`, {
+      method: "POST",
+      headers: { "content-type": "application/json", Authorization: `Bearer ${await token()}` },
+      body: JSON.stringify({ id: "c9", messages: [{ role: "user", parts: "not-an-array" }] }),
+    });
+    assert.equal(res.status, 400);
+    assert.deepEqual(await res.json(), { error: "invalid_request" });
+  } finally {
+    server.close();
+    process.env = saveEnv;
+  }
+});
+
+test("a non-UUID conversation id is a 400, not a database error", async () => {
+  const saveEnv = { ...process.env };
+  Object.assign(process.env, env);
+  const server = createApp({ getModel: () => null, store: {} }).listen(0);
+  try {
+    const base = `http://127.0.0.1:${server.address().port}`;
+    const headers = { Authorization: `Bearer ${await token()}` };
+    assert.equal((await fetch(`${base}/conversations/nope/messages`, { headers })).status, 400);
+    assert.equal((await fetch(`${base}/conversations/nope`, { method: "DELETE", headers })).status, 400);
+  } finally {
+    server.close();
+    process.env = saveEnv;
+  }
+});

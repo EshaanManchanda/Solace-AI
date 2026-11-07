@@ -8,3 +8,10 @@ dist/
 
 # regenerable with: node scripts/record-demo.mjs
 demo-video/clips/
+
+# signing material
+*.jks
+*.p8
+*.pem
+*.key
+google-services.json

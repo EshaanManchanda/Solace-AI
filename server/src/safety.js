@@ -2,7 +2,9 @@
 const PATTERNS = [
   /\b(kill|killing|hurt|harm)\s+(myself|my\s?self)\b/i,
   /\bsuicid(e|al)\b/i,
-  /\b(want|going|plan(ning)?|wish)\s+to\s+(die|end\s+(my|it\s+all))\b/i,
+  /\b(want|wanna|going|plan(ning)?|wish)(\s+to)?\s+(just\s+)?(die|end\s+(my|it\s+all))\b/i,
+  /\bkms\b/i,
+  /\bdon['’]?t\s+want\s+to\s+wake\s+up\b/i,
   /\bend(ing)?\s+my\s+(own\s+)?life\b/i,
   /\btake\s+my\s+(own\s+)?life\b/i,
   /\bdon['’]?t\s+want\s+to\s+(be\s+alive|live|exist)\b/i,

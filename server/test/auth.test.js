@@ -57,3 +57,10 @@ test("/me: 401 without token, 200 with valid token", async () => {
     assert.equal((await r.json()).id, "user-1");
   });
 });
+
+test("a token whose role is not 'authenticated' is rejected", async () => {
+  const { SignJWT } = await import("jose");
+  const s = "test-secret-test-secret-test-secret-123";
+  const t = await new SignJWT({ role: "anon" }).setProtectedHeader({ alg: "HS256" }).setSubject("u1").setExpirationTime("1h").sign(new TextEncoder().encode(s));
+  await assert.rejects(verifyToken(t, { jwtSecret: s }));
+});
