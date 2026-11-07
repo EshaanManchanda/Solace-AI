@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { Text, View, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
 import { Button, Chip, Dots, success } from "@/components/ui";
@@ -43,7 +43,7 @@ export default function Wellbeing() {
   if (score !== null) {
     return (
       <SafeAreaView className="flex-1 bg-cream">
-        <View className="flex-1 items-center justify-center px-6">
+        <ScrollView className="flex-1" contentContainerClassName="flex-grow items-center justify-center px-6 py-4">
           <Sol size={96} level={3} />
           <Text accessibilityRole="header" className="mt-6 text-center font-heading text-3xl text-ink">
             {score >= 50 ? "You’re doing okay" : "Thanks for being honest"}
@@ -54,7 +54,7 @@ export default function Wellbeing() {
               : "These weeks look heavy. Sol will go gently with you. If it stays like this, talking to a professional can really help."}
           </Text>
           {state === "error" && <Text className="mt-3 font-body text-sm text-danger">Couldn’t save your result. Tap to retry.</Text>}
-        </View>
+        </ScrollView>
         <View className="gap-3 px-6 pb-6">
           {state === "error" && <Button variant="soft" label="Retry saving" onPress={() => save(score)} />}
           <Button label="Talk to Sol" onPress={() => router.replace("/(tabs)/sol")} />
@@ -67,7 +67,7 @@ export default function Wellbeing() {
   return (
     <SafeAreaView className="flex-1 bg-cream">
       <View className="items-center px-6 pt-4"><Dots count={QUESTIONS.length} index={step} /></View>
-      <View className="flex-1 px-6 pt-4">
+      <ScrollView className="flex-1" contentContainerClassName="px-6 pb-4 pt-4">
         <View className="items-center"><Sol size={104} /></View>
         <Text className="mt-2 text-center font-body text-sm text-muted">Over the last two weeks…</Text>
         <Text accessibilityRole="header" className="mt-3 text-center font-heading text-2xl leading-9 text-ink">{QUESTIONS[step]}</Text>
@@ -76,7 +76,7 @@ export default function Wellbeing() {
             <Chip key={o} label={o} selected={answers[step] === v} onPress={() => pick(v)} />
           ))}
         </View>
-      </View>
+      </ScrollView>
       <View className="px-6 pb-6"><Button variant="soft" label={step === 0 ? "Not now" : "Back"} onPress={() => (step === 0 ? router.back() : setStep(step - 1))} /></View>
     </SafeAreaView>
   );

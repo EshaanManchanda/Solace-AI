@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
-import { FlatList, Pressable, Text, useWindowDimensions, View } from "react-native";
+import { FlatList, Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
 import Animated from "react-native-reanimated";
@@ -14,7 +14,8 @@ const SLIDES = [
 
 export default function Intro() {
   const router = useRouter();
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
+  const solSize = Math.max(120, Math.min(200, Math.round(height * 0.24))); // shrinks on short screens
   const [index, setIndex] = useState(0);
   const list = useRef<FlatList>(null);
   const last = index === SLIDES.length - 1;
@@ -43,14 +44,14 @@ export default function Intro() {
         renderItem={({ item, index: i }) => {
           const active = i === index;
           return (
-            <View style={{ width }} className="flex-1 items-center justify-center px-8">
-              <Sol size={200} level={item.level} />
+            <ScrollView style={{ width }} contentContainerClassName="flex-grow items-center justify-center px-8 py-4" showsVerticalScrollIndicator={false}>
+              <Sol size={solSize} level={item.level} />
               {/* keyed on active so the text rises in each time its slide settles */}
               <Animated.View key={active ? "on" : "off"} entering={active ? rise(1) : undefined} style={{ opacity: active ? 1 : 0 }} className="items-center">
                 <Text className="mt-10 text-center font-heading text-3xl text-ink">{item.title}</Text>
                 <Text className="mt-4 text-center font-body text-lg leading-7 text-muted">{item.body}</Text>
               </Animated.View>
-            </View>
+            </ScrollView>
           );
         }}
         extraData={index}

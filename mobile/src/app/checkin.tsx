@@ -38,12 +38,12 @@ export default function CheckIn() {
   if (state === "done") {
     return (
       <SafeAreaView className="flex-1 bg-cream">
-        <View className="flex-1 items-center justify-center px-8">
+        <ScrollView className="flex-1" contentContainerClassName="flex-grow items-center justify-center px-8 py-4">
           <Confetti />
           <Sol size={160} level={4} celebrate mood={mood} />
           <Animated.Text entering={ZoomIn.springify().stiffness(200).damping(24)} className="mt-8 text-center font-heading text-3xl text-ink">You showed up today.</Animated.Text>
           <Text className="mt-2 text-center font-body text-lg text-muted">That matters. +10 XP</Text>
-        </View>
+        </ScrollView>
         <View className="gap-2 px-6 pb-6">
           <Button label="Talk to Sol about it" onPress={async () => { router.dismiss(); await startChat(router); }} />
           <Button variant="ghost" label="Done" onPress={() => router.back()} />

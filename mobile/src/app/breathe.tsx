@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { ScrollView, Text, useWindowDimensions, View } from "react-native";
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Sol } from "@/components/sol";
@@ -18,6 +18,8 @@ const PHASES = [
 
 export default function Breathe() {
   const router = useRouter();
+  const { width, height } = useWindowDimensions();
+  const box = Math.round(Math.min(288, width * 0.75, height * 0.4)); // the ring scales to fit short or narrow screens
   const scale = useSharedValue(1);
   const [started, setStarted] = useState(false);
   const [step, setStep] = useState(0); // 0..CYCLES*3-1, then done
@@ -55,7 +57,7 @@ export default function Breathe() {
 
   return (
     <SafeAreaView className="flex-1 bg-cream">
-      <View className="flex-1 items-center justify-center px-8">
+      <ScrollView className="flex-1" contentContainerClassName="flex-grow items-center justify-center px-8 py-4">
         {done ? (
           <>
             <Confetti />
@@ -67,13 +69,15 @@ export default function Breathe() {
           </>
         ) : (
           <>
-            <View className="h-72 w-72 items-center justify-center">
+            <View style={{ width: box, height: box }} className="items-center justify-center">
+             <View style={{ transform: [{ scale: box / 288 }] }} className="h-72 w-72 items-center justify-center">
               <Animated.View style={ring} className="absolute h-60 w-60 rounded-full bg-peach" />
               <Animated.View style={orb} className="h-44 w-44 items-center justify-center rounded-full bg-sage/60">
                 <View className="h-32 w-32 rounded-full bg-sage-soft" />
               </Animated.View>
+             </View>
             </View>
-            <Text accessibilityLiveRegion="polite" className="mt-6 font-heading text-4xl text-ink">
+            <Text accessibilityLiveRegion="polite" className="mt-10 font-heading text-4xl text-ink">
               {started ? PHASES[step % PHASES.length].label : "Ready?"}
             </Text>
             <Text className="mt-2 font-body text-base text-muted">
@@ -81,7 +85,7 @@ export default function Breathe() {
             </Text>
           </>
         )}
-      </View>
+      </ScrollView>
       <View className="gap-2 px-6 pb-6">
         {!started && <Button label="Begin" onPress={() => setStarted(true)} />}
         <Button variant={done ? "primary" : "ghost"} label={done ? "Done" : "Close"} onPress={() => router.back()} />
